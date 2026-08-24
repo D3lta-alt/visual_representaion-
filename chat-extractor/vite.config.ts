@@ -1,18 +1,22 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
-import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { crx } from '@crxjs/vite-plugin';
-import manifest from './public/manifest.json';
+
+const manifest = JSON.parse(readFileSync('./manifest.json', 'utf-8'));
 
 export default defineConfig({
   plugins: [react(), crx({ manifest })],
   build: {
-    outDir: 'dist',
     rollupOptions: {
       input: {
-        popup: resolve(__dirname, 'popup.html'),
-        results: resolve(__dirname, 'src/results/results.html')
-      }
-    }
-  }
+        // CRXJS picks up action/options_page/content_scripts/background from
+        // manifest.json automatically. results.html isn't a manifest-defined
+        // surface (it's only ever opened at runtime via chrome.tabs.create),
+        // so it needs to be listed explicitly or Vite has no static entry
+        // point to discover it from.
+        results: 'src/results/results.html',
+      },
+    },
+  },
 });

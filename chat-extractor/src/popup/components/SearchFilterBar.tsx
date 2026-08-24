@@ -7,23 +7,17 @@ export function SearchFilterBar() {
   const setSearch = useStore((state) => state.setSearch);
 
   return (
-    <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+    <div className="flex gap-2 items-center">
       <input
         type="text"
         placeholder="Search messages, senders, filenames..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        style={{
-          flex: 1,
-          padding: '0.5rem',
-          borderRadius: '6px',
-          border: '1px solid #cbd5e1',
-          fontSize: '0.9rem',
-        }}
+        className="flex-1 bg-slate-900 border border-slate-700 rounded-md px-3 py-1.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-green-600/50"
       />
       <button
         onClick={() => setSearch('')}
-        style={{ padding: '0.5rem 1rem', cursor: 'pointer' }}
+        className="bg-slate-800 hover:bg-slate-700 transition-colors text-slate-300 text-sm px-3 py-1.5 rounded-md"
       >
         Clear
       </button>

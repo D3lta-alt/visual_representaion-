@@ -132,29 +132,37 @@ export function deriveSource(messages: ChatMessage[]): {
 }
 
 const SENDER_PALETTE = [
-  { text: 'ce-sender-blue', badge: 'ce-badge-blue' },
-  { text: 'ce-sender-pink', badge: 'ce-badge-pink' },
-  { text: 'ce-sender-teal', badge: 'ce-badge-teal' },
-  { text: 'ce-sender-amber', badge: 'ce-badge-amber' },
-  { text: 'ce-sender-violet', badge: 'ce-badge-violet' },
-  { text: 'ce-sender-rose', badge: 'ce-badge-rose' },
-  { text: 'ce-sender-cyan', badge: 'ce-badge-cyan' },
-  { text: 'ce-sender-lime', badge: 'ce-badge-lime' },
+  { text: 'text-blue-400', badge: 'bg-blue-500/10 text-blue-400 border-blue-500/30' },
+  { text: 'text-pink-400', badge: 'bg-pink-500/10 text-pink-400 border-pink-500/30' },
+  { text: 'text-teal-400', badge: 'bg-teal-500/10 text-teal-400 border-teal-500/30' },
+  { text: 'text-amber-400', badge: 'bg-amber-500/10 text-amber-400 border-amber-500/30' },
+  { text: 'text-violet-400', badge: 'bg-violet-500/10 text-violet-400 border-violet-500/30' },
+  { text: 'text-rose-400', badge: 'bg-rose-500/10 text-rose-400 border-rose-500/30' },
+  { text: 'text-cyan-400', badge: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30' },
+  { text: 'text-lime-400', badge: 'bg-lime-500/10 text-lime-400 border-lime-500/30' },
 ];
 
-/** Deterministic per-sender color so the same person always gets the same color across the whole page. */
+/** Deterministic per-sender color so the same person always gets the same
+ * color across the whole page, without needing to track assignment order. */
 export function senderColor(name: string | null): { text: string; badge: string } {
-  if (!name) return { text: 'ce-sender-muted', badge: 'ce-badge-muted' };
+  if (!name) return { text: 'text-slate-400', badge: 'bg-slate-500/10 text-slate-400 border-slate-500/30' };
   let hash = 0;
   for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
   return SENDER_PALETTE[hash % SENDER_PALETTE.length];
 }
 
 const TYPE_BADGE: Record<string, string> = {
-  text: 'ce-badge-text', image: 'ce-badge-image', video: 'ce-badge-video',
-  audio: 'ce-badge-audio', voice: 'ce-badge-audio', document: 'ce-badge-document',
-  sticker: 'ce-badge-sticker', gif: 'ce-badge-gif', link: 'ce-badge-link',
-  system: 'ce-badge-muted', unknown: 'ce-badge-muted',
+  text: 'bg-green-500/10 text-green-400 border-green-500/30',
+  image: 'bg-violet-500/10 text-violet-400 border-violet-500/30',
+  video: 'bg-red-500/10 text-red-400 border-red-500/30',
+  audio: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+  voice: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+  document: 'bg-blue-500/10 text-blue-400 border-blue-500/30',
+  sticker: 'bg-pink-500/10 text-pink-400 border-pink-500/30',
+  gif: 'bg-fuchsia-500/10 text-fuchsia-400 border-fuchsia-500/30',
+  link: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30',
+  system: 'bg-slate-500/10 text-slate-400 border-slate-500/30',
+  unknown: 'bg-slate-500/10 text-slate-400 border-slate-500/30',
 };
 
 export function typeBadgeClass(type: string): string {

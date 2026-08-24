@@ -1,5 +1,8 @@
-/* Minimal reset for the popup. Intentionally empty beyond this — the UI is
-   styled with inline styles / Tailwind utility classes elsewhere. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Minimal reset for the popup, on top of Tailwind's own base reset. */
 * {
   box-sizing: border-box;
 }

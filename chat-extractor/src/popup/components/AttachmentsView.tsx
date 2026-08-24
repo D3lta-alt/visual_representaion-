@@ -1,20 +1,21 @@
 // src/popup/components/AttachmentsView.tsx
 import React, { useState } from 'react';
-import { ChatMessage, Attachment } from '../../types/message';
+import { ChatMessage } from '../../types/message';
 
 interface AttachmentsViewProps {
   messages: ChatMessage[];
 }
 
+const TYPE_EMOJI: Record<string, string> = {
+  image: '🖼️', video: '🎬', audio: '🎵', voice: '🎤', document: '📄',
+  pdf: '📕', sticker: '🏷️', gif: '✨',
+};
+
 export function AttachmentsView({ messages }: AttachmentsViewProps) {
   const [filter, setFilter] = useState<string>('all');
 
   const allAttachments = messages.flatMap((m) =>
-    m.attachments.map((a) => ({
-      ...a,
-      sender: m.sender,
-      timestamp: m.timestamp,
-    }))
+    m.attachments.map((a) => ({ ...a, sender: m.sender, timestamp: m.timestamp }))
   );
 
   const filteredAttachments =
@@ -22,58 +23,36 @@ export function AttachmentsView({ messages }: AttachmentsViewProps) {
 
   const filterOptions = ['all', 'image', 'video', 'audio', 'voice', 'document', 'pdf', 'sticker', 'gif', 'other'];
 
+  if (allAttachments.length === 0) {
+    return <p className="text-sm text-slate-500 py-8 text-center">No attachments found.</p>;
+  }
+
   return (
     <div>
-      <div style={{ display: 'flex', gap: '8px', marginBottom: '1rem', flexWrap: 'wrap' }}>
+      <div className="flex gap-2 mb-3 flex-wrap">
         {filterOptions.map((f) => (
           <button
             key={f}
             onClick={() => setFilter(f)}
-            style={{
-              padding: '4px 12px',
-              borderRadius: '16px',
-              background: filter === f ? '#3b82f6' : '#e2e8f0',
-              color: filter === f ? 'white' : 'inherit',
-              border: 'none',
-              cursor: 'pointer',
-            }}
+            className={`px-3 py-1 rounded-full text-xs font-medium capitalize transition-colors ${
+              filter === f ? 'bg-green-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+            }`}
           >
             {f}
           </button>
         ))}
       </div>
 
-      <div style={{ maxHeight: '400px', overflowY: 'auto' }}>
+      <div className="max-h-[400px] overflow-y-auto flex flex-col gap-2">
         {filteredAttachments.map((att, idx) => (
-          <div
-            key={idx}
-            style={{
-              border: '1px solid #e2e8f0',
-              borderRadius: '8px',
-              padding: '0.75rem',
-              marginBottom: '0.5rem',
-              background: 'white',
-            }}
-          >
-            <div>
-              {att.type === 'image' && '🖼️ '}
-              {att.type === 'video' && '🎬 '}
-              {att.type === 'audio' && '🎵 '}
-              {att.type === 'voice' && '🎤 '}
-              {att.type === 'document' && '📄 '}
-              {att.type === 'pdf' && '📕 '}
-              {att.type === 'sticker' && '🏷️ '}
-              {att.type === 'gif' && '✨ '}
-              {att.name}
+          <div key={idx} className="border border-slate-800 rounded-lg p-3 bg-slate-900/60">
+            <div className="text-slate-200 text-sm">
+              {TYPE_EMOJI[att.type] || '📎'} {att.name}
             </div>
-            <div style={{ fontSize: '0.85rem', color: '#64748b' }}>
-              Sender: {att.sender || 'Unknown'}
-            </div>
-            <div style={{ fontSize: '0.85rem', color: '#64748b' }}>
-              Time: {att.timestamp || 'Unknown'}
-            </div>
-            <div style={{ fontSize: '0.85rem', color: '#64748b' }}>
-              Preview: {att.previewAvailable ? '✅ Available' : '❌ Not available'} | Download:{' '}
+            <div className="text-xs text-slate-500 mt-1">Sender: {att.sender || 'Unknown'}</div>
+            <div className="text-xs text-slate-500">Time: {att.timestamp || 'Unknown'}</div>
+            <div className="text-xs text-slate-500">
+              Preview: {att.previewAvailable ? '✅ Available' : '❌ Not available'} · Download:{' '}
               {att.downloadAvailable ? '✅ Available' : '❌ Not available'}
             </div>
           </div>

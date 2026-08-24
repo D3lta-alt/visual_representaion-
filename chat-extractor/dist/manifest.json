@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Chat Extractor",
+  "version": "1.0.0",
+  "description": "Scrape and export your own chat history from WhatsApp, Messenger, Telegram, Discord, and Instagram — entirely locally, no data leaves your browser.",
+  "action": {
+    "default_popup": "src/popup/index.html"
+  },
+  "options_page": "src/options/options.html",
+  "background": {
+    "service_worker": "service-worker-loader.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://web.telegram.org/*",
+    "https://www.messenger.com/*",
+    "https://www.facebook.com/messages/*",
+    "https://discord.com/*",
+    "https://www.instagram.com/*"
+  ],
+  "content_scripts": [
+    {
+      "js": [
+        "assets/content-script.ts-loader-bHahvjlX.js"
+      ],
+      "matches": [
+        "https://web.whatsapp.com/*",
+        "https://web.telegram.org/*",
+        "https://www.messenger.com/*",
+        "https://www.facebook.com/messages/*",
+        "https://discord.com/*",
+        "https://www.instagram.com/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "https://discord.com/*",
+        "https://web.telegram.org/*",
+        "https://web.whatsapp.com/*",
+        "https://www.facebook.com/*",
+        "https://www.instagram.com/*",
+        "https://www.messenger.com/*"
+      ],
+      "resources": [
+        "assets/platform-key-DdabSb-Y.js",
+        "assets/content-script.ts-CMP9qFcJ.js"
+      ],
+      "use_dynamic_url": false
+    }
+  ]
+}

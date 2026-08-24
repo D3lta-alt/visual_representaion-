@@ -8,7 +8,7 @@ interface JsonViewProps {
 
 export function JsonView({ messages }: JsonViewProps) {
   return (
-    <pre style={{ whiteSpace: 'pre-wrap', maxHeight: '500px', overflowY: 'auto' }}>
+    <pre className="whitespace-pre-wrap max-h-[500px] overflow-y-auto bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs text-slate-300 font-mono">
       {JSON.stringify(messages, null, 2)}
     </pre>
   );
