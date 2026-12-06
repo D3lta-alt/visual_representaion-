@@ -1,0 +1,26 @@
+name = "ghorahi-chat"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+
+[ai]
+binding = "AI"
+
+[vars]
+PROVIDER = "cloudflare"
+# Models are retired from time to time. Pick a current text model from https://developers.cloudflare.com/workers-ai/models/
+CF_MODEL = "@cf/google/gemma-4-26b-a4b-it"
+SITE_URL = "https://ghorahicyber.com"
+ALLOWED_ORIGINS = "https://ghorahicyber.com,https://www.ghorahicyber.com"
+IP_DAILY = "40"
+GLOBAL_DAILY = "400"
+
+# The system prompt is a plain text file bundled into the worker.
+[[rules]]
+type = "Text"
+globs = ["**/*.md"]
+fallthrough = true
+
+# Recommended: daily limits. Run "npx wrangler kv namespace create LIMITS", paste the id here and remove the # signs.
+# [[kv_namespaces]]
+# binding = "LIMITS"
+# id = "PASTE_ID_HERE"

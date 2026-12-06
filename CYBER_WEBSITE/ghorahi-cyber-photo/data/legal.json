@@ -1,0 +1,239 @@
+{
+  "_help": "Legal pages. Edit the text on the right of each colon. Each section has a heading (h) and paragraphs (p) in English and Nepali. Draft written from how this website works and from the notes on the service pages; please check it before publishing.",
+  "privacy": {
+    "title": {
+      "en": "Privacy Policy",
+      "ne": "गोपनीयता नीति"
+    },
+    "updated": {
+      "en": "Last updated: November 2026",
+      "ne": "पछिल्लो अद्यावधिक: कार्तिक २०८३"
+    },
+    "sections": [
+      {
+        "h": {
+          "en": "What this website collects",
+          "ne": "यो वेबसाइटले के सङ्कलन गर्छ"
+        },
+        "p": {
+          "en": [
+            "This website has no user accounts and no database, and it does not store what you type on it on our servers. The contact buttons open WhatsApp, your phone or your email app. A message is sent only when you send it yourself."
+          ],
+          "ne": [
+            "यो वेबसाइटमा प्रयोगकर्ता खाता वा डेटाबेस छैन, र तपाईंले यहाँ लेखेका जानकारी हाम्रो सर्भरमा सुरक्षित राखिँदैन। सम्पर्क बटनहरूले WhatsApp, तपाईंको फोन वा इमेल एप खोल्छन्। तपाईंले आफैँ पठाएपछि मात्र सन्देश जान्छ।"
+          ]
+        }
+      },
+      {
+        "h": {
+          "en": "What is saved on your device",
+          "ne": "तपाईंको उपकरणमा के सुरक्षित हुन्छ"
+        },
+        "p": {
+          "en": [
+            "The site saves your language and light or dark mode choice in your browser (local storage) so it remembers them next time. This stays on your device."
+          ],
+          "ne": [
+            "तपाईंले रोजेको भाषा र उज्यालो वा अँध्यारो मोड अर्को पटक सम्झन यो वेबसाइटले ब्राउजरको लोकल स्टोरेजमा राख्छ। यो जानकारी तपाईंकै उपकरणमा रहन्छ।"
+          ]
+        }
+      },
+      {
+        "h": {
+          "en": "Messages you send us",
+          "ne": "तपाईंले हामीलाई पठाएका सन्देश"
+        },
+        "p": {
+          "en": [
+            "When you contact us by WhatsApp, phone call or email, those services handle your message under their own privacy policies. We use your details only to reply and to provide the service you asked for."
+          ],
+          "ne": [
+            "WhatsApp, फोन कल वा इमेलमार्फत सम्पर्क गर्दा ती सेवाहरूले आ-आफ्नै गोपनीयता नीतिअनुसार तपाईंको सन्देश सम्हाल्छन्। हामी तपाईंको विवरण जवाफ दिन र तपाईंले माग गरेको सेवा उपलब्ध गराउन मात्र प्रयोग गर्छौँ।"
+          ]
+        }
+      },
+      {
+        "h": {
+          "en": "Documents and personal details",
+          "ne": "कागजात तथा व्यक्तिगत विवरण"
+        },
+        "p": {
+          "en": [
+            "Citizenship, passport and other documents you bring or send us are used only to complete the service you requested."
+          ],
+          "ne": [
+            "तपाईंले ल्याएका वा पठाएका नागरिकता, राहदानी तथा अन्य कागजात तपाईंले माग गरेको सेवा सम्पन्न गर्न मात्र प्रयोग गरिन्छ।"
+          ]
+        }
+      },
+      {
+        "h": {
+          "en": "Chat assistant",
+          "ne": "च्याट सहायक"
+        },
+        "p": {
+          "en": [
+            "The chat assistant sends the messages you type to an AI service so it can reply. Please do not type passport, citizenship or other ID numbers or private details into the chat. Messages are used only to answer your question and are not saved on this website. The AI service handles them under its own policy.",
+            "To prevent abuse we count how many messages come from one visitor each day. This count is kept as a short code, not your address, and is deleted after a day or two. If the assistant is not available, it shows basic answers prepared from our service information."
+          ],
+          "ne": [
+            "च्याट सहायकले जवाफ दिनका लागि तपाईंले लेखेका सन्देश AI सेवामा पठाउँछ। कृपया च्याटमा राहदानी, नागरिकता वा अन्य परिचयपत्र नम्बर तथा निजी विवरण नलेख्नुहोस्। सन्देश तपाईंको प्रश्नको जवाफ दिन मात्र प्रयोग हुन्छन् र यो वेबसाइटमा सुरक्षित राखिँदैनन्। AI सेवाले आफ्नै नीतिअनुसार ती सन्देश सम्हाल्छ।",
+            "दुरुपयोग रोक्न हामी एक प्रयोगकर्ताबाट दिनमा कति सन्देश आउँछन् भनेर गन्ती गर्छौँ। यो गन्ती तपाईंको ठेगाना होइन, छोटो कोडका रूपमा राखिन्छ र एक–दुई दिनमा मेटिन्छ। सहायक उपलब्ध नभएमा हाम्रो सेवा जानकारीबाट तयार गरिएका सामान्य जवाफ देखाइन्छ।"
+          ]
+        }
+      },
+      {
+        "h": {
+          "en": "Third-party services",
+          "ne": "तेस्रो पक्षका सेवा"
+        },
+        "p": {
+          "en": [
+            "This website loads fonts from Google Fonts, and the map button opens Google Maps. Under their own policies, those services may receive technical information such as your IP address."
+          ],
+          "ne": [
+            "यो वेबसाइटले Google Fonts बाट अक्षर (फन्ट) लोड गर्छ, र नक्सा बटनले Google Maps खोल्छ। ती सेवाहरूले आफ्नो नीतिअनुसार तपाईंको IP ठेगाना जस्ता प्राविधिक जानकारी प्राप्त गर्न सक्छन्।"
+          ]
+        }
+      },
+      {
+        "h": {
+          "en": "Contact us about this policy",
+          "ne": "यो नीतिबारे सम्पर्क"
+        },
+        "p": {
+          "en": [
+            "For questions about this policy, call +977-9857832805 or email ghorahicyber@gmail.com."
+          ],
+          "ne": [
+            "यो नीतिबारे प्रश्न भए फोन +977-9857832805 वा इमेल ghorahicyber@gmail.com मा सम्पर्क गर्नुहोस्।"
+          ]
+        }
+      }
+    ]
+  },
+  "terms": {
+    "title": {
+      "en": "Terms and Conditions",
+      "ne": "सर्त तथा नियमहरू"
+    },
+    "updated": {
+      "en": "Last updated: November 2026",
+      "ne": "पछिल्लो अद्यावधिक: कार्तिक २०८३"
+    },
+    "sections": [
+      {
+        "h": {
+          "en": "About this website",
+          "ne": "यो वेबसाइटबारे"
+        },
+        "p": {
+          "en": [
+            "The information on this website is for general guidance. Services, required documents and times can change. Please contact us to confirm."
+          ],
+          "ne": [
+            "यो वेबसाइटमा दिइएको जानकारी सामान्य मार्गदर्शनका लागि हो। सेवा, आवश्यक कागजात तथा समय परिवर्तन हुन सक्छन्। पक्का गर्न हामीलाई सम्पर्क गर्नुहोस्।"
+          ]
+        }
+      },
+      {
+        "h": {
+          "en": "Processing times",
+          "ne": "लाग्ने समय"
+        },
+        "p": {
+          "en": [
+            "Times shown on this website are estimates. They can change with public holidays, government office schedules, the number of pages, and how complex the work is."
+          ],
+          "ne": [
+            "वेबसाइटमा देखाइएका समय अनुमानित हुन्। सार्वजनिक बिदा, सरकारी कार्यालयको कार्यतालिका, कागजातको सङ्ख्या तथा काम जटिल छ कि छैन भन्ने कुराले समय फरक पर्न सक्छ।"
+          ]
+        }
+      },
+      {
+        "h": {
+          "en": "Accurate information",
+          "ne": "सही जानकारी"
+        },
+        "p": {
+          "en": [
+            "Customers must provide accurate personal information and the required documents."
+          ],
+          "ne": [
+            "ग्राहकले सही व्यक्तिगत विवरण तथा आवश्यक कागजातहरू उपलब्ध गराउनुपर्नेछ।"
+          ]
+        }
+      },
+      {
+        "h": {
+          "en": "No guarantee of approval",
+          "ne": "स्वीकृतिको ग्यारेन्टी छैन"
+        },
+        "p": {
+          "en": [
+            "Submitting a form does not guarantee approval. Final approval depends on the concerned authority."
+          ],
+          "ne": [
+            "फाराम पेश हुँदैमा आवेदन स्वीकृत हुने ग्यारेन्टी हुँदैन। अन्तिम स्वीकृति सम्बन्धित निकायले प्रदान गर्दछ।"
+          ]
+        }
+      },
+      {
+        "h": {
+          "en": "Required documents",
+          "ne": "आवश्यक कागजात"
+        },
+        "p": {
+          "en": [
+            "The documents needed for each service are listed on that service’s page. Additional documents may be required depending on the type of service."
+          ],
+          "ne": [
+            "प्रत्येक सेवाका लागि आवश्यक कागजात सम्बन्धित सेवाको पृष्ठमा दिइएको छ। सेवाको प्रकृतिअनुसार थप कागजात आवश्यक पर्न सक्छ।"
+          ]
+        }
+      },
+      {
+        "h": {
+          "en": "Printing costs",
+          "ne": "प्रिन्टिङ शुल्क"
+        },
+        "p": {
+          "en": [
+            "Printing costs depend on paper size, colour or black and white, paper type, and number of copies. Please contact us for an exact price."
+          ],
+          "ne": [
+            "प्रिन्टिङ शुल्क कागजको साइज, रङ्गीन वा श्यामश्वेत प्रिन्ट, कागजको प्रकार तथा प्रतिलिपिको सङ्ख्याअनुसार फरक पर्छ। सही शुल्कका लागि हामीलाई सम्पर्क गर्नुहोस्।"
+          ]
+        }
+      },
+      {
+        "h": {
+          "en": "Closing days",
+          "ne": "बन्द रहने दिन"
+        },
+        "p": {
+          "en": [
+            "We are closed on the days shown in the calendar on the Contact page."
+          ],
+          "ne": [
+            "हामी सम्पर्क पृष्ठको क्यालेन्डरमा देखाइएका दिनमा बन्द रहन्छौँ।"
+          ]
+        }
+      },
+      {
+        "h": {
+          "en": "Changes to these terms",
+          "ne": "यी सर्तहरूमा परिवर्तन"
+        },
+        "p": {
+          "en": [
+            "We may update these terms. The latest version is always on this page."
+          ],
+          "ne": [
+            "हामी यी सर्तहरू अद्यावधिक गर्न सक्छौँ। पछिल्लो संस्करण सधैँ यसै पृष्ठमा उपलब्ध हुनेछ।"
+          ]
+        }
+      }
+    ]
+  }
+}

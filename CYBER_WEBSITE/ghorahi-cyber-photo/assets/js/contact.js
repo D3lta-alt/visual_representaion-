@@ -1,0 +1,7 @@
+import {t,esc} from './i18n.js';
+export function links(b,msg){return{wa:'https://wa.me/'+b.whatsappDigits+'?text='+encodeURIComponent(msg||t('wagen')),call:'tel:'+b.phone.replace(/[^+\d]/g,''),mail:'mailto:'+b.email}}
+export function actionButtons(b,msg){const l=links(b,msg);return '<a class="btn gold water" href="'+l.wa+'" target="_blank" rel="noopener">'+t('wa')+'</a><a class="btn water" href="'+l.call+'">'+t('call')+'</a><a class="btn water" href="'+l.mail+'">'+t('email')+'</a>'}
+export function renderContact(el,b,closed,lang){const l=links(b),ex=(k,h,a,c,x)=>'<a class="choice water" href="'+h+'"'+(x?' target="_blank" rel="noopener"':'')+'>'+a+'<span class="sub">'+c+'</span></a>';
+const days=t('days'),cl=closed.weeklyClosed.map(d=>days[d]).join(', ');
+el.innerHTML='<div class="grid">'+ex(0,l.wa,t('wa'),esc(b.whatsapp)+' - '+t('contact.tap'),1)+ex(0,l.call,t('call'),esc(b.phone)+' - '+t('contact.tapcall'))+ex(0,l.mail,t('email'),esc(b.email)+' - '+t('contact.tapmail'))+'</div>'+
+'<dl class="info" style="margin-top:24px"><div><dt>'+t('contact.address')+'</dt><dd>'+esc(b.address[lang])+'</dd></div><div><dt>'+t('contact.hours')+'</dt><dd>'+esc(b.hours.text[lang])+'</dd></div><div><dt>'+t('contact.closed')+'</dt><dd>'+cl+'</dd></div></dl><div class="actions" style="margin-top:20px"><a class="btn gold water" href="'+b.mapUrl+'" target="_blank" rel="noopener">'+t('contact.openmap')+'</a></div>'}

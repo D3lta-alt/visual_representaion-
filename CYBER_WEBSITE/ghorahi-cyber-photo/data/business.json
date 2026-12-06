@@ -1,0 +1,21 @@
+{
+  "_help": "Edit the values on the right of each colon. Keep the quotes and commas. Phone numbers: digits only in whatsappDigits (country code first, no plus sign).",
+  "name": "Ghorahi Cyber and Photo",
+  "phone": "+977-9857832805",
+  "whatsapp": "+977-9857832805",
+  "whatsappDigits": "9779857832805",
+  "email": "ghorahicyber@gmail.com",
+  "address": {
+    "en": "Shahid Gate, Ghorahi",
+    "ne": "शहीद गेट, घोराही"
+  },
+  "mapUrl": "https://maps.app.goo.gl/wsSLYgQELZohYjsw8",
+  "hours": {
+    "open": "08:30",
+    "close": "19:00",
+    "text": {
+      "en": "8:30 am to 7:00 pm",
+      "ne": "बिहान ८:३० बजेदेखि साँझ ७:०० बजेसम्म"
+    }
+  }
+}
