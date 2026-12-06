@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEB Visual</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="crumbs" id="crumbs"></div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="ne" aria-pressed="false">नेपाली</button>
+  </div>
+</header>
+<main id="app"></main>
+<footer id="foot"></footer>
+
+<script>
+(function(){
+var T={
+en:{
+brand:"neb-visual",home:"Home",cs:"Computer Science",chem:"Chemistry",
+h1:"See how programs and reactions really work",
+sub:"Visual lessons for NEB classes 11 and 12. Pick a subject to start.",
+csDesc:"Programs from the syllabus, run one line at a time.",
+chemDesc:"Reactions from the syllabus, animated step by step.",
+open:"Open",soon:"Coming soon",
+chooseClass:"Choose your class",c11:"Class 11",c12:"Class 12",
+c11d:"Programs from the class 11 syllabus",c12d:"Programs from the class 12 syllabus",
+l11:"Class 11 programs",l12:"Class 12 programs",
+emptyT:"No programs here yet",emptyB:"Class 12 programs will be added soon.",
+back:"Back",play:"Play",pause:"Pause",next:"Next",restart:"Restart",
+stepOf:"Step {i} of {n}",vars:"Variables",out:"Output",noVars:"No variables yet.",
+ready:"Ready. Press Next to run the first line.",
+nf:"Page not found",nfLink:"Go to the home page",
+foot:"NEB classes 11 and 12"
+},
+ne:{
+brand:"neb-visual",home:"गृहपृष्ठ",cs:"कम्प्युटर विज्ञान",chem:"रसायन विज्ञान",
+h1:"प्रोग्राम र रासायनिक अभिक्रिया कसरी चल्छन्, आफ्नै आँखाले हेर्नुहोस्",
+sub:"एनईबी कक्षा ११ र १२ का लागि दृश्यात्मक पाठ। सुरु गर्न विषय छान्नुहोस्।",
+csDesc:"पाठ्यक्रमका प्रोग्राम, एक पटकमा एक लाइन चलाएर।",
+chemDesc:"पाठ्यक्रमका रासायनिक अभिक्रिया, चरणबद्ध एनिमेसनमा।",
+open:"खोल्नुहोस्",soon:"छिट्टै आउँदैछ",
+chooseClass:"आफ्नो कक्षा छान्नुहोस्",c11:"कक्षा ११",c12:"कक्षा १२",
+c11d:"कक्षा ११ को पाठ्यक्रमका प्रोग्राम",c12d:"कक्षा १२ को पाठ्यक्रमका प्रोग्राम",
+l11:"कक्षा ११ का प्रोग्राम",l12:"कक्षा १२ का प्रोग्राम",
+emptyT:"यहाँ अहिले कुनै प्रोग्राम छैन",emptyB:"कक्षा १२ का प्रोग्राम छिट्टै थपिनेछन्।",
+back:"पछाडि",play:"चलाउनुहोस्",pause:"रोक्नुहोस्",next:"अर्को",restart:"फेरि सुरु",
+stepOf:"चरण {i} / {n}",vars:"भेरिएबल",out:"आउटपुट",noVars:"अहिलेसम्म कुनै भेरिएबल छैन।",
+ready:"तयार। पहिलो लाइन चलाउन 'अर्को' थिच्नुहोस्।",
+nf:"पेज फेला परेन",nfLink:"गृहपृष्ठमा जानुहोस्",
+foot:"एनईबी कक्षा ११ र १२"
+}};
+
+var P=[
+{id:"add-two-numbers",cls:11,tag:"C",file:"add-two-numbers.c",
+ title:{en:"Add two numbers",ne:"दुई संख्याको जोड"},
+ code:["int a = 5;","int b = 3;","int sum = a + b;",'printf("%d", sum);'],
+ steps:[
+  {line:0,vars:{},changed:[],out:""},
+  {line:1,vars:{a:5},changed:["a"],out:"",note:{en:"Make a box named a and store 5 in it.",ne:"a नामको बाकस बनाएर त्यसमा 5 राख्छ।"}},
+  {line:2,vars:{a:5,b:3},changed:["b"],out:"",note:{en:"Make a box named b and store 3 in it.",ne:"b नामको बाकस बनाएर त्यसमा 3 राख्छ।"}},
+  {line:3,vars:{a:5,b:3,sum:8},changed:["sum"],out:"",note:{en:"Add a and b: 5 + 3 = 8. Store the result in sum.",ne:"a र b जोड्छ: 5 + 3 = 8। नतिजा sum मा राख्छ।"}},
+  {line:4,vars:{a:5,b:3,sum:8},changed:[],out:"8",note:{en:"Print the value of sum on the screen.",ne:"sum को मान स्क्रिनमा छाप्छ।"}}
+ ]},
+{id:"even-or-odd",cls:11,tag:"C",file:"even-or-odd.c",
+ title:{en:"Check even or odd",ne:"जोर वा बिजोर जाँच्ने"},
+ code:["int n = 7;","if (n % 2 == 0)",'    printf("Even");',"else",'    printf("Odd");'],
+ steps:[
+  {line:0,vars:{},changed:[],out:""},
+  {line:1,vars:{n:7},changed:["n"],out:"",note:{en:"Make a box named n and store 7 in it.",ne:"n नामको बाकस बनाएर त्यसमा 7 राख्छ।"}},
+  {line:2,vars:{n:7},changed:[],out:"",note:{en:"Check the condition: 7 % 2 is 1, not 0. The condition is false.",ne:"सर्त जाँच्छ: 7 % 2 = 1, 0 होइन। सर्त गलत हो।"}},
+  {line:4,vars:{n:7},changed:[],out:"",note:{en:"The condition was false, so line 3 is skipped and the else part runs.",ne:"सर्त गलत भएकाले लाइन 3 छोडिन्छ र else भाग चल्छ।"}},
+  {line:5,vars:{n:7},changed:[],out:"Odd",note:{en:"Print Odd on the screen.",ne:"Odd स्क्रिनमा छाप्छ।"}}
+ ]},
+{id:"print-1-to-3",cls:11,tag:"C",file:"print-1-to-3.c",
+ title:{en:"Print numbers 1 to 3",ne:"1 देखि 3 सम्मका संख्या छाप्ने"},
+ code:["int i;","for (i = 1; i <= 3; i++)",'    printf("%d ", i);'],
+ steps:[
+  {line:0,vars:{},changed:[],out:""},
+  {line:1,vars:{i:"?"},changed:["i"],out:"",note:{en:"Make a box named i. It has no value yet.",ne:"i नामको बाकस बनाउँछ। अहिले यसमा कुनै मान छैन।"}},
+  {line:2,vars:{i:1},changed:["i"],out:"",note:{en:"The loop starts with i = 1. Check 1 <= 3: true.",ne:"लुप i = 1 बाट सुरु हुन्छ। 1 <= 3 जाँच्छ: सही।"}},
+  {line:3,vars:{i:1},changed:[],out:"1",note:{en:"Print 1.",ne:"1 छाप्छ।"}},
+  {line:2,vars:{i:2},changed:["i"],out:"1",note:{en:"i++ adds 1, so i becomes 2. Check 2 <= 3: true.",ne:"i++ ले 1 थप्छ, त्यसैले i = 2 हुन्छ। 2 <= 3 जाँच्छ: सही।"}},
+  {line:3,vars:{i:2},changed:[],out:"1 2",note:{en:"Print 2.",ne:"2 छाप्छ।"}},
+  {line:2,vars:{i:3},changed:["i"],out:"1 2",note:{en:"i++ adds 1, so i becomes 3. Check 3 <= 3: true.",ne:"i++ ले 1 थप्छ, त्यसैले i = 3 हुन्छ। 3 <= 3 जाँच्छ: सही।"}},
+  {line:3,vars:{i:3},changed:[],out:"1 2 3",note:{en:"Print 3.",ne:"3 छाप्छ।"}},
+  {line:2,vars:{i:4},changed:["i"],out:"1 2 3",note:{en:"i++ makes i = 4. Check 4 <= 3: false. The loop ends.",ne:"i++ ले i = 4 बनाउँछ। 4 <= 3 जाँच्छ: गलत। लुप सकिन्छ।"}}
+ ]}
+];
+
+var lang="en";
+try{lang=localStorage.getItem("neb-lang")||"en"}catch(e){}
+if(!T[lang])lang="en";
+
+var app=document.getElementById("app");
+var crumbs=document.getElementById("crumbs");
+var foot=document.getElementById("foot");
+var timer=null,step=0,active=null;
+
+function t(k){return T[lang][k]}
+function L(o){return o[lang]}
+function stop(){if(timer){clearInterval(timer);timer=null}}
+
+function setCrumbs(items){
+  var h='<b>$</b> <a href="#/">'+t("brand")+'</a>';
+  items.forEach(function(it){
+    h+=' <span class="sep">/</span> '+(it.href?'<a href="'+it.href+'">'+it.label+'</a>':'<span>'+it.label+'</span>');
+  });
+  crumbs.innerHTML=h;
+}
+
+function home(){
+  setCrumbs([]);
+  app.innerHTML='<div class="wrap">'+
+   '<h1>'+t("h1")+'</h1>'+
+   '<p class="sub">'+t("sub")+'</p>'+
+   '<div class="grid">'+
+   '<a class="card go" href="#/classes"><h2>'+t("cs")+'</h2><p>'+t("csDesc")+'</p><span class="tag">'+t("open")+'</span></a>'+
+   '<div class="card"><h2>'+t("chem")+'</h2><p>'+t("chemDesc")+'</p><span class="tag">'+t("soon")+'</span></div>'+
+   '</div></div>';
+}
+
+function classes(){
+  setCrumbs([{label:t("cs")}]);
+  app.innerHTML='<div class="wrap"><h1>'+t("chooseClass")+'</h1><div class="grid">'+
+   '<a class="card go" href="#/class/11"><h2>'+t("c11")+'</h2><p>'+t("c11d")+'</p></a>'+
+   '<a class="card go" href="#/class/12"><h2>'+t("c12")+'</h2><p>'+t("c12d")+'</p></a>'+
+   '</div></div>';
+}
+
+function list(c){
+  setCrumbs([{label:t("cs"),href:"#/classes"},{label:t("c"+c)}]);
+  var items=P.filter(function(p){return String(p.cls)===c});
+  var h='<div class="wrap"><h1>'+t("l"+c)+'</h1>';
+  if(items.length){
+    items.forEach(function(p,i){
+      h+='<a class="row" href="#/program/'+p.id+'"><span class="n">'+(i+1)+'</span><span class="ti">'+L(p.title)+'</span><span class="fn">'+p.file+'</span><span class="tg">'+p.tag+'</span></a>';
+    });
+  }else{
+    h+='<div class="empty"><h2>'+t("emptyT")+'</h2><p>'+t("emptyB")+'</p></div>';
+  }
+  app.innerHTML=h+'</div>';
+}
+
+function program(p){
+  active=p;
+  setCrumbs([{label:t("cs"),href:"#/classes"},{label:t("c"+p.cls),href:"#/class/"+p.cls},{label:L(p.title)}]);
+  var code=p.code.map(function(l,i){return '<div class="ln"><i>'+(i+1)+'</i><span>'+l.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span></div>'}).join("");
+  app.innerHTML='<div class="wrap wide">'+
+   '<div class="phead"><h1>'+L(p.title)+'</h1><span class="fn">'+p.file+'</span></div>'+
+   '<div class="stage"><div class="code" id="code">'+code+'</div>'+
+   '<div class="vis"><div class="lab">'+t("vars")+'</div><div class="vars" id="vars"></div>'+
+   '<div class="lab">'+t("out")+'</div><div class="term" id="term"></div>'+
+   '<p class="note" id="note" aria-live="polite"></p></div></div>'+
+   '<div class="ctl">'+
+   '<button type="button" id="bBack">'+t("back")+'</button>'+
+   '<button type="button" id="bPlay" class="main"></button>'+
+   '<button type="button" id="bNext">'+t("next")+'</button>'+
+   '<button type="button" id="bRestart">'+t("restart")+'</button>'+
+   '<span class="count" id="count"></span></div></div>';
+  var last=p.steps.length-1;
+  function update(){
+    var s=p.steps[step];
+    var lines=document.querySelectorAll("#code .ln");
+    for(var i=0;i<lines.length;i++){
+      var on=s.line===i+1;
+      lines[i].classList.toggle("on",on);
+      if(on)lines[i].setAttribute("aria-current","step");else lines[i].removeAttribute("aria-current");
+    }
+    var keys=Object.keys(s.vars);
+    document.getElementById("vars").innerHTML=keys.length?keys.map(function(k){
+      return '<div class="var'+(s.changed.indexOf(k)>-1?' chg':'')+'"><span>'+k+'</span><strong>'+s.vars[k]+'</strong></div>';
+    }).join(""):'<span class="none">'+t("noVars")+'</span>';
+    document.getElementById("term").innerHTML='<b>$</b> '+s.out.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+    document.getElementById("note").textContent=step===0?t("ready"):L(s.note);
+    document.getElementById("count").textContent=t("stepOf").replace("{i}",step).replace("{n}",last);
+    document.getElementById("bBack").setAttribute("aria-disabled",step===0?"true":"false");
+    document.getElementById("bNext").setAttribute("aria-disabled",step>=last?"true":"false");
+    document.getElementById("bPlay").textContent=timer?t("pause"):t("play");
+  }
+  function go(n){if(n<0||n>last)return;step=n;update()}
+  function tick(){
+    if(step<last)go(step+1);
+    if(step>=last){stop();update()}
+  }
+  document.getElementById("bBack").addEventListener("click",function(){stop();go(step-1);update()});
+  document.getElementById("bNext").addEventListener("click",function(){stop();go(step+1);update()});
+  document.getElementById("bRestart").addEventListener("click",function(){stop();step=0;update()});
+  document.getElementById("bPlay").addEventListener("click",function(){
+    if(timer){stop();update();return}
+    if(step>=last)step=0;
+    timer=setInterval(tick,1600);
+    tick();
+    update();
+  });
+  update();
+}
+
+function notFound(){
+  setCrumbs([]);
+  app.innerHTML='<div class="wrap"><h1>'+t("nf")+'</h1><p><a href="#/">'+t("nfLink")+'</a></p></div>';
+}
+
+function route(keep){
+  stop();
+  if(!keep)step=0;
+  active=null;
+  var parts=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
+  document.body.classList.toggle("dark",parts[0]==="program");
+  document.documentElement.lang=lang==="ne"?"ne":"en";
+  foot.textContent=t("foot");
+  var btns=document.querySelectorAll(".lang button");
+  for(var i=0;i<btns.length;i++)btns[i].setAttribute("aria-pressed",btns[i].getAttribute("data-lang")===lang?"true":"false");
+  if(!parts.length)return home();
+  if(parts[0]==="classes")return classes();
+  if(parts[0]==="class"&&(parts[1]==="11"||parts[1]==="12"))return list(parts[1]);
+  if(parts[0]==="program"){
+    var p=P.filter(function(x){return x.id===parts[1]})[0];
+    if(p)return program(p);
+  }
+  notFound();
+}
+
+document.querySelector(".lang").addEventListener("click",function(e){
+  var b=e.target.closest("button");
+  if(!b)return;
+  lang=b.getAttribute("data-lang");
+  try{localStorage.setItem("neb-lang",lang)}catch(err){}
+  route(true);
+});
+document.addEventListener("keydown",function(e){
+  if(!active)return;
+  if(e.key==="ArrowRight")document.getElementById("bNext").click();
+  if(e.key==="ArrowLeft")document.getElementById("bBack").click();
+});
+window.addEventListener("hashchange",function(){route(false)});
+route(false);
+})();
+</script>
+</body>
+</html>
