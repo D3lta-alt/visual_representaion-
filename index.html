@@ -56,40 +56,499 @@ foot:"एनईबी कक्षा ११ र १२"
 }};
 
 var P=[
-{id:"add-two-numbers",cls:11,tag:"C",file:"add-two-numbers.c",
- title:{en:"Add two numbers",ne:"दुई संख्याको जोड"},
- code:["int a = 5;","int b = 3;","int sum = a + b;",'printf("%d", sum);'],
- steps:[
-  {line:0,vars:{},changed:[],out:""},
-  {line:1,vars:{a:5},changed:["a"],out:"",note:{en:"Make a box named a and store 5 in it.",ne:"a नामको बाकस बनाएर त्यसमा 5 राख्छ।"}},
-  {line:2,vars:{a:5,b:3},changed:["b"],out:"",note:{en:"Make a box named b and store 3 in it.",ne:"b नामको बाकस बनाएर त्यसमा 3 राख्छ।"}},
-  {line:3,vars:{a:5,b:3,sum:8},changed:["sum"],out:"",note:{en:"Add a and b: 5 + 3 = 8. Store the result in sum.",ne:"a र b जोड्छ: 5 + 3 = 8। नतिजा sum मा राख्छ।"}},
-  {line:4,vars:{a:5,b:3,sum:8},changed:[],out:"8",note:{en:"Print the value of sum on the screen.",ne:"sum को मान स्क्रिनमा छाप्छ।"}}
- ]},
-{id:"even-or-odd",cls:11,tag:"C",file:"even-or-odd.c",
- title:{en:"Check even or odd",ne:"जोर वा बिजोर जाँच्ने"},
- code:["int n = 7;","if (n % 2 == 0)",'    printf("Even");',"else",'    printf("Odd");'],
- steps:[
-  {line:0,vars:{},changed:[],out:""},
-  {line:1,vars:{n:7},changed:["n"],out:"",note:{en:"Make a box named n and store 7 in it.",ne:"n नामको बाकस बनाएर त्यसमा 7 राख्छ।"}},
-  {line:2,vars:{n:7},changed:[],out:"",note:{en:"Check the condition: 7 % 2 is 1, not 0. The condition is false.",ne:"सर्त जाँच्छ: 7 % 2 = 1, 0 होइन। सर्त गलत हो।"}},
-  {line:4,vars:{n:7},changed:[],out:"",note:{en:"The condition was false, so line 3 is skipped and the else part runs.",ne:"सर्त गलत भएकाले लाइन 3 छोडिन्छ र else भाग चल्छ।"}},
-  {line:5,vars:{n:7},changed:[],out:"Odd",note:{en:"Print Odd on the screen.",ne:"Odd स्क्रिनमा छाप्छ।"}}
- ]},
-{id:"print-1-to-3",cls:11,tag:"C",file:"print-1-to-3.c",
- title:{en:"Print numbers 1 to 3",ne:"1 देखि 3 सम्मका संख्या छाप्ने"},
- code:["int i;","for (i = 1; i <= 3; i++)",'    printf("%d ", i);'],
- steps:[
-  {line:0,vars:{},changed:[],out:""},
-  {line:1,vars:{i:"?"},changed:["i"],out:"",note:{en:"Make a box named i. It has no value yet.",ne:"i नामको बाकस बनाउँछ। अहिले यसमा कुनै मान छैन।"}},
-  {line:2,vars:{i:1},changed:["i"],out:"",note:{en:"The loop starts with i = 1. Check 1 <= 3: true.",ne:"लुप i = 1 बाट सुरु हुन्छ। 1 <= 3 जाँच्छ: सही।"}},
-  {line:3,vars:{i:1},changed:[],out:"1",note:{en:"Print 1.",ne:"1 छाप्छ।"}},
-  {line:2,vars:{i:2},changed:["i"],out:"1",note:{en:"i++ adds 1, so i becomes 2. Check 2 <= 3: true.",ne:"i++ ले 1 थप्छ, त्यसैले i = 2 हुन्छ। 2 <= 3 जाँच्छ: सही।"}},
-  {line:3,vars:{i:2},changed:[],out:"1 2",note:{en:"Print 2.",ne:"2 छाप्छ।"}},
-  {line:2,vars:{i:3},changed:["i"],out:"1 2",note:{en:"i++ adds 1, so i becomes 3. Check 3 <= 3: true.",ne:"i++ ले 1 थप्छ, त्यसैले i = 3 हुन्छ। 3 <= 3 जाँच्छ: सही।"}},
-  {line:3,vars:{i:3},changed:[],out:"1 2 3",note:{en:"Print 3.",ne:"3 छाप्छ।"}},
-  {line:2,vars:{i:4},changed:["i"],out:"1 2 3",note:{en:"i++ makes i = 4. Check 4 <= 3: false. The loop ends.",ne:"i++ ले i = 4 बनाउँछ। 4 <= 3 जाँच्छ: गलत। लुप सकिन्छ।"}}
- ]}
+{
+"id":"display-name-class-school",
+"cls":11,
+"tag":"C",
+"file":"display-name-class-school.c",
+"title":{
+"en":"Display name, class and school",
+"ne":"नाम, कक्षा र विद्यालय देखाउने"
+},
+"code":[
+"printf(\"Name: Ram Sharma\\n\");",
+"printf(\"Class: 11\\n\");",
+"printf(\"School: Shree Secondary School\\n\");"
+],
+"steps":[
+{
+"line":0,
+"vars":{},
+"changed":[],
+"out":""
+},
+{
+"line":1,
+"vars":{},
+"changed":[],
+"out":"Name: Ram Sharma",
+"note":{
+"en":"Print the name on the screen. \\n moves to a new line.",
+"ne":"नाम स्क्रिनमा छाप्छ। \\n ले नयाँ लाइनमा लैजान्छ।"
+}
+},
+{
+"line":2,
+"vars":{},
+"changed":[],
+"out":"Name: Ram Sharma\nClass: 11",
+"note":{
+"en":"Print the class on a new line.",
+"ne":"कक्षा नयाँ लाइनमा छाप्छ।"
+}
+},
+{
+"line":3,
+"vars":{},
+"changed":[],
+"out":"Name: Ram Sharma\nClass: 11\nSchool: Shree Secondary School",
+"note":{
+"en":"Print the school on a new line.",
+"ne":"विद्यालय नयाँ लाइनमा छाप्छ।"
+}
+}
+]
+},
+{
+"id":"add-two-numbers",
+"cls":11,
+"tag":"C",
+"file":"add-two-numbers.c",
+"title":{
+"en":"Add two numbers",
+"ne":"दुई संख्याको जोड"
+},
+"code":[
+"int a = 5;",
+"int b = 3;",
+"int sum = a + b;",
+"printf(\"%d\", sum);"
+],
+"steps":[
+{
+"line":0,
+"vars":{},
+"changed":[],
+"out":""
+},
+{
+"line":1,
+"vars":{
+"a":5
+},
+"changed":[
+"a"
+],
+"out":"",
+"note":{
+"en":"Make a box named a and store 5 in it.",
+"ne":"a नामको बाकस बनाएर त्यसमा 5 राख्छ।"
+}
+},
+{
+"line":2,
+"vars":{
+"a":5,
+"b":3
+},
+"changed":[
+"b"
+],
+"out":"",
+"note":{
+"en":"Make a box named b and store 3 in it.",
+"ne":"b नामको बाकस बनाएर त्यसमा 3 राख्छ।"
+}
+},
+{
+"line":3,
+"vars":{
+"a":5,
+"b":3,
+"sum":8
+},
+"changed":[
+"sum"
+],
+"out":"",
+"note":{
+"en":"Add a and b: 5 + 3 = 8. Store the result in sum.",
+"ne":"a र b जोड्छ: 5 + 3 = 8। नतिजा sum मा राख्छ।"
+}
+},
+{
+"line":4,
+"vars":{
+"a":5,
+"b":3,
+"sum":8
+},
+"changed":[],
+"out":"8",
+"note":{
+"en":"Print the value of sum on the screen.",
+"ne":"sum को मान स्क्रिनमा छाप्छ।"
+}
+}
+]
+},
+{
+"id":"subtract-multiply-divide",
+"cls":11,
+"tag":"C",
+"file":"subtract-multiply-divide.c",
+"title":{
+"en":"Subtract, multiply and divide",
+"ne":"घटाउ, गुणन र भाग"
+},
+"code":[
+"int a = 12;",
+"int b = 4;",
+"int diff = a - b;",
+"int prod = a * b;",
+"int quo = a / b;",
+"printf(\"Difference: %d\\n\", diff);",
+"printf(\"Product: %d\\n\", prod);",
+"printf(\"Quotient: %d\\n\", quo);"
+],
+"steps":[
+{
+"line":0,
+"vars":{},
+"changed":[],
+"out":""
+},
+{
+"line":1,
+"vars":{
+"a":12
+},
+"changed":[
+"a"
+],
+"out":"",
+"note":{
+"en":"Make a box named a and store 12 in it.",
+"ne":"a नामको बाकस बनाएर त्यसमा 12 राख्छ।"
+}
+},
+{
+"line":2,
+"vars":{
+"a":12,
+"b":4
+},
+"changed":[
+"b"
+],
+"out":"",
+"note":{
+"en":"Make a box named b and store 4 in it.",
+"ne":"b नामको बाकस बनाएर त्यसमा 4 राख्छ।"
+}
+},
+{
+"line":3,
+"vars":{
+"a":12,
+"b":4,
+"diff":8
+},
+"changed":[
+"diff"
+],
+"out":"",
+"note":{
+"en":"Subtract: 12 - 4 = 8. Store the result in diff.",
+"ne":"घटाउँछ: 12 - 4 = 8। नतिजा diff मा राख्छ।"
+}
+},
+{
+"line":4,
+"vars":{
+"a":12,
+"b":4,
+"diff":8,
+"prod":48
+},
+"changed":[
+"prod"
+],
+"out":"",
+"note":{
+"en":"Multiply: 12 * 4 = 48. Store the result in prod.",
+"ne":"गुणन गर्छ: 12 * 4 = 48। नतिजा prod मा राख्छ।"
+}
+},
+{
+"line":5,
+"vars":{
+"a":12,
+"b":4,
+"diff":8,
+"prod":48,
+"quo":3
+},
+"changed":[
+"quo"
+],
+"out":"",
+"note":{
+"en":"Divide: 12 / 4 = 3. Store the result in quo.",
+"ne":"भाग गर्छ: 12 / 4 = 3। नतिजा quo मा राख्छ।"
+}
+},
+{
+"line":6,
+"vars":{
+"a":12,
+"b":4,
+"diff":8,
+"prod":48,
+"quo":3
+},
+"changed":[],
+"out":"Difference: 8",
+"note":{
+"en":"Print the difference.",
+"ne":"फरक छाप्छ।"
+}
+},
+{
+"line":7,
+"vars":{
+"a":12,
+"b":4,
+"diff":8,
+"prod":48,
+"quo":3
+},
+"changed":[],
+"out":"Difference: 8\nProduct: 48",
+"note":{
+"en":"Print the product.",
+"ne":"गुणनफल छाप्छ।"
+}
+},
+{
+"line":8,
+"vars":{
+"a":12,
+"b":4,
+"diff":8,
+"prod":48,
+"quo":3
+},
+"changed":[],
+"out":"Difference: 8\nProduct: 48\nQuotient: 3",
+"note":{
+"en":"Print the quotient.",
+"ne":"भागफल छाप्छ।"
+}
+}
+]
+},
+{
+"id":"circle-area",
+"cls":11,
+"tag":"C",
+"file":"circle-area.c",
+"title":{
+"en":"Area of a circle",
+"ne":"वृत्तको क्षेत्रफल"
+},
+"code":[
+"float r = 5;",
+"float pi = 3.14;",
+"float area = pi * r * r;",
+"printf(\"%.2f\", area);"
+],
+"steps":[
+{
+"line":0,
+"vars":{},
+"changed":[],
+"out":""
+},
+{
+"line":1,
+"vars":{
+"r":5
+},
+"changed":[
+"r"
+],
+"out":"",
+"note":{
+"en":"Make a box named r and store 5 in it (the radius).",
+"ne":"r नामको बाकस बनाएर त्यसमा 5 राख्छ (अर्धव्यास)।"
+}
+},
+{
+"line":2,
+"vars":{
+"r":5,
+"pi":3.14
+},
+"changed":[
+"pi"
+],
+"out":"",
+"note":{
+"en":"Make a box named pi and store 3.14 in it.",
+"ne":"pi नामको बाकस बनाएर त्यसमा 3.14 राख्छ।"
+}
+},
+{
+"line":3,
+"vars":{
+"r":5,
+"pi":3.14,
+"area":78.5
+},
+"changed":[
+"area"
+],
+"out":"",
+"note":{
+"en":"Area = pi * r * r = 3.14 * 5 * 5 = 78.5. Store it in area.",
+"ne":"क्षेत्रफल = pi * r * r = 3.14 * 5 * 5 = 78.5। area मा राख्छ।"
+}
+},
+{
+"line":4,
+"vars":{
+"r":5,
+"pi":3.14,
+"area":78.5
+},
+"changed":[],
+"out":"78.50",
+"note":{
+"en":"Print area with 2 digits after the decimal point: 78.50.",
+"ne":"area लाई दशमलवपछि 2 अङ्कसहित छाप्छ: 78.50।"
+}
+}
+]
+},
+{
+"id":"rectangle-area-perimeter",
+"cls":11,
+"tag":"C",
+"file":"rectangle-area-perimeter.c",
+"title":{
+"en":"Area and perimeter of a rectangle",
+"ne":"आयतको क्षेत्रफल र परिमिति"
+},
+"code":[
+"int l = 8;",
+"int b = 5;",
+"int area = l * b;",
+"int perimeter = 2 * (l + b);",
+"printf(\"Area: %d\\n\", area);",
+"printf(\"Perimeter: %d\\n\", perimeter);"
+],
+"steps":[
+{
+"line":0,
+"vars":{},
+"changed":[],
+"out":""
+},
+{
+"line":1,
+"vars":{
+"l":8
+},
+"changed":[
+"l"
+],
+"out":"",
+"note":{
+"en":"Make a box named l (length) and store 8 in it.",
+"ne":"l (लम्बाइ) नामको बाकस बनाएर त्यसमा 8 राख्छ।"
+}
+},
+{
+"line":2,
+"vars":{
+"l":8,
+"b":5
+},
+"changed":[
+"b"
+],
+"out":"",
+"note":{
+"en":"Make a box named b (breadth) and store 5 in it.",
+"ne":"b (चौडाइ) नामको बाकस बनाएर त्यसमा 5 राख्छ।"
+}
+},
+{
+"line":3,
+"vars":{
+"l":8,
+"b":5,
+"area":40
+},
+"changed":[
+"area"
+],
+"out":"",
+"note":{
+"en":"Area = l * b = 8 * 5 = 40. Store it in area.",
+"ne":"क्षेत्रफल = l * b = 8 * 5 = 40। area मा राख्छ।"
+}
+},
+{
+"line":4,
+"vars":{
+"l":8,
+"b":5,
+"area":40,
+"perimeter":26
+},
+"changed":[
+"perimeter"
+],
+"out":"",
+"note":{
+"en":"Perimeter = 2 * (l + b) = 2 * 13 = 26. Store it in perimeter.",
+"ne":"परिमिति = 2 * (l + b) = 2 * 13 = 26। perimeter मा राख्छ।"
+}
+},
+{
+"line":5,
+"vars":{
+"l":8,
+"b":5,
+"area":40,
+"perimeter":26
+},
+"changed":[],
+"out":"Area: 40",
+"note":{
+"en":"Print the area.",
+"ne":"क्षेत्रफल छाप्छ।"
+}
+},
+{
+"line":6,
+"vars":{
+"l":8,
+"b":5,
+"area":40,
+"perimeter":26
+},
+"changed":[],
+"out":"Area: 40\nPerimeter: 26",
+"note":{
+"en":"Print the perimeter.",
+"ne":"परिमिति छाप्छ।"
+}
+}
+]
+}
 ];
 
 var lang="en";
