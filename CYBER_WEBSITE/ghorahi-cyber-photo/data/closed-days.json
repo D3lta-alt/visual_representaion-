@@ -1,5 +1,0 @@
-{
-  "_help": "weeklyClosed: days closed every week. 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday. specialDates: one-off closures. Add one entry per date, using the Nepali (BS) date as YYYY-MM-DD, for example { \"bs\": \"2083-08-10\", \"note\": { \"en\": \"Closed for a family event\", \"ne\": \"पारिवारिक कार्यक्रमका कारण बन्द\" } }. The note is optional. Separate entries with commas.",
-  "weeklyClosed": [6],
-  "specialDates": []
-}

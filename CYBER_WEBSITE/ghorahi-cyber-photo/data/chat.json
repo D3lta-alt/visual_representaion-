@@ -1,1 +1,0 @@
-{"_help":"endpoint is the chat proxy address (see ai-proxy/README.md). Leave it empty to use only the built-in answers.","endpoint":"","maxLength":400,"timeoutMs":20000}
