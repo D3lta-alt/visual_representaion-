@@ -25,7 +25,7 @@ brand:"neb-visual",home:"Home",cs:"Computer Science",chem:"Chemistry",
 h1:"See how programs and reactions really work",
 sub:"Visual lessons for NEB classes 11 and 12. Pick a subject to start.",
 csDesc:"Programs from the syllabus, run one line at a time.",
-chemDesc:"Reactions from the syllabus, animated step by step.",
+chemDesc:"Class 11 reactions chapter by chapter, with name reactions kept separate.",
 open:"Open",soon:"Coming soon",
 chooseClass:"Choose your class",c11:"Class 11",c12:"Class 12",
 c11d:"Programs from the class 11 syllabus",c12d:"Programs from the class 12 syllabus",
@@ -36,14 +36,21 @@ stepOf:"Step {i} of {n}",vars:"Variables",out:"Output",noVars:"No variables yet.
 ready:"Ready. Press Next to run the first line.",
 nf:"Page not found",nfLink:"Go to the home page",
 foot:"NEB classes 11 and 12",
-stack:"Call stack",empty:"(empty)"
+stack:"Call stack",empty:"(empty)",
+chemH1:"Class 11 chemistry",chemSub:"Reactions chapter by chapter. Plain reactions and name reactions are kept apart.",
+rxs:"Reactions",nms:"Name reactions",prs:"Laws, rules and methods",
+nR:"{n} reactions",nN:"{n} named",nP:"{n} principles",
+star:"Extra: often asked in exams, but may not be in the NEB syllabus.",
+prev:"Previous",nxt:"Next",
+chc11d:"Reactions from the class 11 syllabus",chc12d:"Reactions from the class 12 syllabus",
+chemH12:"Class 12 chemistry",chemEmptyT:"No reactions here yet",chemEmptyB:"Class 12 chemistry will be added soon."
 },
 ne:{
 brand:"neb-visual",home:"गृहपृष्ठ",cs:"कम्प्युटर विज्ञान",chem:"रसायन विज्ञान",
 h1:"प्रोग्राम र रासायनिक अभिक्रिया कसरी चल्छन्, आफ्नै आँखाले हेर्नुहोस्",
 sub:"एनईबी कक्षा ११ र १२ का लागि दृश्यात्मक पाठ। सुरु गर्न विषय छान्नुहोस्।",
 csDesc:"पाठ्यक्रमका प्रोग्राम, एक पटकमा एक लाइन चलाएर।",
-chemDesc:"पाठ्यक्रमका रासायनिक अभिक्रिया, चरणबद्ध एनिमेसनमा।",
+chemDesc:"कक्षा ११ का रासायनिक अभिक्रिया अध्याय अनुसार, नामकरण गरिएका अभिक्रिया छुट्टै।",
 open:"खोल्नुहोस्",soon:"छिट्टै आउँदैछ",
 chooseClass:"आफ्नो कक्षा छान्नुहोस्",c11:"कक्षा ११",c12:"कक्षा १२",
 c11d:"कक्षा ११ को पाठ्यक्रमका प्रोग्राम",c12d:"कक्षा १२ को पाठ्यक्रमका प्रोग्राम",
@@ -54,7 +61,14 @@ stepOf:"चरण {i} / {n}",vars:"भेरिएबल",out:"आउटपु�
 ready:"तयार। पहिलो लाइन चलाउन 'अर्को' थिच्नुहोस्।",
 nf:"पेज फेला परेन",nfLink:"गृहपृष्ठमा जानुहोस्",
 foot:"एनईबी कक्षा ११ र १२",
-stack:"कल स्ट्याक",empty:"(खाली)"
+stack:"कल स्ट्याक",empty:"(खाली)",
+chemH1:"कक्षा ११ रसायन विज्ञान",chemSub:"अध्याय अनुसार अभिक्रियाहरू। साधारण अभिक्रिया र नामकरण गरिएका अभिक्रिया छुट्टाछुट्टै राखिएका छन्।",
+rxs:"अभिक्रियाहरू",nms:"नामकरण गरिएका अभिक्रियाहरू",prs:"नियम, सिद्धान्त र विधिहरू",
+nR:"{n} अभिक्रिया",nN:"{n} नामकरण गरिएको",nP:"{n} सिद्धान्त",
+star:"थप: परीक्षामा प्रायः सोधिन्छ, तर एनईबी पाठ्यक्रममा नहुन सक्छ।",
+prev:"अघिल्लो",nxt:"अर्को",
+chc11d:"कक्षा ११ को पाठ्यक्रमका अभिक्रिया",chc12d:"कक्षा १२ को पाठ्यक्रमका अभिक्रिया",
+chemH12:"कक्षा १२ रसायन विज्ञान",chemEmptyT:"यहाँ अहिले कुनै अभिक्रिया छैन",chemEmptyB:"कक्षा १२ को रसायन विज्ञान छिट्टै थपिनेछ।"
 }};
 
 var P=[
@@ -581,7 +595,7 @@ function home(){
    '<p class="sub">'+t("sub")+'</p>'+
    '<div class="grid">'+
    '<a class="card go" href="#/classes"><h2>'+t("cs")+'</h2><p>'+t("csDesc")+'</p><span class="tag">'+t("open")+'</span></a>'+
-   '<div class="card"><h2>'+t("chem")+'</h2><p>'+t("chemDesc")+'</p><span class="tag">'+t("soon")+'</span></div>'+
+   '<a class="card go" href="#/chem"><h2>'+t("chem")+'</h2><p>'+t("chemDesc")+'</p><span class="tag">'+t("open")+'</span></a>'+
    '</div></div>';
 }
 
@@ -724,6 +738,283 @@ function notFound(){
   app.innerHTML='<div class="wrap"><h1>'+t("nf")+'</h1><p><a href="#/">'+t("nfLink")+'</a></p></div>';
 }
 
+var CH=[
+{id:"redox",t:{en:"Redox",ne:"अक्सीकरण–अपचयन (रेडक्स)"},
+r:[
+["2H₂O₂ → 2H₂O + O₂",{en:"disproportionation",ne:"असमानुपातन"}],
+["Cl₂ + 2OH⁻ → Cl⁻ + ClO⁻ + H₂O",{en:"disproportionation",ne:"असमानुपातन"}],
+["Zn + CuSO₄ → ZnSO₄ + Cu",{en:"displacement",ne:"विस्थापन"}],
+["MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O",{en:"KMnO₄ titration",ne:"KMnO₄ टाइट्रेसन"}],
+["Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O",{en:"K₂Cr₂O₇ titration",ne:"K₂Cr₂O₇ टाइट्रेसन"}]
+],n:[],p:[]},
+
+{id:"equilibrium",t:{en:"Equilibrium",ne:"सन्तुलन"},
+r:[
+["PCl₅ ⇌ PCl₃ + Cl₂"],
+["N₂O₄ ⇌ 2NO₂"]
+],
+n:[
+["Haber process","N₂ + 3H₂ ⇌ 2NH₃","Fe, 200 atm, 700 K"],
+["Contact process","2SO₂ + O₂ ⇌ 2SO₃","V₂O₅"]
+],
+p:[
+["Le Chatelier's principle",{en:"A system at equilibrium shifts to oppose any change made to it.",ne:"सन्तुलनमा रहेको प्रणालीले गरिएको परिवर्तनको विरोध गर्ने दिशातिर सर्छ।"}]
+]},
+
+{id:"hydrogen",t:{en:"Hydrogen",ne:"हाइड्रोजन"},
+r:[
+["Zn + 2HCl → ZnCl₂ + H₂"],
+["C + H₂O → CO + H₂","1270 K"],
+["CH₄ + H₂O → CO + 3H₂","Ni, 1270 K"],
+["2Na + H₂ → 2NaH",{en:"ionic hydride",ne:"आयनिक हाइड्राइड"}],
+["BaO₂ + H₂SO₄ → BaSO₄ + H₂O₂"],
+["2I⁻ + H₂O₂ + 2H⁺ → I₂ + 2H₂O",{en:"H₂O₂ as oxidising agent, acidic medium",ne:"H₂O₂ अक्सीकारक, अम्लीय माध्यम"}],
+["2MnO₄⁻ + 6H⁺ + 5H₂O₂ → 2Mn²⁺ + 8H₂O + 5O₂",{en:"H₂O₂ as reducing agent, acidic medium",ne:"H₂O₂ अपचायक, अम्लीय माध्यम"}],
+["PbS + 4H₂O₂ → PbSO₄ + 4H₂O"],
+["Ca(HCO₃)₂ → CaCO₃ + H₂O + CO₂",{en:"boiling (temporary hardness)",ne:"उमाल्दा (अस्थायी कठोरता)"}],
+["MCl₂ + Na₂CO₃ → MCO₃ + 2NaCl","M = Ca, Mg"],
+["2C₁₇H₃₅COONa + M²⁺ → (C₁₇H₃₅COO)₂M + 2Na⁺",{en:"soap scum",ne:"साबुनको फोहोर (स्कम)"}],
+["2RNa + M²⁺ → R₂M + 2Na⁺",{en:"ion exchange",ne:"आयन विनिमय"}]
+],
+n:[
+["Water gas shift","CO + H₂O → CO₂ + H₂","Fe₂O₃/Cr₂O₃, 673 K"],
+["Clark's method","Ca(HCO₃)₂ + Ca(OH)₂ → 2CaCO₃ + 2H₂O"],
+["Calgon method (step 1)","Na₆P₆O₁₈ → 2Na⁺ + Na₄P₆O₁₈²⁻"],
+["Calgon method (step 2)","M²⁺ + Na₄P₆O₁₈²⁻ → [Na₂MP₆O₁₈] + 2Na⁺","M = Ca, Mg"],
+["Lime-soda process","CaCl₂ + Na₂CO₃ → CaCO₃ + 2NaCl","",1]
+],p:[]},
+
+{id:"s-block",t:{en:"s-Block elements",ne:"s-ब्लक तत्त्वहरू"},
+r:[
+["4Li + O₂ → 2Li₂O"],
+["2Na + O₂ → Na₂O₂"],
+["K + O₂ → KO₂"],
+["6Li + N₂ → 2Li₃N"],
+["3Mg + N₂ → Mg₃N₂"],
+["Mg₃N₂ + 6H₂O → 3Mg(OH)₂ + 2NH₃"],
+["2Na + 2H₂O → 2NaOH + H₂"],
+["Na₂O₂ + 2H₂O → 2NaOH + H₂O₂"],
+["2KO₂ + 2H₂O → 2KOH + H₂O₂ + O₂"],
+["2NaHCO₃ → Na₂CO₃ + H₂O + CO₂"],
+["Li₂CO₃ → Li₂O + CO₂"],
+["4LiNO₃ → 2Li₂O + 4NO₂ + O₂"],
+["2NaNO₃ → 2NaNO₂ + O₂"],
+["CaCO₃ → CaO + CO₂","1070–1270 K"],
+["CaO + H₂O → Ca(OH)₂"],
+["Ca(OH)₂ + CO₂ → CaCO₃ + H₂O",{en:"lime water turns milky",ne:"चुनपानी दूधिलो हुन्छ"}],
+["CaO + SiO₂ → CaSiO₃"],
+["Be(OH)₂ + 2OH⁻ → [Be(OH)₄]²⁻",{en:"amphoteric",ne:"उभयधर्मी"}],
+["2CaSO₄·2H₂O → (CaSO₄)₂·H₂O + 3H₂O",{en:"393 K, plaster of Paris",ne:"393 K, प्लास्टर अफ प्यारिस"}]
+],
+n:[
+["Solvay process","NaCl + NH₃ + CO₂ + H₂O → NaHCO₃ + NH₄Cl"],
+["Castner–Kellner process","2NaCl + 2H₂O → 2NaOH + H₂ + Cl₂",{en:"electrolysis of brine, Hg cathode",ne:"नुनिलो पानीको विद्युत् अपघटन, Hg क्याथोड"}],
+["Downs process","2NaCl → 2Na + Cl₂",{en:"electrolysis of molten NaCl + CaCl₂",ne:"पग्लिएको NaCl + CaCl₂ को विद्युत् अपघटन"}]
+],p:[]},
+
+{id:"p-group-13",t:{en:"p-Block: group 13",ne:"p-ब्लक: समूह १३"},
+r:[
+["Na₂B₄O₇·10H₂O → Na₂B₄O₇ + 10H₂O",{en:"heating borax",ne:"बोराक्स तताउँदा"}],
+["Na₂B₄O₇ → B₂O₃ + 2NaBO₂",{en:"borax bead test",ne:"बोराक्स बिड परीक्षण"}],
+["Na₂B₄O₇ + 2HCl + 5H₂O → 2NaCl + 4H₃BO₃"],
+["H₃BO₃ → HBO₂ → B₂O₃",{en:"on heating",ne:"तताउँदा"}],
+["H₃BO₃ + H₂O ⇌ [B(OH)₄]⁻ + H⁺",{en:"Lewis acid",ne:"लुईस अम्ल"}],
+["4B + 3O₂ → 2B₂O₃"],
+["2B + N₂ → 2BN"],
+["2BF₃ + 6LiH → B₂H₆ + 6LiF"],
+["B₂H₆ + 3O₂ → B₂O₃ + 3H₂O"],
+["B₂H₆ + 6H₂O → 2H₃BO₃ + 6H₂"],
+["BF₃ + NH₃ → F₃B←NH₃"],
+["4Al + 3O₂ → 2Al₂O₃"],
+["2Al + 6HCl → 2AlCl₃ + 3H₂"],
+["2Al + 2NaOH + 6H₂O → 2Na[Al(OH)₄] + 3H₂"],
+["Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O"],
+["Al₂O₃ + 2NaOH + 3H₂O → 2Na[Al(OH)₄]",{en:"amphoteric",ne:"उभयधर्मी"}]
+],
+n:[
+["Bayer's process","Al₂O₃·xH₂O + 2NaOH → 2NaAlO₂ + (x+1)H₂O",{en:"purifying bauxite",ne:"बक्साइट शुद्धीकरण"},1],
+["Hall–Héroult process","2Al₂O₃ → 4Al + 3O₂",{en:"electrolysis in molten cryolite",ne:"पग्लिएको क्रायोलाइटमा विद्युत् अपघटन"},1]
+],p:[]},
+
+{id:"p-group-14",t:{en:"p-Block: group 14",ne:"p-ब्लक: समूह १४"},
+r:[
+["2C + O₂ → 2CO",{en:"limited oxygen",ne:"सीमित अक्सिजन"}],
+["C + O₂ → CO₂",{en:"excess oxygen",ne:"प्रशस्त अक्सिजन"}],
+["Fe₂O₃ + 3CO → 2Fe + 3CO₂"],
+["CO₂ + H₂O ⇌ H₂CO₃"],
+["SiO₂ + 2NaOH → Na₂SiO₃ + H₂O"],
+["SiO₂ + 4HF → SiF₄ + 2H₂O"],
+["SiO₂ + 2Mg → Si + 2MgO"],
+["Si + 2Cl₂ → SiCl₄"],
+["SiCl₄ + 4H₂O → Si(OH)₄ + 4HCl"],
+["R₂SiCl₂ + 2H₂O → R₂Si(OH)₂",{en:"then polymerises to silicone",ne:"त्यसपछि बहुलकीकरण भई सिलिकोन बन्छ"}],
+["PbO₂ + 4HCl → PbCl₂ + Cl₂ + 2H₂O"]
+],n:[],p:[]},
+
+{id:"organic-analysis",t:{en:"Organic analysis",ne:"कार्बनिक यौगिकको विश्लेषण"},
+r:[
+["Na + C + N → NaCN",{en:"sodium fusion",ne:"सोडियम फ्युजन"}],
+["2Na + S → Na₂S"],
+["Na + X → NaX","X = Cl, Br, I"],
+["3[Fe(CN)₆]⁴⁻ + 4Fe³⁺ → Fe₄[Fe(CN)₆]₃",{en:"Prussian blue (nitrogen test)",ne:"प्रसियन ब्लु (नाइट्रोजन परीक्षण)"}],
+["Fe³⁺ + SCN⁻ → [Fe(SCN)]²⁺",{en:"blood-red colour (N and S together)",ne:"रगत रातो रङ (N र S दुवै भएमा)"}],
+["Pb²⁺ + S²⁻ → PbS",{en:"black precipitate (sulphur test)",ne:"कालो अवक्षेप (सल्फर परीक्षण)"}]
+],n:[],
+p:[
+["Lassaigne's test",{en:"Sodium fusion extract detects nitrogen, sulphur and halogens.",ne:"सोडियम फ्युजन निस्सारणले नाइट्रोजन, सल्फर र हेलोजेन पत्ता लगाउँछ।"}],
+["Beilstein test",{en:"A green flame with a copper wire shows a halogen.",ne:"तामाको तारमा हरियो ज्वाला आए हेलोजेन हुन्छ।"},1],
+["Duma's method",{en:"N₂ is collected over KOH. % N = (28 × V × 100) / (22400 × W)",ne:"N₂ KOH माथि सङ्कलन गरिन्छ। % N = (28 × V × 100) / (22400 × W)"}],
+["Kjeldahl's method",{en:"N → (NH₄)₂SO₄ → NH₃. % N = (1.4 × M × 2 × V) / W",ne:"N → (NH₄)₂SO₄ → NH₃। % N = (1.4 × M × 2 × V) / W"}],
+["Carius method",{en:"Halogens are weighed as AgX and sulphur as BaSO₄.",ne:"हेलोजेन AgX र सल्फर BaSO₄ का रूपमा तौलिन्छ।"}]
+]},
+
+{id:"alkanes",t:{en:"Alkanes",ne:"एल्केन"},
+r:[
+["RCOONa + NaOH → R–H + Na₂CO₃","CaO, heat"],
+["CH₄ + Cl₂ → CH₃Cl + HCl","hν"],
+["CₙH₂ₙ₊₂ + (3n+1)/2 O₂ → nCO₂ + (n+1)H₂O",{en:"combustion",ne:"दहन"}]
+],
+n:[
+["Wurtz reaction","2R–X + 2Na → R–R + 2NaX",{en:"dry ether",ne:"सुख्खा ईथर"}],
+["Frankland reaction","2R–X + Zn → R–R + ZnX₂","",1],
+["Corey–House reaction","R₂CuLi + R'–X → R–R' + RCu + LiX","",1],
+["Kolbe electrolysis","2RCOONa + 2H₂O → R–R + 2CO₂ + H₂ + 2NaOH",{en:"electrolysis",ne:"विद्युत् अपघटन"}],
+["Sabatier–Senderens reduction","alkene or alkyne + H₂ → alkane","Ni, 523–573 K"]
+],p:[]},
+
+{id:"alkenes",t:{en:"Alkenes",ne:"एल्किन"},
+r:[
+["C₂H₅OH → C₂H₄ + H₂O","conc. H₂SO₄, 443 K"],
+["R–CH₂–CH₂X → R–CH=CH₂ + HX","alc. KOH"],
+["CH₂=CH₂ + Br₂ → BrCH₂CH₂Br",{en:"orange colour disappears",ne:"सुन्तला रङ हराउँछ"}],
+["CH₂=CH₂ + H₂O → C₂H₅OH","H⁺"],
+["nCH₂=CH₂ → (–CH₂–CH₂–)ₙ",{en:"polymerisation",ne:"बहुलकीकरण"}]
+],
+n:[
+["Markovnikov's rule","CH₃CH=CH₂ + HBr → CH₃CHBrCH₃"],
+["Kharasch (peroxide) effect","CH₃CH=CH₂ + HBr → CH₃CH₂CH₂Br",{en:"peroxide, HBr only",ne:"परअक्साइड, HBr मात्र"}],
+["Baeyer's test","CH₂=CH₂ + [O] + H₂O → HOCH₂CH₂OH",{en:"cold dilute alkaline KMnO₄, purple colour fades",ne:"चिसो तनु क्षारीय KMnO₄, बैजनी रङ हराउँछ"}],
+["Ozonolysis","R–CH=CH–R' + O₃ → ozonide → RCHO + R'CHO","Zn/H₂O"],
+["Hydroboration–oxidation","CH₃CH=CH₂ → (CH₃CH₂CH₂)₃B → CH₃CH₂CH₂OH","B₂H₆, then H₂O₂/OH⁻","1"]
+],
+p:[
+["Saytzeff's rule",{en:"In elimination, the more substituted alkene is the major product.",ne:"विलोपन अभिक्रियामा बढी प्रतिस्थापित एल्किन मुख्य उत्पाद हुन्छ।"}]
+]},
+
+{id:"alkynes",t:{en:"Alkynes",ne:"एल्काइन"},
+r:[
+["CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂"],
+["Vicinal dihalide + 2KOH → alkyne + 2KX + 2H₂O","alc. KOH"],
+["2HC≡CH + 2Na → 2HC≡CNa + H₂",{en:"acidic hydrogen",ne:"अम्लीय हाइड्रोजन"}],
+["R–C≡C–H + ammoniacal AgNO₃ → white precipitate",{en:"terminal alkynes only",ne:"अन्तिम (terminal) एल्काइन मात्र"}],
+["R–C≡C–H + ammoniacal Cu₂Cl₂ → red precipitate",{en:"terminal alkynes only",ne:"अन्तिम (terminal) एल्काइन मात्र"}],
+["HC≡CH + H₂O → CH₃CHO","HgSO₄, H₂SO₄"],
+["alkyne + H₂ → trans-alkene","Na, liq. NH₃"],
+["3C₂H₂ → C₆H₆",{en:"red-hot iron tube, 873 K",ne:"रातो तातो फलामको नली, 873 K"}]
+],
+n:[
+["Lindlar reduction","alkyne + H₂ → cis-alkene","Pd/CaCO₃, quinoline"]
+],p:[]},
+
+{id:"benzene",t:{en:"Benzene",ne:"बेन्जिन"},
+r:[
+["C₆H₆ + HNO₃ → C₆H₅NO₂ + H₂O",{en:"nitration: conc. H₂SO₄, 323–333 K",ne:"नाइट्रेसन: सान्द्र H₂SO₄, 323–333 K"}],
+["C₆H₆ + Cl₂ → C₆H₅Cl + HCl",{en:"halogenation: anhydrous FeCl₃",ne:"हेलोजेनेसन: निर्जल FeCl₃"}],
+["C₆H₆ + H₂SO₄ → C₆H₅SO₃H + H₂O",{en:"sulphonation: fuming H₂SO₄",ne:"सल्फोनेसन: धूम्रित H₂SO₄"}],
+["C₆H₆ + 3H₂ → C₆H₁₂","Ni"],
+["C₆H₆ + 3Cl₂ → C₆H₆Cl₆","hν"],
+["C₆H₅COONa + NaOH → C₆H₆ + Na₂CO₃","CaO, heat"],
+["C₆H₅OH + Zn → C₆H₆ + ZnO"]
+],
+n:[
+["Friedel–Crafts alkylation","C₆H₆ + RCl → C₆H₅R + HCl",{en:"anhydrous AlCl₃",ne:"निर्जल AlCl₃"}],
+["Friedel–Crafts acylation","C₆H₆ + RCOCl → C₆H₅COR + HCl",{en:"anhydrous AlCl₃",ne:"निर्जल AlCl₃"}],
+["Wurtz–Fittig reaction","Ar–X + R–X + 2Na → Ar–R + 2NaX","",1],
+["Fittig reaction","2Ar–X + 2Na → Ar–Ar + 2NaX","",1],
+["Birch reduction","C₆H₆ → 1,4-cyclohexadiene","Na, liq. NH₃, EtOH",1]
+],p:[]},
+
+{id:"environmental",t:{en:"Environmental chemistry",ne:"वातावरणीय रसायन"},
+r:[
+["2SO₂ + O₂ + 2H₂O → 2H₂SO₄",{en:"acid rain",ne:"अम्लीय वर्षा"}],
+["CF₂Cl₂ → Cl• + •CF₂Cl","UV"],
+["Cl• + O₃ → ClO• + O₂"],
+["ClO• + O → Cl• + O₂"]
+],n:[],p:[]},
+
+{id:"laws",t:{en:"Thermodynamics and atomic structure",ne:"ऊष्मागतिकी र परमाणु संरचना"},
+r:[],n:[],
+p:[
+["Hess's law",{en:"The enthalpy change of a reaction is the same whichever path it takes.",ne:"अभिक्रियाको इन्थाल्पी परिवर्तन जुन बाटो अपनाए पनि उही हुन्छ।"}],
+["Born–Haber cycle",{en:"Used to find lattice enthalpy.",ne:"जालक इन्थाल्पी पत्ता लगाउन प्रयोग गरिन्छ।"}],
+["Hund's rule",{en:"Orbitals of equal energy are filled singly first.",ne:"समान ऊर्जाका कक्षकहरू पहिले एक-एक इलेक्ट्रोनले भरिन्छन्।"}],
+["Aufbau principle",{en:"Electrons fill the lowest-energy orbitals first.",ne:"इलेक्ट्रोन पहिले कम ऊर्जाका कक्षकमा भरिन्छन्।"}],
+["Pauli exclusion principle",{en:"No two electrons in an atom have the same four quantum numbers.",ne:"एउटै परमाणुका कुनै दुई इलेक्ट्रोनका चारवटै क्वान्टम सङ्ख्या उस्तै हुँदैनन्।"}],
+["Heisenberg's uncertainty principle",{en:"Δx · Δp ≥ h/4π",ne:"Δx · Δp ≥ h/4π"}]
+]}
+];
+
+function N(x){return typeof x==="string"?x:L(x)}
+function fill(s,n){return s.replace("{n}",n)}
+
+function chemClasses(){
+  setCrumbs([{label:t("chem")}]);
+  app.innerHTML='<div class="wrap"><h1>'+t("chooseClass")+'</h1><div class="grid">'+
+   '<a class="card go" href="#/chem/11"><h2>'+t("c11")+'</h2><p>'+t("chc11d")+'</p></a>'+
+   '<a class="card go" href="#/chem/12"><h2>'+t("c12")+'</h2><p>'+t("chc12d")+'</p></a>'+
+   '</div></div>';
+}
+
+function chemList(cl){
+  setCrumbs([{label:t("chem"),href:"#/chem"},{label:t("c"+cl)}]);
+  if(cl!=="11"){
+    app.innerHTML='<div class="wrap"><h1>'+t("chemH12")+'</h1><div class="empty"><h2>'+t("chemEmptyT")+'</h2><p>'+t("chemEmptyB")+'</p></div></div>';
+    return;
+  }
+  var h='<div class="wrap"><h1>'+t("chemH1")+'</h1><p class="sub">'+t("chemSub")+'</p>';
+  CH.forEach(function(c,i){
+    var fn=c.r.length?fill(t("nR"),c.r.length):(c.p.length?fill(t("nP"),c.p.length):"");
+    h+='<a class="row" href="#/chem/11/'+c.id+'"><span class="n">'+(i+1)+'</span><span class="ti">'+esc(L(c.t))+'</span>'+
+      '<span class="fn">'+fn+'</span>'+
+      (c.n.length?'<span class="tg">'+fill(t("nN"),c.n.length)+'</span>':'')+'</a>';
+  });
+  app.innerHTML=h+'</div>';
+}
+
+function chemPage(id){
+  var i=-1;
+  CH.forEach(function(c,k){if(c.id===id)i=k});
+  if(i<0)return notFound();
+  var c=CH[i],star=false,h;
+  function st(x){if(x){star=true;return '<span class="st" title="'+esc(t("star"))+'">★</span>'}return ""}
+  setCrumbs([{label:t("chem"),href:"#/chem"},{label:t("c11"),href:"#/chem/11"},{label:esc(L(c.t))}]);
+  h='<div class="wrap"><h1>'+esc(L(c.t))+'</h1>';
+  if(c.r.length){
+    h+='<h2 class="sec">'+t("rxs")+'</h2>';
+    c.r.forEach(function(x){
+      h+='<div class="rx"><span class="eq">'+esc(x[0])+'</span>'+(x[1]?'<span class="cn">'+esc(N(x[1]))+'</span>':'')+'</div>';
+    });
+  }
+  if(c.n.length){
+    h+='<h2 class="sec">'+t("nms")+'</h2>';
+    c.n.forEach(function(x){
+      h+='<div class="rx nm"><b class="nmn">'+esc(x[0])+st(x[3])+'</b><span class="eq">'+esc(x[1])+'</span>'+(x[2]?'<span class="cn">'+esc(N(x[2]))+'</span>':'')+'</div>';
+    });
+  }
+  if(c.p.length){
+    h+='<h2 class="sec">'+t("prs")+'</h2>';
+    c.p.forEach(function(x){
+      h+='<div class="rx nm"><b class="nmn">'+esc(x[0])+st(x[2])+'</b><span class="eq">'+esc(N(x[1]))+'</span></div>';
+    });
+  }
+  if(star)h+='<p class="leg">★ '+esc(t("star"))+'</p>';
+  h+='<div class="pn">'+
+    (i>0?'<a class="row" href="#/chem/11/'+CH[i-1].id+'">'+t("prev")+': '+esc(L(CH[i-1].t))+'</a>':'<span></span>')+
+    (i<CH.length-1?'<a class="row" href="#/chem/11/'+CH[i+1].id+'">'+t("nxt")+': '+esc(L(CH[i+1].t))+'</a>':'')+
+    '</div></div>';
+  app.innerHTML=h;
+}
+
 function route(keep){
   stop();
   if(!keep)step=0;
@@ -736,6 +1027,12 @@ function route(keep){
   for(var i=0;i<btns.length;i++)btns[i].setAttribute("aria-pressed",btns[i].getAttribute("data-lang")===lang?"true":"false");
   if(!parts.length)return home();
   if(parts[0]==="classes")return classes();
+  if(parts[0]==="chem"){
+    if(!keep)window.scrollTo(0,0);
+    if(!parts[1])return chemClasses();
+    if(parts[1]==="12"&&!parts[2])return chemList("12");
+    if(parts[1]==="11")return parts[2]?chemPage(parts[2]):chemList("11");
+  }
   if(parts[0]==="class"&&(parts[1]==="11"||parts[1]==="12"))return list(parts[1]);
   if(parts[0]==="program"){
     var p=P.filter(function(x){return x.id===parts[1]})[0];
