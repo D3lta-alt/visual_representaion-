@@ -43,7 +43,13 @@ nR:"{n} reactions",nN:"{n} named",nP:"{n} principles",
 star:"Extra: often asked in exams, but may not be in the NEB syllabus.",
 prev:"Previous",nxt:"Next",
 chc11d:"Reactions from the class 11 syllabus",chc12d:"Reactions from the class 12 syllabus",
-chemH12:"Class 12 chemistry",chemEmptyT:"No reactions here yet",chemEmptyB:"Class 12 chemistry will be added soon."
+chemH12:"Class 12 chemistry",chemEmptyT:"No reactions here yet",chemEmptyB:"Class 12 chemistry will be added soon.",
+anim:"Animate",atoms:"Atom count",before:"Before",after:"After",chg:"Charge",alt:"Animation of the reaction",
+autoNote:"Simple view: atoms are grouped into boxes. Bond shapes are drawn only in the hand-made animations.",
+aN0:"Reactants. Each dashed box is one molecule or ion.",
+aN1:"Bonds in the reactants break, and the atoms come apart.",
+aN2:"The atoms move and regroup.",
+aN3:"New bonds form: these are the products. Every atom on the left is still there on the right."
 },
 ne:{
 brand:"neb-visual",home:"गृहपृष्ठ",cs:"कम्प्युटर विज्ञान",chem:"रसायन विज्ञान",
@@ -68,7 +74,13 @@ nR:"{n} अभिक्रिया",nN:"{n} नामकरण गरिएक�
 star:"थप: परीक्षामा प्रायः सोधिन्छ, तर एनईबी पाठ्यक्रममा नहुन सक्छ।",
 prev:"अघिल्लो",nxt:"अर्को",
 chc11d:"कक्षा ११ को पाठ्यक्रमका अभिक्रिया",chc12d:"कक्षा १२ को पाठ्यक्रमका अभिक्रिया",
-chemH12:"कक्षा १२ रसायन विज्ञान",chemEmptyT:"यहाँ अहिले कुनै अभिक्रिया छैन",chemEmptyB:"कक्षा १२ को रसायन विज्ञान छिट्टै थपिनेछ।"
+chemH12:"कक्षा १२ रसायन विज्ञान",chemEmptyT:"यहाँ अहिले कुनै अभिक्रिया छैन",chemEmptyB:"कक्षा १२ को रसायन विज्ञान छिट्टै थपिनेछ।",
+anim:"एनिमेसन",atoms:"परमाणु सङ्ख्या",before:"अघि",after:"पछि",chg:"आवेश",alt:"अभिक्रियाको एनिमेसन",
+autoNote:"सरल दृश्य: परमाणुहरू बाकसमा समूहबद्ध गरिएका छन्। बन्धनको आकार हातले बनाएका एनिमेसनमा मात्र देखाइन्छ।",
+aN0:"अभिकारकहरू। प्रत्येक डट्टेड बाकसले एउटा अणु वा आयन देखाउँछ।",
+aN1:"अभिकारकका बन्धन टुट्छन् र परमाणुहरू छुट्टिन्छन्।",
+aN2:"परमाणुहरू सर्छन् र नयाँ समूहमा मिल्छन्।",
+aN3:"नयाँ बन्धन बन्छन्: यी उत्पाद हुन्। बायाँका सबै परमाणु दायाँमा पनि छन्।"
 }};
 
 var P=[
@@ -991,14 +1003,16 @@ function chemPage(id){
   h='<div class="wrap"><h1>'+esc(L(c.t))+'</h1>';
   if(c.r.length){
     h+='<h2 class="sec">'+t("rxs")+'</h2>';
-    c.r.forEach(function(x){
-      h+='<div class="rx"><span class="eq">'+esc(x[0])+'</span>'+(x[1]?'<span class="cn">'+esc(N(x[1]))+'</span>':'')+'</div>';
+    c.r.forEach(function(x,k){
+      var rt=rowTag(c,"r",k,"rx");
+      h+=rt[0]+'<span class="eq">'+esc(x[0])+'</span>'+(x[1]?'<span class="cn">'+esc(N(x[1]))+'</span>':'')+rt[2]+rt[1];
     });
   }
   if(c.n.length){
     h+='<h2 class="sec">'+t("nms")+'</h2>';
-    c.n.forEach(function(x){
-      h+='<div class="rx nm"><b class="nmn">'+esc(x[0])+st(x[3])+'</b><span class="eq">'+esc(x[1])+'</span>'+(x[2]?'<span class="cn">'+esc(N(x[2]))+'</span>':'')+'</div>';
+    c.n.forEach(function(x,k){
+      var rt=rowTag(c,"n",k,"rx nm");
+      h+=rt[0]+'<b class="nmn">'+esc(x[0])+st(x[3])+'</b><span class="eq">'+esc(x[1])+'</span>'+(x[2]?'<span class="cn">'+esc(N(x[2]))+'</span>':'')+rt[2]+rt[1];
     });
   }
   if(c.p.length){
@@ -1015,12 +1029,454 @@ function chemPage(id){
   app.innerHTML=h;
 }
 
+/* ---------- chemistry animation ---------- */
+var EC={H:["#e6e6e6","#000"],He:["#d9ffff","#000"],Li:["#c9b3ff","#000"],Be:["#c2ff00","#000"],B:["#f5b383","#000"],C:["#7a7a7a","#fff"],N:["#3b6bff","#fff"],O:["#ff4040","#fff"],F:["#7be0c0","#000"],Ne:["#b3e3f5","#000"],Na:["#9a5cf0","#fff"],Mg:["#4cc24c","#000"],Al:["#bfa6a6","#000"],Si:["#d2b48c","#000"],P:["#ff9a1f","#000"],S:["#f5d90a","#000"],Cl:["#2fd05b","#000"],Ar:["#80d1e3","#000"],K:["#8f40d4","#fff"],Ca:["#3dcfcf","#000"],Ti:["#bfc2c7","#000"],V:["#a6a6ab","#000"],Cr:["#8a99c7","#000"],Mn:["#9c7ac7","#fff"],Fe:["#e06633","#fff"],Co:["#f090a0","#000"],Ni:["#50d050","#000"],Cu:["#c8773a","#fff"],Zn:["#7d80b0","#fff"],Br:["#b0572b","#fff"],Kr:["#5cb8d1","#000"],Ag:["#c0c0c0","#000"],Sn:["#668080","#fff"],I:["#a020a0","#fff"],Ba:["#00c900","#000"],Pt:["#d0d0e0","#000"],Au:["#ffd123","#000"],Hg:["#b8b8d0","#000"],Pb:["#575961","#fff"]};
+var SUBS="₀₁₂₃₄₅₆₇₈₉",SUPS="⁰¹²³⁴⁵⁶⁷⁸⁹";
+var raf=0;
+function animStop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+
+function parseF(str){
+  var i=0;
+  function num(){var n="",k;while(i<str.length&&(k=SUBS.indexOf(str[i]))>=0){n+=k;i++}return n?parseInt(n,10):1}
+  function add(m,g,n){for(var e in g)m[e]=(m[e]||0)+g[e]*n}
+  function grp(close){
+    var m={};
+    while(i<str.length){
+      var c=str[i];
+      if(c==="("||c==="["){i++;var g=grp(c==="("?")":"]");add(m,g,num())}
+      else if(c===close){i++;return m}
+      else if(/[A-Z]/.test(c)){
+        var el=c;i++;
+        if(i<str.length&&/[a-z]/.test(str[i])){el+=str[i];i++}
+        if(!Object.prototype.hasOwnProperty.call(EC,el))throw 1;
+        m[el]=(m[el]||0)+num();
+      }
+      else if(c==="•"||c==="="||c==="≡"){i++}
+      else if(c==="·"){
+        i++;var k="";
+        while(i<str.length&&/[0-9]/.test(str[i])){k+=str[i];i++}
+        add(m,grp(close),k?parseInt(k,10):1);
+        return m;
+      }
+      else if(SUPS.indexOf(c)>=0||c==="⁺"||c==="⁻"){if(close)throw 1;break}
+      else throw 1;
+    }
+    if(close)throw 1;
+    return m;
+  }
+  try{
+    var m=grp(null),q=0,n=0;
+    for(var e in m)n+=m[e];
+    if(!n)return null;
+    if(i<str.length){
+      var d="";
+      while(i<str.length&&SUPS.indexOf(str[i])>=0){d+=SUPS.indexOf(str[i]);i++}
+      var sg=str[i];
+      if(sg!=="⁺"&&sg!=="⁻")return null;
+      i++;
+      if(i<str.length)return null;
+      q=(d?parseInt(d,10):1)*(sg==="⁺"?1:-1);
+    }
+    return {m:m,q:q,n:n};
+  }catch(err){return null}
+}
+
+function clusterOffs(els){
+  var n=els.length,res=[],k,j;
+  if(n===1)return [[0,0]];
+  if(n===2)return [[-16,0],[16,0]];
+  if(n<=9){
+    var cnt={};
+    els.forEach(function(e){cnt[e]=(cnt[e]||0)+1});
+    var ci=0,best=1e9;
+    els.forEach(function(e,x){var sc=cnt[e]+(e==="H"?100:0);if(sc<best){best=sc;ci=x}});
+    var m=n-1;
+    if(m===2){
+      res[ci]=[0,-9];
+      j=0;
+      for(k=0;k<n;k++)if(k!==ci){res[k]=j===0?[-27,14]:[27,14];j++}
+    }else{
+      var r=Math.max(30,18/Math.sin(Math.PI/m));
+      res[ci]=[0,0];
+      j=0;
+      for(k=0;k<n;k++)if(k!==ci){
+        var a=-Math.PI/2+2*Math.PI*j/m;
+        res[k]=[r*Math.cos(a),r*Math.sin(a)];
+        j++;
+      }
+    }
+    return res;
+  }
+  var cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols);
+  for(k=0;k<n;k++){
+    res.push([((k%cols)-(cols-1)/2)*32,(Math.floor(k/cols)-(rows-1)/2)*32]);
+  }
+  return res;
+}
+
+function packSide(list,W){
+  var items=list.map(function(mol){
+    var els=[];
+    for(var e in mol.f.m)for(var c=0;c<mol.f.m[e];c++)els.push(e);
+    var offs=clusterOffs(els),minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;
+    offs.forEach(function(o){minx=Math.min(minx,o[0]);maxx=Math.max(maxx,o[0]);miny=Math.min(miny,o[1]);maxy=Math.max(maxy,o[1])});
+    return {els:els,offs:offs,mx:(minx+maxx)/2,my:(miny+maxy)/2,bw:Math.max(54,maxx-minx+40),bh:Math.max(54,maxy-miny+40),label:mol.label};
+  });
+  var rows=[],row=[],x=0;
+  items.forEach(function(it){
+    var cell=it.bw+14;
+    if(x+cell>W-30&&row.length){rows.push(row);row=[];x=0}
+    row.push(it);x+=cell;
+  });
+  if(row.length)rows.push(row);
+  var top=0;
+  rows.forEach(function(r){
+    var rw=0,rh=0;
+    r.forEach(function(it){rw+=it.bw+14;rh=Math.max(rh,it.bh)});
+    var cx=(W-rw)/2+7;
+    r.forEach(function(it){it.cx=cx+it.bw/2;it.cy=top+rh/2;cx+=it.bw+14});
+    top+=rh+30;
+  });
+  return {items:items,h:Math.max(0,top-8)};
+}
+
+var autoCache={};
+function autoSpec(eq){
+  if(autoCache.hasOwnProperty(eq))return autoCache[eq];
+  var r=autoBuild(eq);
+  autoCache[eq]=r;
+  return r;
+}
+
+function autoBuild(eq){
+  var arrows=eq.match(/[→⇌]/g);
+  if(!arrows||arrows.length!==1)return null;
+  var parts=eq.split(/[→⇌]/);
+  if(parts.length!==2)return null;
+  var sides=[],tot=[{},{}],q=[0,0],s,e;
+  for(s=0;s<2;s++){
+    var list=[],terms=parts[s].trim().split(" + "),natoms=0;
+    for(var k=0;k<terms.length;k++){
+      var tr=terms[k].trim(),mm=/^(\d+)?(.+)$/.exec(tr);
+      if(!mm)return null;
+      var coef=mm[1]?parseInt(mm[1],10):1,f=parseF(mm[2]);
+      if(!f||coef>16)return null;
+      for(var c=0;c<coef;c++)list.push({f:f,label:mm[2]});
+      for(e in f.m)tot[s][e]=(tot[s][e]||0)+f.m[e]*coef;
+      q[s]+=f.q*coef;natoms+=f.n*coef;
+    }
+    if(natoms>36||list.length>24)return null;
+    sides.push(list);
+  }
+  var all={};
+  for(e in tot[0])all[e]=1;
+  for(e in tot[1])all[e]=1;
+  for(e in all)if(tot[0][e]!==tot[1][e])return null;
+  if(q[0]!==q[1])return null;
+
+  var W=640,L=packSide(sides[0],W),R=packSide(sides[1],W);
+  var H=Math.max(200,Math.max(L.h,R.h)+40);
+  var atoms=[],pos0=[],slots=[];
+  var dyL=(H-L.h)/2,dyR=(H-R.h)/2;
+  L.items.forEach(function(it){
+    it.els.forEach(function(el,j){
+      atoms.push([ "a"+atoms.length,el ]);
+      pos0.push({el:el,x:it.cx+it.offs[j][0]-it.mx,y:it.cy+dyL+it.offs[j][1]-it.my,cx:it.cx,cy:it.cy+dyL,ox:it.offs[j][0]-it.mx,oy:it.offs[j][1]-it.my});
+    });
+  });
+  R.items.forEach(function(it){
+    it.els.forEach(function(el,j){
+      slots.push({el:el,x:it.cx+it.offs[j][0]-it.mx,y:it.cy+dyR+it.offs[j][1]-it.my,cx:it.cx,cy:it.cy+dyR,ox:it.offs[j][0]-it.mx,oy:it.offs[j][1]-it.my,used:false});
+    });
+  });
+  var map=[];
+  pos0.forEach(function(a,idx){
+    var bi=-1,bd=1e18;
+    slots.forEach(function(sl,si){
+      if(sl.used||sl.el!==a.el)return;
+      var d=(sl.x-a.x)*(sl.x-a.x)+(sl.y-a.y)*(sl.y-a.y);
+      if(d<bd){bd=d;bi=si}
+    });
+    slots[bi].used=true;map[idx]=slots[bi];
+  });
+  var SP=1.9,f0={pos:{},boxes:[]},f1={pos:{}},f2={pos:{}},f3={pos:{},boxes:[]};
+  pos0.forEach(function(a,idx){
+    var id=atoms[idx][0],sl=map[idx];
+    f0.pos[id]=[a.x,a.y];
+    f1.pos[id]=[a.cx+a.ox*SP,a.cy+a.oy*SP];
+    f2.pos[id]=[sl.cx+sl.ox*SP,sl.cy+sl.oy*SP];
+    f3.pos[id]=[sl.x,sl.y];
+  });
+  L.items.forEach(function(it){f0.boxes.push([it.cx-it.bw/2,it.cy+dyL-it.bh/2,it.bw,it.bh,it.label])});
+  R.items.forEach(function(it){f3.boxes.push([it.cx-it.bw/2,it.cy+dyR-it.bh/2,it.bw,it.bh,it.label])});
+  f0.n={en:T.en.aN0,ne:T.ne.aN0};f1.n={en:T.en.aN1,ne:T.ne.aN1};
+  f2.n={en:T.en.aN2,ne:T.ne.aN2};f3.n={en:T.en.aN3,ne:T.ne.aN3};
+  var counts=[],hasQ=false;
+  for(e in all)counts.push([e,tot[0][e],tot[1][e]]);
+  sides.forEach(function(sd){sd.forEach(function(m){if(m.f.q)hasQ=true})});
+  if(hasQ)counts.push(["charge",q[0],q[1]]);
+  return {auto:1,W:W,H:H,atoms:atoms,frames:[f0,f1,f2,f3].map(normFrame),counts:counts};
+}
+
+function normFrame(f){
+  var o={pos:f.pos||f.p,bonds:f.bonds||f.b||[],boxes:[],lb:[],hl:f.hl||f.h||[],n:f.n};
+  (f.boxes||f.x||[]).forEach(function(b){o.boxes.push({k:b[4]+"|"+Math.round(b[0])+","+Math.round(b[1]),x:b[0],y:b[1],w:b[2],h:b[3],l:b[4]})});
+  (f.q||[]).forEach(function(b){o.lb.push({k:b[2]+"|"+b[0]+","+b[1],x:b[0],y:b[1],s:b[2]})});
+  return o;
+}
+
+/* hand-made reactions: key = chapter:sec+index */
+function hm(atoms,frames){return {W:640,H:300,atoms:atoms,frames:frames.map(normFrame)}}
+function nn(en,ne){return {en:en,ne:ne}}
+var HM={};
+
+HM["equilibrium:n0"]=hm(
+[["N1","N"],["N2","N"],["H1","H"],["H2","H"],["H3","H"],["H4","H"],["H5","H"],["H6","H"]],
+[
+{p:{N1:[105,150],N2:[160,150],H1:[255,60],H2:[300,60],H3:[255,150],H4:[300,150],H5:[255,240],H6:[300,240]},
+ b:[["N1","N2",3],["H1","H2",1],["H3","H4",1],["H5","H6",1]],
+ x:[[78,120,110,60,"N₂"],[235,36,85,48,"H₂"],[235,126,85,48,"H₂"],[235,216,85,48,"H₂"]],
+ n:nn("One N₂ (triple bond N≡N) and three H₂ (single bonds H–H). Catalyst: Fe, 200 atm, 700 K.","एउटा N₂ (त्रिबन्धन N≡N) र तीनवटा H₂ (एकल बन्धन H–H)। उत्प्रेरक: Fe, 200 atm, 700 K।")},
+{p:{N1:[230,105],N2:[230,195],H1:[320,45],H2:[320,90],H3:[320,135],H4:[320,180],H5:[320,225],H6:[320,270]},
+ b:[],h:["N1","N2"],
+ n:nn("On the iron surface the strong N≡N bond and all the H–H bonds break. Two N atoms and six H atoms are free.","फलामको सतहमा बलियो N≡N बन्धन र सबै H–H बन्धन टुट्छन्। दुईवटा N र छवटा H परमाणु स्वतन्त्र हुन्छन्।")},
+{p:{N1:[440,70],H1:[395,38],H2:[485,38],H3:[440,125],N2:[440,215],H4:[395,183],H5:[485,183],H6:[440,270]},
+ b:[],
+ n:nn("The atoms come together: each N meets three H atoms.","परमाणुहरू एकै ठाउँमा आउँछन्: प्रत्येक N ले तीनवटा H भेट्छ।")},
+{p:{N1:[460,82],H1:[425,52],H2:[495,52],H3:[460,124],N2:[460,217],H4:[425,187],H5:[495,187],H6:[460,259]},
+ b:[["N1","H1",1],["N1","H2",1],["N1","H3",1],["N2","H4",1],["N2","H5",1],["N2","H6",1]],
+ x:[[405,36,110,104,"NH₃"],[405,171,110,104,"NH₃"]],
+ n:nn("Three new N–H bonds form on each N, giving two NH₃ molecules. The reaction is reversible (⇌), so NH₃ also breaks back into N₂ and H₂.","प्रत्येक N मा तीनवटा नयाँ N–H बन्धन बन्छन्, जसले दुईवटा NH₃ अणु दिन्छ। अभिक्रिया उल्टन सक्ने (⇌) छ, त्यसैले NH₃ फेरि N₂ र H₂ मा फर्कन्छ।")}
+]);
+
+HM["alkanes:r1"]=hm(
+[["C","C"],["H1","H"],["H2","H"],["H3","H"],["H4","H"],["Cl1","Cl"],["Cl2","Cl"]],
+[
+{p:{C:[150,150],H1:[150,103],H2:[150,197],H3:[103,150],H4:[197,150],Cl1:[390,150],Cl2:[450,150]},
+ b:[["C","H1",1],["C","H2",1],["C","H3",1],["C","H4",1],["Cl1","Cl2",1]],
+ x:[[88,88,124,124,"CH₄"],[365,128,110,44,"Cl₂"]],
+ n:nn("Methane and chlorine. Ultraviolet light (hν) is needed to start the reaction.","मिथेन र क्लोरिन। अभिक्रिया सुरु गर्न पराबैजनी किरण (hν) चाहिन्छ।")},
+{p:{C:[150,150],H1:[150,103],H2:[150,197],H3:[103,150],H4:[197,150],Cl1:[340,110],Cl2:[470,190]},
+ b:[["C","H1",1],["C","H2",1],["C","H3",1],["C","H4",1]],h:["Cl1","Cl2"],
+ n:nn("UV light splits the Cl–Cl bond into two very reactive chlorine atoms (radicals, Cl•).","UV किरणले Cl–Cl बन्धन तोडेर दुईवटा अत्यन्तै क्रियाशील क्लोरिन परमाणु (रेडिकल, Cl•) बनाउँछ।")},
+{p:{C:[150,150],H1:[150,103],H2:[150,197],H3:[103,150],H4:[238,150],Cl1:[283,150],Cl2:[470,190]},
+ b:[["C","H1",1],["C","H2",1],["C","H3",1],["H4","Cl1",1]],h:["H4","Cl1"],
+ n:nn("One Cl• pulls an H atom off the methane. H and Cl join to make HCl, leaving a methyl radical •CH₃.","एउटा Cl• ले मिथेनबाट एउटा H तान्छ। H र Cl मिलेर HCl बन्छ, र मिथाइल रेडिकल •CH₃ बाँकी रहन्छ।")},
+{p:{C:[150,150],H1:[150,103],H2:[150,197],H3:[103,150],Cl2:[205,150],H4:[385,150],Cl1:[430,150]},
+ b:[["C","H1",1],["C","H2",1],["C","H3",1],["C","Cl2",1],["H4","Cl1",1]],h:["Cl2"],
+ x:[[88,88,146,124,"CH₃Cl"],[363,128,94,44,"HCl"]],
+ n:nn("The other chlorine atom bonds to the carbon. Products: CH₃Cl and HCl. In the real reaction the Cl• radicals are regenerated, so it is a chain reaction.","अर्को क्लोरिन परमाणु कार्बनसँग जोडिन्छ। उत्पाद: CH₃Cl र HCl। वास्तविक अभिक्रियामा Cl• रेडिकल फेरि बन्छन्, त्यसैले यो शृङ्खला अभिक्रिया हो।")}
+]);
+
+HM["alkenes:n0"]=hm(
+[["Ca","C"],["Cb","C"],["Cc","C"],["Ha1","H"],["Ha2","H"],["Ha3","H"],["Hb","H"],["Hc1","H"],["Hc2","H"],["Hs","H"],["Br","Br"]],
+[
+{p:{Ca:[110,185],Cb:[170,140],Cc:[230,185],Ha1:[68,170],Ha2:[78,220],Ha3:[128,232],Hb:[212,100],Hc1:[274,195],Hc2:[240,232],Hs:[400,110],Br:[465,110]},
+ b:[["Ca","Cb",1],["Cb","Cc",2],["Ca","Ha1",1],["Ca","Ha2",1],["Ca","Ha3",1],["Cb","Hb",1],["Cc","Hc1",1],["Cc","Hc2",1],["Hs","Br",1]],
+ x:[[50,82,242,170,"CH₃CH=CH₂"],[380,92,111,36,"HBr"]],
+ n:nn("Propene (CH₃–CH=CH₂) and HBr. HBr is polar: H is slightly positive (δ⁺) and Br slightly negative (δ⁻).","प्रोपिन (CH₃–CH=CH₂) र HBr। HBr ध्रुवीय छ: H अलिकति धनात्मक (δ⁺) र Br अलिकति ऋणात्मक (δ⁻)।")},
+{p:{Ca:[110,185],Cb:[170,140],Cc:[230,185],Ha1:[68,170],Ha2:[78,220],Ha3:[128,232],Hb:[212,100],Hc1:[274,195],Hc2:[240,232],Hs:[282,150],Br:[165,40]},
+ b:[["Ca","Cb",1],["Cb","Cc",1],["Ca","Ha1",1],["Ca","Ha2",1],["Ca","Ha3",1],["Cb","Hb",1],["Cc","Hc1",1],["Cc","Hc2",1],["Cc","Hs",1]],
+ q:[[170,176,"+"],[192,36,"−"]],h:["Hs","Cc"],
+ n:nn("The C=C double bond opens. H⁺ joins the CH₂ carbon, the one that already has more hydrogens. The CH carbon is left with a positive charge.","C=C द्विबन्धन खुल्छ। H⁺ CH₂ कार्बनमा जोडिन्छ, जसमा पहिल्यै बढी हाइड्रोजन छन्। CH कार्बन धनात्मक आवेशसहित बाँकी रहन्छ।")},
+{p:{Ca:[110,185],Cb:[170,140],Cc:[230,185],Ha1:[68,170],Ha2:[78,220],Ha3:[128,232],Hb:[212,100],Hc1:[274,195],Hc2:[240,232],Hs:[282,150],Br:[128,100]},
+ b:[["Ca","Cb",1],["Cb","Cc",1],["Ca","Ha1",1],["Ca","Ha2",1],["Ca","Ha3",1],["Cb","Hb",1],["Cc","Hc1",1],["Cc","Hc2",1],["Cc","Hs",1],["Cb","Br",1]],
+ h:["Br","Cb"],
+ n:nn("Br⁻ is attracted to the positive carbon and bonds to it.","Br⁻ धनात्मक कार्बनतिर आकर्षित भई त्यससँग जोडिन्छ।")},
+{p:{Ca:[110,185],Cb:[170,140],Cc:[230,185],Ha1:[68,170],Ha2:[78,220],Ha3:[128,232],Hb:[212,100],Hc1:[274,195],Hc2:[240,232],Hs:[282,150],Br:[128,100]},
+ b:[["Ca","Cb",1],["Cb","Cc",1],["Ca","Ha1",1],["Ca","Ha2",1],["Ca","Ha3",1],["Cb","Hb",1],["Cc","Hc1",1],["Cc","Hc2",1],["Cc","Hs",1],["Cb","Br",1]],
+ h:["Hs","Br"],x:[[50,76,252,176,"CH₃CHBrCH₃"]],
+ n:nn("Markovnikov's rule: H goes to the carbon with more H atoms, Br goes to the carbon with fewer. Product: 2-bromopropane.","मार्कोनिकोभको नियम: H बढी H भएको कार्बनमा र Br कम H भएको कार्बनमा जान्छ। उत्पाद: २-ब्रोमोप्रोपेन।")}
+]);
+
+HM["alkenes:r2"]=hm(
+[["C1","C"],["C2","C"],["H1","H"],["H2","H"],["H3","H"],["H4","H"],["Br1","Br"],["Br2","Br"]],
+[
+{p:{C1:[150,150],C2:[210,150],H1:[108,118],H2:[108,182],H3:[252,118],H4:[252,182],Br1:[400,150],Br2:[465,150]},
+ b:[["C1","C2",2],["C1","H1",1],["C1","H2",1],["C2","H3",1],["C2","H4",1],["Br1","Br2",1]],
+ x:[[88,98,184,104,"CH₂=CH₂"],[375,130,116,40,"Br₂"]],
+ n:nn("Ethene (it has a C=C double bond) and bromine. Bromine water is orange-brown.","इथिन (यसमा C=C द्विबन्धन छ) र ब्रोमिन। ब्रोमिन पानी सुन्तला-खैरो हुन्छ।")},
+{p:{C1:[150,150],C2:[210,150],H1:[108,118],H2:[108,182],H3:[252,118],H4:[252,182],Br1:[172,70],Br2:[188,230]},
+ b:[["C1","C2",1],["C1","H1",1],["C1","H2",1],["C2","H3",1],["C2","H4",1]],h:["C1","C2","Br1","Br2"],
+ n:nn("The π bond of C=C opens and the Br–Br bond breaks. The two Br atoms move towards the two carbons.","C=C को π बन्धन खुल्छ र Br–Br बन्धन टुट्छ। दुईवटा Br परमाणु दुई कार्बनतिर सर्छन्।")},
+{p:{C1:[150,150],C2:[210,150],H1:[105,128],H2:[105,175],H3:[255,128],H4:[255,175],Br1:[150,88],Br2:[210,212]},
+ b:[["C1","C2",1],["C1","H1",1],["C1","H2",1],["C2","H3",1],["C2","H4",1],["C1","Br1",1],["C2","Br2",1]],h:["Br1","Br2"],
+ x:[[85,66,190,168,"BrCH₂CH₂Br"]],
+ n:nn("Each carbon gains one Br. The product is 1,2-dibromoethane. The orange-brown colour of bromine disappears: this is the test for a C=C bond.","प्रत्येक कार्बनले एउटा Br पाउँछ। उत्पाद १,२-डाइब्रोमोइथेन हो। ब्रोमिनको सुन्तला-खैरो रङ हराउँछ: यही C=C बन्धनको परीक्षण हो।")}
+]);
+
+HM["alkenes:r0"]=hm(
+[["C1","C"],["C2","C"],["Ha","H"],["Hb","H"],["Hc","H"],["Hd","H"],["He","H"],["O","O"],["Ho","H"]],
+[
+{p:{C1:[110,175],C2:[180,140],Ha:[66,158],Hb:[72,210],Hc:[125,222],Hd:[150,98],He:[212,98],O:[252,175],Ho:[298,160]},
+ b:[["C1","C2",1],["C1","Ha",1],["C1","Hb",1],["C1","Hc",1],["C2","Hd",1],["C2","He",1],["C2","O",1],["O","Ho",1]],
+ x:[[46,82,270,160,"C₂H₅OH"]],
+ n:nn("Ethanol with conc. H₂SO₄ at 443 K. The acid removes water from the molecule (dehydration).","सान्द्र H₂SO₄ सँग 443 K मा इथानोल। अम्लले अणुबाट पानी निकाल्छ (निर्जलीकरण)।")},
+{p:{C1:[115,170],C2:[182,150],Ha:[70,152],Hb:[75,205],Hc:[160,225],Hd:[155,105],He:[215,108],O:[290,190],Ho:[332,172]},
+ b:[["C1","C2",1],["C1","Ha",1],["C1","Hb",1],["C2","Hd",1],["C2","He",1],["O","Ho",1]],h:["O","Hc"],
+ n:nn("The C–O bond and one C–H bond on the neighbouring carbon break. The OH group and that H are removed.","C–O बन्धन र छेउको कार्बनको एउटा C–H बन्धन टुट्छ। OH समूह र त्यो H निस्कन्छन्।")},
+{p:{C1:[120,165],C2:[185,165],Ha:[82,140],Hb:[82,190],Hd:[222,140],He:[222,190],O:[350,160],Ho:[392,140],Hc:[325,200]},
+ b:[["C1","C2",2],["C1","Ha",1],["C1","Hb",1],["C2","Hd",1],["C2","He",1],["O","Ho",1],["O","Hc",1]],h:["C1","C2","O"],
+ x:[[62,110,180,110,"C₂H₄"],[305,120,107,106,"H₂O"]],
+ n:nn("A C=C double bond forms between the two carbons. The OH and the H join to make water. Products: ethene and water.","दुई कार्बनबीच C=C द्विबन्धन बन्छ। OH र H मिलेर पानी बन्छ। उत्पाद: इथिन र पानी।")}
+]);
+
+function chemSpec(c,sec,k){
+  var ent=sec==="r"?c.r[k]:c.n[k];
+  if(!ent)return null;
+  var key=c.id+":"+sec+k;
+  if(HM.hasOwnProperty(key))return HM[key];
+  return autoSpec(sec==="r"?ent[0]:ent[1]);
+}
+
+function lerp(a,b,t){return a+(b-a)*t}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+function fadeMap(a,b,e,key){
+  var m={},i;
+  a.forEach(function(x){m[key(x)]={v:x,op:1-e}});
+  b.forEach(function(x){var kk=key(x);if(m[kk]){m[kk].v=e<.5?m[kk].v:x;m[kk].op=1}else m[kk]={v:x,op:e}});
+  return m;
+}
+
+function vbox(sp){
+  var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  function pt(x,y,m){x0=Math.min(x0,x-m);y0=Math.min(y0,y-m);x1=Math.max(x1,x+m);y1=Math.max(y1,y+m)}
+  sp.frames.forEach(function(f){
+    for(var id in f.pos)pt(f.pos[id][0],f.pos[id][1],22);
+    f.boxes.forEach(function(b){pt(b.x,b.y,0);pt(b.x+b.w,b.y+b.h+26,0)});
+    f.lb.forEach(function(b){pt(b.x,b.y,20)});
+  });
+  if(x0>x1)return "0 0 "+sp.W+" "+sp.H;
+  var w=Math.max(x1-x0+30,380),h=Math.max(y1-y0+30,210),cx=(x0+x1)/2,cy=(y0+y1)/2;
+  return (cx-w/2).toFixed(0)+" "+(cy-h/2).toFixed(0)+" "+w.toFixed(0)+" "+h.toFixed(0);
+}
+
+function chemAnim(chId,code){
+  var c=null,sec=code.charAt(0),k=parseInt(code.slice(1),10),ent;
+  CH.forEach(function(x){if(x.id===chId)c=x});
+  if(!c||(sec!=="r"&&sec!=="n")||isNaN(k))return notFound();
+  ent=sec==="r"?c.r[k]:c.n[k];
+  var sp=chemSpec(c,sec,k);
+  if(!sp)return notFound();
+  var eq=sec==="r"?ent[0]:ent[1],nm=sec==="n"?ent[0]:"";
+  var short=eq.length>28?eq.slice(0,28)+"…":eq;
+  active=sp;
+  setCrumbs([{label:t("chem"),href:"#/chem"},{label:t("c11"),href:"#/chem/11"},{label:esc(L(c.t)),href:"#/chem/11/"+c.id},{label:esc(short)}]);
+  var atomsH="";
+  sp.atoms.forEach(function(a,i){
+    var col=EC[a[1]],r=a[1]==="H"?10:15,fs=a[1]==="H"?11:13;
+    atomsH+='<g class="at" id="at'+i+'"><circle class="ring" r="'+(r+5)+'" opacity="0"/><circle class="ab" r="'+r+'" fill="'+col[0]+'"/><text text-anchor="middle" dy=".35em" font-size="'+fs+'" fill="'+col[1]+'">'+a[1]+'</text></g>';
+  });
+  var tbl="";
+  if(sp.counts){
+    tbl='<div class="lab">'+t("atoms")+'</div><div class="tw"><table class="tbl"><tr><th></th><th>'+t("before")+'</th><th>'+t("after")+'</th></tr>'+
+      sp.counts.map(function(r){return '<tr><td>'+(r[0]==="charge"?t("chg"):esc(r[0]))+'</td><td>'+(r[0]==="charge"&&r[1]>0?"+":"")+r[1]+'</td><td>'+(r[0]==="charge"&&r[2]>0?"+":"")+r[2]+'</td></tr>'}).join("")+
+      '</table></div><p class="lab">'+t("autoNote")+'</p>';
+  }
+  app.innerHTML='<div class="wrap wide">'+
+    '<div class="phead"><h1>'+esc(eq)+'</h1>'+(nm?'<span class="fn">'+esc(nm)+'</span>':'')+'</div>'+
+    '<div class="cstage"><svg class="cv" id="cv" viewBox="'+vbox(sp)+'" role="img" aria-label="'+esc(t("alt"))+'">'+
+    '<g id="gBox"></g><g id="gBond"></g><g id="gAtom">'+atomsH+'</g><g id="gLab"></g></svg>'+
+    '<div class="cinfo"><p class="note" id="note" aria-live="polite"></p>'+tbl+'</div></div>'+
+    '<div class="ctl">'+
+    '<button type="button" id="bBack">'+t("back")+'</button>'+
+    '<button type="button" id="bPlay" class="main"></button>'+
+    '<button type="button" id="bNext">'+t("next")+'</button>'+
+    '<button type="button" id="bRestart">'+t("restart")+'</button>'+
+    '<span class="count" id="count"></span></div></div>';
+
+  var els=sp.atoms.map(function(a,i){var g=document.getElementById("at"+i);return {id:a[0],g:g,ring:g.firstChild,cur:[0,0]}});
+  var gBox=document.getElementById("gBox"),gBond=document.getElementById("gBond"),gLab=document.getElementById("gLab");
+  var frames=sp.frames,last=frames.length-1,shown=0,inflight=-1;
+  var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function draw(f0,f1,tt){
+    var e=ease(tt),hl=(e<.5?f0.hl:f1.hl)||[];
+    els.forEach(function(a){
+      var p0=f0.pos[a.id],p1=f1.pos[a.id],x=lerp(p0[0],p1[0],e),y=lerp(p0[1],p1[1],e);
+      a.cur=[x,y];
+      a.g.setAttribute("transform","translate("+x.toFixed(1)+","+y.toFixed(1)+")");
+      a.ring.setAttribute("opacity",hl.indexOf(a.id)>-1?1:0);
+    });
+    var pos={};
+    els.forEach(function(a){pos[a.id]=a.cur});
+    var bm=fadeMap(f0.bonds,f1.bonds,e,function(b){return b[0]+"-"+b[1]}),bh="",kk;
+    for(kk in bm){
+      var b=bm[kk].v,op=bm[kk].op,p=pos[b[0]],q=pos[b[1]];
+      var dx=q[0]-p[0],dy=q[1]-p[1],len=Math.sqrt(dx*dx+dy*dy)||1,nx=-dy/len,ny=dx/len;
+      var offs=b[2]===3?[-5,0,5]:b[2]===2?[-3.5,3.5]:[0];
+      offs.forEach(function(o){
+        bh+='<line class="bd" opacity="'+op.toFixed(2)+'" x1="'+(p[0]+nx*o).toFixed(1)+'" y1="'+(p[1]+ny*o).toFixed(1)+'" x2="'+(q[0]+nx*o).toFixed(1)+'" y2="'+(q[1]+ny*o).toFixed(1)+'"/>';
+      });
+    }
+    gBond.innerHTML=bh;
+    var xm=fadeMap(f0.boxes,f1.boxes,e,function(b){return b.k}),xh="";
+    for(kk in xm){
+      var bx=xm[kk].v;
+      xh+='<g opacity="'+xm[kk].op.toFixed(2)+'"><rect class="bx" rx="12" x="'+bx.x.toFixed(1)+'" y="'+bx.y.toFixed(1)+'" width="'+bx.w.toFixed(1)+'" height="'+bx.h.toFixed(1)+'"/><text class="bl" x="'+(bx.x+bx.w/2).toFixed(1)+'" y="'+(bx.y+bx.h+17).toFixed(1)+'">'+esc(bx.l)+'</text></g>';
+    }
+    gBox.innerHTML=xh;
+    var lm=fadeMap(f0.lb,f1.lb,e,function(b){return b.k}),lh="";
+    for(kk in lm){
+      lh+='<text class="lq" opacity="'+lm[kk].op.toFixed(2)+'" x="'+lm[kk].v.x+'" y="'+lm[kk].v.y+'">'+esc(lm[kk].v.s)+'</text>';
+    }
+    gLab.innerHTML=lh;
+  }
+  function settle(){
+    if(inflight>-1){animStop();draw(frames[inflight],frames[inflight],1);shown=inflight;inflight=-1}
+  }
+  function show(n,instant){
+    settle();
+    if(instant||calm||n===shown){draw(frames[n],frames[n],1);shown=n;return}
+    var from=frames[shown],to=frames[n],t0=null;
+    inflight=n;
+    function loop(ts){
+      if(t0===null)t0=ts;
+      var tt=Math.min(1,(ts-t0)/900);
+      draw(from,to,tt);
+      if(tt<1)raf=requestAnimationFrame(loop);
+      else{raf=0;shown=n;inflight=-1}
+    }
+    raf=requestAnimationFrame(loop);
+  }
+  function labels(){
+    document.getElementById("note").textContent=L(frames[step].n);
+    document.getElementById("count").textContent=t("stepOf").replace("{i}",step).replace("{n}",last);
+    document.getElementById("bBack").setAttribute("aria-disabled",step===0?"true":"false");
+    document.getElementById("bNext").setAttribute("aria-disabled",step>=last?"true":"false");
+    document.getElementById("bPlay").textContent=timer?t("pause"):t("play");
+  }
+  function update(instant){labels();show(step,instant)}
+  function go(n){if(n<0||n>last)return;step=n;update(false)}
+  function tick(){
+    if(step<last)go(step+1);
+    if(step>=last){stop();labels()}
+  }
+  document.getElementById("bBack").addEventListener("click",function(){stop();go(step-1);labels()});
+  document.getElementById("bNext").addEventListener("click",function(){stop();go(step+1);labels()});
+  document.getElementById("bRestart").addEventListener("click",function(){stop();step=0;update(false)});
+  document.getElementById("bPlay").addEventListener("click",function(){
+    if(timer){stop();labels();return}
+    if(step>=last){step=0;update(false);timer=setInterval(tick,2600);labels();return}
+    timer=setInterval(tick,2600);
+    tick();
+    labels();
+  });
+  if(step>last)step=0;
+  update(true);
+}
+
+function rowTag(c,sec,k,cls){
+  if(chemSpec(c,sec,k))return ['<a class="'+cls+'" href="#/chem/11/'+c.id+'/'+sec+k+'">','</a>','<span class="pl">▶ '+esc(t("anim"))+'</span>'];
+  return ['<div class="'+cls+'">','</div>',''];
+}
+
 function route(keep){
-  stop();
+  stop();animStop();
   if(!keep)step=0;
   active=null;
   var parts=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
-  document.body.classList.toggle("dark",parts[0]==="program");
+  document.body.classList.toggle("dark",parts[0]==="program"||(parts[0]==="chem"&&!!parts[3]));
   document.documentElement.lang=lang==="ne"?"ne":"en";
   foot.textContent=t("foot");
   var btns=document.querySelectorAll(".lang button");
@@ -1031,7 +1487,7 @@ function route(keep){
     if(!keep)window.scrollTo(0,0);
     if(!parts[1])return chemClasses();
     if(parts[1]==="12"&&!parts[2])return chemList("12");
-    if(parts[1]==="11")return parts[2]?chemPage(parts[2]):chemList("11");
+    if(parts[1]==="11")return parts[3]?chemAnim(parts[2],parts[3]):parts[2]?chemPage(parts[2]):chemList("11");
   }
   if(parts[0]==="class"&&(parts[1]==="11"||parts[1]==="12"))return list(parts[1]);
   if(parts[0]==="program"){
