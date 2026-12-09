@@ -152,3 +152,6 @@ a.rx:hover{background:var(--hl);border-color:var(--acc)}
   .cstage{grid-template-columns:1fr}
   .cinfo{border-left:0;border-top:1px solid var(--line)}
 }
+.ctl button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+.vh{margin:8px 0 0;font-size:12px;color:var(--mut)}
+.vh:empty{display:none}

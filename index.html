@@ -44,12 +44,13 @@ star:"Extra: often asked in exams, but may not be in the NEB syllabus.",
 prev:"Previous",nxt:"Next",
 chc11d:"Reactions from the class 11 syllabus",chc12d:"Reactions from the class 12 syllabus",
 chemH12:"Class 12 chemistry",chemEmptyT:"No reactions here yet",chemEmptyB:"Class 12 chemistry will be added soon.",
-anim:"Animate",exl:"Example",gnote:"R, R′, X, M and Ar stand for any alkyl group, other group, halogen, metal or aryl group.",atoms:"Atom count",before:"Before",after:"After",chg:"Charge",alt:"Animation of the reaction",
+anim:"Animate",voiceOn:"Voice: on",voiceOff:"Voice: off",readAloud:"Read aloud",vHi:"No Nepali voice was found on this device, so a Hindi voice reads the Nepali text. It may sound a little different.",vNone:"No Nepali voice was found on this device, so the Nepali text cannot be read aloud here.",exl:"Example",gnote:"R and R′ stand for alkyl or other groups, X for a halogen, M for a metal and Ar for an aryl group.",atoms:"Atom count",before:"Before",after:"After",chg:"Charge",alt:"Animation of the reaction",
 autoNote:"Simple view: atoms are grouped into boxes. Bond shapes are drawn only in the hand-made animations.",
-aN0:"Reactants. Each dashed box is one molecule or ion.",
-aN1:"Bonds in the reactants break, and the atoms come apart.",
-aN2:"The atoms move and regroup.",
-aN3:"New bonds form: these are the products. Every atom on the left is still there on the right."
+aN0:"Reactants: {l}. Each dashed box is one molecule or ion.",
+aN1:"Bonds in the reactants break, so the atoms come apart and can move freely.",
+aN2:"The free atoms move around and join up in new ways.",
+aN3:"New bonds form. Products: {r}. Every atom on the left is still there on the right.",
+aN3r:" The arrow ⇌ means the reaction is reversible: the products can turn back into the reactants.",cond:"Conditions and notes"
 },
 ne:{
 brand:"neb-visual",home:"गृहपृष्ठ",cs:"कम्प्युटर विज्ञान",chem:"रसायन विज्ञान",
@@ -75,12 +76,13 @@ star:"थप: परीक्षामा प्रायः सोधिन्�
 prev:"अघिल्लो",nxt:"अर्को",
 chc11d:"कक्षा ११ को पाठ्यक्रमका अभिक्रिया",chc12d:"कक्षा १२ को पाठ्यक्रमका अभिक्रिया",
 chemH12:"कक्षा १२ रसायन विज्ञान",chemEmptyT:"यहाँ अहिले कुनै अभिक्रिया छैन",chemEmptyB:"कक्षा १२ को रसायन विज्ञान छिट्टै थपिनेछ।",
-anim:"एनिमेसन",exl:"उदाहरण",gnote:"R, R′, X, M र Ar ले कुनै एल्काइल वा अन्य समूह, हेलोजेन, धातु वा एरिल समूह जनाउँछन्।",atoms:"परमाणु सङ्ख्या",before:"अघि",after:"पछि",chg:"आवेश",alt:"अभिक्रियाको एनिमेसन",
+anim:"एनिमेसन",voiceOn:"आवाज: चालु",voiceOff:"आवाज: बन्द",readAloud:"पढेर सुनाउनुहोस्",vHi:"यो उपकरणमा नेपाली आवाज भेटिएन, त्यसैले हिन्दी आवाजले नेपाली पाठ पढ्छ। अलि फरक सुनिन सक्छ।",vNone:"यो उपकरणमा नेपाली आवाज भेटिएन, त्यसैले नेपाली पाठ यहाँ पढेर सुनाउन सकिँदैन।",exl:"उदाहरण",gnote:"R र R′ ले एल्काइल वा अन्य समूह, X ले हेलोजेन, M ले धातु र Ar ले एरिल समूह जनाउँछन्।",atoms:"परमाणु सङ्ख्या",before:"अघि",after:"पछि",chg:"आवेश",alt:"अभिक्रियाको एनिमेसन",
 autoNote:"सरल दृश्य: परमाणुहरू बाकसमा समूहबद्ध गरिएका छन्। बन्धनको आकार हातले बनाएका एनिमेसनमा मात्र देखाइन्छ।",
-aN0:"अभिकारकहरू। प्रत्येक डट्टेड बाकसले एउटा अणु वा आयन देखाउँछ।",
-aN1:"अभिकारकका बन्धन टुट्छन् र परमाणुहरू छुट्टिन्छन्।",
-aN2:"परमाणुहरू सर्छन् र नयाँ समूहमा मिल्छन्।",
-aN3:"नयाँ बन्धन बन्छन्: यी उत्पाद हुन्। बायाँका सबै परमाणु दायाँमा पनि छन्।"
+aN0:"अभिकारक: {l}। ड्यास रेखा भएको प्रत्येक बाकसले एउटा अणु वा आयन जनाउँछ।",
+aN1:"अभिकारकका बन्धन टुट्छन्, त्यसैले परमाणुहरू छुट्टिएर स्वतन्त्र रूपमा सर्न सक्छन्।",
+aN2:"स्वतन्त्र परमाणुहरू सर्दै नयाँ तरिकाले जोडिन्छन्।",
+aN3:"नयाँ बन्धन बन्छन्। उत्पाद: {r}। बायाँका सबै परमाणु दायाँमा पनि छन्।",
+aN3r:" ⇌ चिन्हले अभिक्रिया उत्क्रमणीय छ भन्ने जनाउँछ: उत्पाद फेरि अभिकारकमा फर्कन सक्छ।",cond:"शर्त र टिप्पणी"
 }};
 
 var P=[
@@ -957,8 +959,8 @@ r:[
 {id:"laws",t:{en:"Thermodynamics and atomic structure",ne:"ऊष्मागतिकी र परमाणु संरचना"},
 r:[],n:[],
 p:[
-["Hess's law",{en:"The enthalpy change of a reaction is the same whichever path it takes.",ne:"अभिक्रियाको इन्थाल्पी परिवर्तन जुन बाटो अपनाए पनि उही हुन्छ।"}],
-["Born–Haber cycle",{en:"Used to find lattice enthalpy.",ne:"जालक इन्थाल्पी पत्ता लगाउन प्रयोग गरिन्छ।"}],
+["Hess's law",{en:"The enthalpy change of a reaction is the same whichever path it takes.",ne:"अभिक्रियाको एन्थाल्पी परिवर्तन जुन बाटो अपनाए पनि उही हुन्छ।"}],
+["Born–Haber cycle",{en:"Used to find lattice enthalpy.",ne:"जालक एन्थाल्पी पत्ता लगाउन प्रयोग गरिन्छ।"}],
 ["Hund's rule",{en:"Orbitals of equal energy are filled singly first.",ne:"समान ऊर्जाका कक्षकहरू पहिले एक-एक इलेक्ट्रोनले भरिन्छन्।"}],
 ["Aufbau principle",{en:"Electrons fill the lowest-energy orbitals first.",ne:"इलेक्ट्रोन पहिले कम ऊर्जाका कक्षकमा भरिन्छन्।"}],
 ["Pauli exclusion principle",{en:"No two electrons in an atom have the same four quantum numbers.",ne:"एउटै परमाणुका कुनै दुई इलेक्ट्रोनका चारवटै क्वान्टम सङ्ख्या उस्तै हुँदैनन्।"}],
@@ -1038,6 +1040,69 @@ var RAD={e:11,t:9,SA:18,SB:18,SC:18,p:13};
 var SUBS="₀₁₂₃₄₅₆₇₈₉",SUPS="⁰¹²³⁴⁵⁶⁷⁸⁹";
 var raf=0;
 function animStop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+
+/* ---------- voice (browser speech) ---------- */
+var voiceOn=false,speaking=false,vTok=0;
+try{voiceOn=localStorage.getItem("neb-voice")==="1"}catch(e){}
+function vSupported(){return "speechSynthesis" in window&&"SpeechSynthesisUtterance" in window}
+function pickVoice(l){
+  var vs=speechSynthesis.getVoices();
+  function find(pre){
+    for(var i=0;i<vs.length;i++){
+      if(vs[i].lang&&vs[i].lang.toLowerCase().replace("_","-").indexOf(pre)===0)return vs[i];
+    }
+    return null;
+  }
+  if(l==="ne"){
+    var n=find("ne");
+    if(n)return {v:n,kind:"ok"};
+    var h=find("hi");
+    return h?{v:h,kind:"hi"}:{v:null,kind:"none"};
+  }
+  var e=find("en-in")||find("en-us")||find("en-gb")||find("en");
+  return e?{v:e,kind:"ok"}:{v:null,kind:"ok"};
+}
+function vHintText(){
+  if(!vSupported()||lang!=="ne")return "";
+  var k=pickVoice("ne").kind;
+  return k==="hi"?t("vHi"):k==="none"?t("vNone"):"";
+}
+function vStop(){
+  vTok++;speaking=false;
+  if(vSupported())speechSynthesis.cancel();
+}
+function speechText(s){
+  var ne=lang==="ne";
+  return String(s)
+    .replace(/[₀-₉]/g,function(c){return SUBS.indexOf(c)})
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,function(c){return SUPS.indexOf(c)})
+    .replace(/⁺/g,ne?" प्लस":" plus").replace(/⁻/g,ne?" माइनस":" minus")
+    .replace(/→/g,ne?" बन्छ ":" gives ").replace(/⇌/g,ne?" सन्तुलनमा ":" in equilibrium with ")
+    .replace(/Δ/g,ne?"डेल्टा ":"delta ").replace(/↑/g,ne?" माथि":" up").replace(/↓/g,ne?" तल":" down")
+    .replace(/½/g,ne?"आधा ":"half ").replace(/≥/g,ne?" ठूलो वा बराबर ":" is at least ")
+    .replace(/×/g,ne?" गुणा ":" times ").replace(/%/g,ne?" प्रतिशत":" percent")
+    .replace(/[·•✓✗≡]/g," ");
+}
+function vSay(text){
+  if(!vSupported())return;
+  vStop();
+  var pv=pickVoice(lang);
+  if(pv.kind==="none")return;
+  var my=vTok,u=new SpeechSynthesisUtterance(speechText(text));
+  if(pv.v){u.voice=pv.v;u.lang=pv.v.lang}else u.lang="en-US";
+  u.rate=.95;
+  u.onstart=function(){if(my===vTok)speaking=true};
+  u.onend=u.onerror=function(){if(my===vTok)speaking=false};
+  speaking=true;
+  speechSynthesis.speak(u);
+  setTimeout(function(){if(my===vTok&&speaking&&!speechSynthesis.speaking&&!speechSynthesis.pending)speaking=false},2000);
+}
+if(vSupported()&&speechSynthesis.addEventListener){
+  speechSynthesis.addEventListener("voiceschanged",function(){
+    var h=document.getElementById("vHint");
+    if(h)h.textContent=vHintText();
+  });
+}
 
 function parseF(str){
   var i=0;
@@ -1214,8 +1279,10 @@ function autoBuild(eq){
   });
   L.items.forEach(function(it){f0.boxes.push([it.cx-it.bw/2,it.cy+dyL-it.bh/2,it.bw,it.bh,it.label])});
   R.items.forEach(function(it){f3.boxes.push([it.cx-it.bw/2,it.cy+dyR-it.bh/2,it.bw,it.bh,it.label])});
-  f0.n={en:T.en.aN0,ne:T.ne.aN0};f1.n={en:T.en.aN1,ne:T.ne.aN1};
-  f2.n={en:T.en.aN2,ne:T.ne.aN2};f3.n={en:T.en.aN3,ne:T.ne.aN3};
+  var lt=parts[0].trim(),rt=parts[1].trim(),rev=eq.indexOf("⇌")>-1;
+  f0.n={en:T.en.aN0.replace("{l}",lt),ne:T.ne.aN0.replace("{l}",lt)};f1.n={en:T.en.aN1,ne:T.ne.aN1};
+  f2.n={en:T.en.aN2,ne:T.ne.aN2};
+  f3.n={en:T.en.aN3.replace("{r}",rt)+(rev?T.en.aN3r:""),ne:T.ne.aN3.replace("{r}",rt)+(rev?T.ne.aN3r:"")};
   var counts=[],hasQ=false;
   for(e in all)counts.push([e,tot[0][e],tot[1][e]]);
   sides.forEach(function(sd){sd.forEach(function(m){if(m.f.q)hasQ=true})});
@@ -1252,7 +1319,7 @@ HM["equilibrium:n0"]=hm(
 {p:{N1:[460,82],H1:[425,52],H2:[495,52],H3:[460,124],N2:[460,217],H4:[425,187],H5:[495,187],H6:[460,259]},
  b:[["N1","H1",1],["N1","H2",1],["N1","H3",1],["N2","H4",1],["N2","H5",1],["N2","H6",1]],
  x:[[405,36,110,104,"NH₃"],[405,171,110,104,"NH₃"]],
- n:nn("Three new N–H bonds form on each N, giving two NH₃ molecules. The reaction is reversible (⇌), so NH₃ also breaks back into N₂ and H₂.","प्रत्येक N मा तीनवटा नयाँ N–H बन्धन बन्छन्, जसले दुईवटा NH₃ अणु दिन्छ। अभिक्रिया उल्टन सक्ने (⇌) छ, त्यसैले NH₃ फेरि N₂ र H₂ मा फर्कन्छ।")}
+ n:nn("Three new N–H bonds form on each N, giving two NH₃ molecules. The reaction is reversible (⇌), so NH₃ also breaks back into N₂ and H₂.","प्रत्येक N मा तीनवटा नयाँ N–H बन्धन बन्छन्, जसले दुईवटा NH₃ अणु दिन्छ। अभिक्रिया उत्क्रमणीय (⇌) छ, त्यसैले NH₃ फेरि N₂ र H₂ मा फर्कन्छ।")}
 ]);
 
 HM["alkanes:r1"]=hm(
@@ -1356,8 +1423,8 @@ function alkyneScene(cis){
   var f1=FR(f0,{p:cis?{Ha:[190,215],Hb:[260,215]}:{Ha:[190,215],Hb:[260,85]},h:["Ha","Hb"],
     b:base.concat([["C2","C3",3]]),
     x:cis?[[160,190,130,50,"catalyst surface"]]:[],
-    n:cis?nn("On the catalyst surface the H–H bond breaks. Both H atoms stay on the same face of the molecule.","उत्प्रेरकको सतहमा H–H बन्धन टुट्छ। दुवै H परमाणु अणुको एउटै पाटोमा रहन्छन्।")
-      :nn("Hydrogen is added in two steps from opposite faces: one H from below, the other from above.","हाइड्रोजन दुई चरणमा विपरीत पाटोबाट थपिन्छ: एउटा तलबाट र अर्को माथिबाट।")});
+    n:cis?nn("On the catalyst surface the H–H bond breaks. Both H atoms stay on the same face of the molecule.","उत्प्रेरकको सतहमा H–H बन्धन टुट्छ। दुवै H परमाणु अणुको एउटै तर्फ रहन्छन्।")
+      :nn("Hydrogen is added in two steps from opposite faces: one H from below, the other from above.","हाइड्रोजन दुई चरणमा विपरीत तर्फबाट थपिन्छ: एउटा तलबाट र अर्को माथिबाट।")});
   var f2=FR(f1,{p:cis?{M1:[150,95],M4:[300,95],Ha:[190,215],Hb:[260,215],C2:[190,150],C3:[260,150]}
       :{M1:[150,95],M4:[300,205],Ha:[190,215],Hb:[260,85],C2:[190,150],C3:[260,150]},
     b:base.concat([["C2","C3",2],["C2","Ha",1],["C3","Hb",1]]),h:["M1","M4"],
@@ -1383,7 +1450,7 @@ HM["equilibrium:p0"]=hm(
     n:nn("Pressure is increased. The same gas is squeezed into a smaller volume, so the equilibrium is disturbed.","चाप बढाइन्छ। उही ग्यास सानो आयतनमा थिचिन्छ, त्यसैले सन्तुलन बिग्रन्छ।")});
   var f2=FR(f1,{p:{N1:[85,115],H1:[57,138],H2:[113,138],H3:[85,85],N2:[165,115],H4:[137,138],H5:[193,138],H6:[165,85],N3:[100,200],H7:[72,222],H8:[128,222],H9:[100,170]},
     b:b2,x:[[45,60,175,190,"high pressure"]],q:[[470,150,"3 molecules"]],h:["N1","N2"],
-    n:nn("The system opposes the change by moving to the side with fewer molecules. N₂ and H₂ combine, so more NH₃ forms. This is Le Chatelier's principle.","प्रणालीले परिवर्तनको विरोध गर्न कम अणु भएको तर्फ सर्छ। N₂ र H₂ मिलेर बढी NH₃ बन्छ। यही ल शातेलियरको सिद्धान्त हो।")});
+    n:nn("The system opposes the change by moving to the side with fewer molecules. N₂ and H₂ combine, so more NH₃ forms. This is Le Chatelier's principle.","प्रणालीले परिवर्तनको विरोध गर्न कम अणु भएको तर्फ सर्छ। N₂ र H₂ मिलेर बढी NH₃ बन्छ। यही ल-चाटेलियरको सिद्धान्त हो।")});
   return [f0,f1,f2];
 })());
 
@@ -1458,7 +1525,7 @@ HM["organic-analysis:p3"]=hm(
     n:nn("Excess NaOH is added and the mixture is heated. NH₃ gas is released.","बढी NaOH थपेर मिश्रण तताइन्छ। NH₃ ग्यास निस्कन्छ।")});
   var f3=FR(f2,{p:{N:[470,160],H1:[470,115],H2:[515,160],H3:[470,205]},b:[["N","H1",1],["N","H2",1],["N","H3",1]],
     x:[[420,80,140,150,"standard H₂SO₄"],[260,60,90,60,"NaOH"]],q:[[200,260,"titrate the leftover acid"]],
-    n:nn("The NH₃ is absorbed in a known volume of standard H₂SO₄. The acid left over is titrated with alkali, and % N = (1.4 × M × 2 × V) / W.","NH₃ लाई थाहा भएको आयतनको मानक H₂SO₄ ले सोस्छ। बाँकी रहेको अम्ललाई क्षारसँग टाइट्रेसन गरिन्छ, र % N = (1.4 × M × 2 × V) / W।")});
+    n:nn("The NH₃ is absorbed in a known volume of standard H₂SO₄. The acid that is not used up is titrated with alkali, which gives V, the volume of acid that reacted with NH₃. % N = (1.4 × M × 2 × V) / W, where M is the molarity of the acid and W is the mass of the compound.","NH₃ लाई थाहा भएको आयतनको मानक H₂SO₄ ले सोस्छ। प्रयोग नभएको अम्लको क्षारसँग टाइट्रेसन गरेर NH₃ सँग अभिक्रिया गरेको अम्लको आयतन V पत्ता लगाइन्छ। % N = (1.4 × M × 2 × V) / W, जहाँ M अम्लको मोलारिटी र W यौगिकको तौल हो।")});
   return [f0,f1,f2,f3];
 })());
 
@@ -1482,13 +1549,13 @@ HM["laws:p0"]=hm(
 [["SA","SA","A"],["SB","SB","B"],["SC","SC","C"],["t","t",""]],
 (function(){
   var f0={p:{SA:[100,70],SB:[540,230],SC:[100,230],t:[100,70]},b:[["SA","SB",1]],q:[[330,125,"ΔH"]],
-    n:nn("Reactants A can turn into products B directly. The enthalpy change is ΔH.","अभिकारक A सिधै उत्पाद B मा परिणत हुन सक्छ। इन्थाल्पी परिवर्तन ΔH हो।")};
+    n:nn("Reactants A can turn into products B directly. The enthalpy change is ΔH.","अभिकारक A सिधै उत्पाद B मा परिणत हुन सक्छ। एन्थाल्पी परिवर्तन ΔH हो।")};
   var f1=FR(f0,{p:{t:[100,230]},b:[["SA","SC",1]],q:[[55,150,"ΔH₁"]],
-    n:nn("Take a different route. Step 1: A becomes C, with enthalpy change ΔH₁.","अर्को बाटो लिऔँ। चरण १: A बाट C बन्छ, इन्थाल्पी परिवर्तन ΔH₁।")});
+    n:nn("Take a different route. Step 1: A becomes C, with enthalpy change ΔH₁.","अर्को बाटो लिऔँ। चरण १: A बाट C बन्छ, एन्थाल्पी परिवर्तन ΔH₁।")});
   var f2=FR(f1,{p:{t:[540,230]},b:[["SA","SC",1],["SC","SB",1]],q:[[55,150,"ΔH₁"],[320,268,"ΔH₂"]],
-    n:nn("Step 2: C becomes B, with enthalpy change ΔH₂.","चरण २: C बाट B बन्छ, इन्थाल्पी परिवर्तन ΔH₂।")});
+    n:nn("Step 2: C becomes B, with enthalpy change ΔH₂.","चरण २: C बाट B बन्छ, एन्थाल्पी परिवर्तन ΔH₂।")});
   var f3=FR(f2,{p:{},b:[["SA","SB",1],["SA","SC",1],["SC","SB",1]],q:[[330,125,"ΔH"],[55,150,"ΔH₁"],[320,268,"ΔH₂"],[330,40,"ΔH = ΔH₁ + ΔH₂"]],
-    n:nn("Hess's law: both routes start at A and end at B, so the total enthalpy change is the same. ΔH = ΔH₁ + ΔH₂.","हेसको नियम: दुवै बाटो A बाट सुरु भई B मा टुङ्गिन्छन्, त्यसैले कुल इन्थाल्पी परिवर्तन उही हुन्छ। ΔH = ΔH₁ + ΔH₂।")});
+    n:nn("Hess's law: both routes start at A and end at B, so the total enthalpy change is the same. ΔH = ΔH₁ + ΔH₂.","हेसको नियम: दुवै बाटो A बाट सुरु भई B मा टुङ्गिन्छन्, त्यसैले कुल एन्थाल्पी परिवर्तन उही हुन्छ। ΔH = ΔH₁ + ΔH₂।")});
   return [f0,f1,f2,f3];
 })());
 
@@ -1499,11 +1566,11 @@ HM["laws:p1"]=hm(
   var Q=[null,[180,190,"ΔHsub"],[280,145,"½ΔHdiss"],[380,45,"ΔHie"],[515,92,"ΔHeg"],[580,268,"ΔHlattice"]];
   var N=[
     nn("Start with the elements in their normal states: solid sodium and chlorine gas.","सामान्य अवस्थामा रहेका तत्त्वबाट सुरु गरौँ: ठोस सोडियम र क्लोरिन ग्यास।"),
-    nn("Sodium solid becomes gas atoms (sublimation, ΔHsub). Energy is absorbed.","ठोस सोडियम ग्यास परमाणु बन्छ (उर्ध्वपातन, ΔHsub)। ऊर्जा सोसिन्छ।"),
-    nn("Half a mole of Cl₂ splits into Cl atoms (½ΔHdiss). Energy is absorbed.","आधा मोल Cl₂ टुक्रिएर Cl परमाणु बन्छ (½ΔHdiss)। ऊर्जा सोसिन्छ।"),
-    nn("Na(g) loses an electron (ionisation enthalpy, ΔHie). Energy is absorbed.","Na(g) ले इलेक्ट्रोन गुमाउँछ (आयनन इन्थाल्पी, ΔHie)। ऊर्जा सोसिन्छ।"),
-    nn("Cl(g) gains that electron (electron gain enthalpy, ΔHeg). Energy is released.","Cl(g) ले त्यो इलेक्ट्रोन पाउँछ (इलेक्ट्रोन लब्धि इन्थाल्पी, ΔHeg)। ऊर्जा निस्कन्छ।"),
-    nn("The gaseous ions pack into a crystal (lattice enthalpy, ΔHlattice), releasing a lot of energy. Overall: ΔHf = ΔHsub + ½ΔHdiss + ΔHie + ΔHeg + ΔHlattice. This is Hess's law applied to an ionic solid.","ग्यासीय आयनहरू मिलेर क्रिस्टल बन्छन् (जालक इन्थाल्पी, ΔHlattice), धेरै ऊर्जा निस्कन्छ। कुल: ΔHf = ΔHsub + ½ΔHdiss + ΔHie + ΔHeg + ΔHlattice। यो आयनिक ठोसमा लागू गरिएको हेसको नियम हो।")
+    nn("Sodium solid becomes gas atoms (sublimation, ΔHsub). Energy is absorbed.","ठोस सोडियम ग्यास परमाणु बन्छ (उर्ध्वपातन, ΔHsub)। ऊर्जा अवशोषित हुन्छ।"),
+    nn("Half a mole of Cl₂ splits into Cl atoms (½ΔHdiss). Energy is absorbed.","आधा मोल Cl₂ टुक्रिएर Cl परमाणु बन्छ (½ΔHdiss)। ऊर्जा अवशोषित हुन्छ।"),
+    nn("Na(g) loses an electron (ionisation enthalpy, ΔHie). Energy is absorbed.","Na(g) ले इलेक्ट्रोन गुमाउँछ (आयनीकरण एन्थाल्पी, ΔHie)। ऊर्जा अवशोषित हुन्छ।"),
+    nn("Cl(g) gains that electron (electron gain enthalpy, ΔHeg). Energy is released.","Cl(g) ले त्यो इलेक्ट्रोन पाउँछ (इलेक्ट्रोन लब्धि एन्थाल्पी, ΔHeg)। ऊर्जा निस्कन्छ।"),
+    nn("The gaseous ions pack into a crystal (lattice enthalpy, ΔHlattice), releasing a lot of energy. Overall: ΔHf = ΔHsub + ½ΔHdiss + ΔHie + ΔHeg + ΔHlattice. This is Hess's law applied to an ionic solid.","ग्यासीय आयनहरू मिलेर क्रिस्टल बन्छन् (जालक एन्थाल्पी, ΔHlattice), धेरै ऊर्जा निस्कन्छ। कुल: ΔHf = ΔHsub + ½ΔHdiss + ΔHie + ΔHeg + ΔHlattice। यो आयनिक ठोसमा लागू गरिएको हेसको नियम हो।")
   ];
   var fr=[],prev=null;
   for(var k=0;k<6;k++){
@@ -1521,7 +1588,7 @@ HM["laws:p2"]=hm([["e1","e","↑"],["e2","e","↑"],["e3","e","↑"],["e4","e","
   var f0={p:{e1:[70,60],e2:[70,110],e3:[70,160],e4:[70,210]},x:bx,
     n:nn("Four electrons must fill the three 2p orbitals. The three orbitals have equal energy.","चारवटा इलेक्ट्रोनले तीनवटा 2p कक्षक भर्नुपर्छ। तीनै कक्षकको ऊर्जा बराबर हुन्छ।")};
   var f1=FR(f0,{p:{e1:[230,130],e2:[310,130],e3:[390,130]},x:bx,h:["e1","e2","e3"],
-    n:nn("Hund's rule: each orbital gets one electron first, and all of them have the same spin (↑).","हन्डको नियम: पहिले प्रत्येक कक्षकले एउटा-एउटा इलेक्ट्रोन पाउँछ, र सबैको स्पिन उही (↑) हुन्छ।")});
+    n:nn("Hund's rule: each orbital gets one electron first, and all of them have the same spin (↑).","हुन्डको नियम: पहिले प्रत्येक कक्षकले एउटा-एउटा इलेक्ट्रोन पाउँछ, र सबैको स्पिन उही (↑) हुन्छ।")});
   var f2=FR(f1,{p:{e1:[215,130],e4:[245,130]},x:bx,h:["e4"],
     n:nn("Only now does the fourth electron pair up in an orbital, with the opposite spin (↓).","अब मात्र चौथो इलेक्ट्रोन एउटा कक्षकमा विपरीत स्पिन (↓) सहित जोडा बनाउँछ।")});
   return [f0,f1,f2];
@@ -1557,9 +1624,9 @@ HM["laws:p4"]=hm([["ea","e","↑"],["eb","e","↓"]],
 HM["laws:p5"]=hm([["e","e","e⁻"],["pm","p","p"]],
 (function(){
   var f0={p:{e:[320,95],pm:[320,195]},x:[[290,70,60,50,"Δx small"],[160,170,320,50,"Δp large"]],
-    n:nn("If the position of the electron is known very precisely (Δx is small), then its momentum is very uncertain (Δp is large).","यदि इलेक्ट्रोनको स्थिति धेरै सटीक थाहा छ (Δx सानो), भने यसको संवेग धेरै अनिश्चित हुन्छ (Δp ठूलो)।")};
+    n:nn("If the position of the electron is known very precisely (Δx is small), then its momentum is very uncertain (Δp is large).","यदि इलेक्ट्रोनको स्थिति धेरै ठ्याक्कै थाहा छ (Δx सानो), भने यसको संवेग धेरै अनिश्चित हुन्छ (Δp ठूलो)।")};
   var f1=FR(f0,{p:{},x:[[160,70,320,50,"Δx large"],[290,170,60,50,"Δp small"]],
-    n:nn("If the momentum is known precisely (Δp is small), then the position is very uncertain (Δx is large).","यदि संवेग सटीक थाहा छ (Δp सानो), भने स्थिति धेरै अनिश्चित हुन्छ (Δx ठूलो)।")});
+    n:nn("If the momentum is known precisely (Δp is small), then the position is very uncertain (Δx is large).","यदि संवेग ठ्याक्कै थाहा छ (Δp सानो), भने स्थिति धेरै अनिश्चित हुन्छ (Δx ठूलो)।")});
   var f2=FR(f1,{p:{},x:[[160,70,320,50,"Δx large"],[290,170,60,50,"Δp small"]],q:[[320,262,"Δx · Δp ≥ h/4π"]],
     n:nn("Heisenberg's uncertainty principle: we can never make both uncertainties small together. Their product is never less than h/4π.","हाइजेनबर्गको अनिश्चितताको सिद्धान्त: हामी दुवै अनिश्चितता एकसाथ सानो बनाउन सक्दैनौँ। तिनको गुणनफल h/4π भन्दा कहिल्यै कम हुँदैन।")});
   return [f0,f1,f2];
@@ -1630,19 +1697,22 @@ function chemAnim(chId,code){
       sp.counts.map(function(r){return '<tr><td>'+(r[0]==="charge"?t("chg"):esc(r[0]))+'</td><td>'+(r[0]==="charge"&&r[1]>0?"+":"")+r[1]+'</td><td>'+(r[0]==="charge"&&r[2]>0?"+":"")+r[2]+'</td></tr>'}).join("")+
       '</table></div><p class="lab">'+t("autoNote")+'</p>';
   }
+  var cond=sec==="r"?ent[1]:sec==="n"?ent[2]:"";
+  var cH=cond?'<p class="lab">'+esc(t("cond"))+': '+esc(N(cond))+'</p>':"";
   var exH=sp.exq?'<p class="lab">'+esc(t("exl"))+': '+esc(sp.exq)+' — '+esc(L(sp.ex))+'</p>':"";
   var gH=sp.gn?'<p class="lab">'+esc(t("gnote"))+'</p>':"";
   app.innerHTML='<div class="wrap wide">'+
     '<div class="phead"><h1>'+esc(eq)+'</h1>'+(nm?'<span class="fn">'+esc(nm)+'</span>':'')+'</div>'+
     '<div class="cstage"><svg class="cv" id="cv" viewBox="'+vbox(sp)+'" role="img" aria-label="'+esc(t("alt"))+'">'+
     '<g id="gBox"></g><g id="gBond"></g><g id="gAtom">'+atomsH+'</g><g id="gLab"></g></svg>'+
-    '<div class="cinfo"><p class="note" id="note" aria-live="polite"></p>'+exH+tbl+gH+'</div></div>'+
+    '<div class="cinfo"><p class="note" id="note" aria-live="polite"></p>'+cH+exH+tbl+gH+'</div></div>'+
     '<div class="ctl">'+
     '<button type="button" id="bBack">'+t("back")+'</button>'+
     '<button type="button" id="bPlay" class="main"></button>'+
     '<button type="button" id="bNext">'+t("next")+'</button>'+
     '<button type="button" id="bRestart">'+t("restart")+'</button>'+
-    '<span class="count" id="count"></span></div></div>';
+    (vSupported()?'<button type="button" id="bVoice" aria-pressed="false"></button><button type="button" id="bSay">'+t("readAloud")+'</button>':'')+
+    '<span class="count" id="count"></span></div><p class="vh" id="vHint"></p></div>';
 
   var els=sp.atoms.map(function(a,i){var g=document.getElementById("at"+i);return {id:a[0],g:g,ring:g.firstChild,cur:[0,0]}});
   var gBox=document.getElementById("gBox"),gBond=document.getElementById("gBond"),gLab=document.getElementById("gLab");
@@ -1704,10 +1774,22 @@ function chemAnim(chId,code){
     document.getElementById("bBack").setAttribute("aria-disabled",step===0?"true":"false");
     document.getElementById("bNext").setAttribute("aria-disabled",step>=last?"true":"false");
     document.getElementById("bPlay").textContent=timer?t("pause"):t("play");
+    var bv=document.getElementById("bVoice");
+    if(bv){
+      bv.textContent="🔊 "+t(voiceOn?"voiceOn":"voiceOff");
+      bv.setAttribute("aria-pressed",voiceOn?"true":"false");
+      document.getElementById("vHint").textContent=vHintText();
+    }
   }
-  function update(instant){labels();show(step,instant)}
+  var stepAt=Date.now();
+  function update(instant){
+    stepAt=Date.now();
+    labels();show(step,instant);
+    if(voiceOn)vSay(L(frames[step].n));
+  }
   function go(n){if(n<0||n>last)return;step=n;update(false)}
   function tick(){
+    if(Date.now()-stepAt<2600||speaking)return;
     if(step<last)go(step+1);
     if(step>=last){stop();labels()}
   }
@@ -1715,12 +1797,22 @@ function chemAnim(chId,code){
   document.getElementById("bNext").addEventListener("click",function(){stop();go(step+1);labels()});
   document.getElementById("bRestart").addEventListener("click",function(){stop();step=0;update(false)});
   document.getElementById("bPlay").addEventListener("click",function(){
-    if(timer){stop();labels();return}
-    if(step>=last){step=0;update(false);timer=setInterval(tick,2600);labels();return}
-    timer=setInterval(tick,2600);
-    tick();
+    if(timer){stop();vStop();labels();return}
+    if(step>=last){step=0;update(false);timer=setInterval(tick,300);labels();return}
+    timer=setInterval(tick,300);
+    go(step+1);
     labels();
   });
+  var bVoice=document.getElementById("bVoice"),bSay=document.getElementById("bSay");
+  if(bVoice){
+    bVoice.addEventListener("click",function(){
+      voiceOn=!voiceOn;
+      try{localStorage.setItem("neb-voice",voiceOn?"1":"0")}catch(err){}
+      if(voiceOn)vSay(L(frames[step].n));else vStop();
+      labels();
+    });
+    bSay.addEventListener("click",function(){vSay(L(frames[step].n))});
+  }
   if(step>last)step=0;
   update(true);
 }
@@ -1731,7 +1823,7 @@ function rowTag(c,sec,k,cls){
 }
 
 function route(keep){
-  stop();animStop();
+  stop();animStop();vStop();
   if(!keep)step=0;
   active=null;
   var parts=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
