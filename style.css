@@ -58,7 +58,7 @@ a.row:hover{background:var(--hl)}
 .var{min-width:84px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 12px;text-align:center}
 .var span{display:block;font-size:12px;color:var(--mut)}
 .var strong{font-size:24px;font-weight:500;color:var(--hd)}
-.var.chg{border:2px solid var(--acc);animation:pop .35s ease-out}
+.var.chg{border:2px solid var(--acc);animation:pop .6s ease-out}
 .var.chg strong{color:var(--acc)}
 @keyframes pop{from{transform:scale(.92)}to{transform:scale(1)}}
 .none{color:var(--mut);font-size:13px;align-self:center}

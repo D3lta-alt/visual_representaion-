@@ -614,6 +614,10 @@ var app=document.getElementById("app");
 var crumbs=document.getElementById("crumbs");
 var foot=document.getElementById("foot");
 var timer=null,step=0,active=null;
+/* animation speed (milliseconds): raise a number to slow down, lower it to speed up */
+var CS_LINE_MS=2600;   /* CS programs: time on each line while playing (was 1600) */
+var CH_MOVE_MS=1600;   /* chemistry: how long atoms take to move (was 900) */
+var CH_HOLD_MS=4500;   /* chemistry: time on each step before the next one (was 2600) */
 
 function t(k){return T[lang][k]}
 function L(o){return o[lang]}
@@ -765,7 +769,7 @@ function program(p){
   document.getElementById("bPlay").addEventListener("click",function(){
     if(timer){stop();update();return}
     if(step>=last)step=0;
-    timer=setInterval(tick,1600);
+    timer=setInterval(tick,CS_LINE_MS);
     tick();
     update();
   });
@@ -1855,7 +1859,7 @@ function chemAnim(cl,chId,code){
     inflight=n;
     function loop(ts){
       if(t0===null)t0=ts;
-      var tt=Math.min(1,(ts-t0)/900);
+      var tt=Math.min(1,(ts-t0)/CH_MOVE_MS);
       draw(from,to,tt);
       if(tt<1)raf=requestAnimationFrame(loop);
       else{raf=0;shown=n;inflight=-1}
@@ -1883,7 +1887,7 @@ function chemAnim(cl,chId,code){
   }
   function go(n){if(n<0||n>last)return;step=n;update(false)}
   function tick(){
-    if(Date.now()-stepAt<2600||speaking)return;
+    if(Date.now()-stepAt<CH_HOLD_MS||speaking)return;
     if(step<last)go(step+1);
     if(step>=last){stop();labels()}
   }
