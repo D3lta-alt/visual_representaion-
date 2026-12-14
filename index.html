@@ -747,7 +747,7 @@ function program(p){
       return '<div class="var'+(s.changed.indexOf(k)>-1?' chg':'')+'"><span>'+k+'</span><strong>'+esc(s.vars[k])+'</strong>'+(s.addr&&s.addr[k]?'<em>'+esc(s.addr[k])+'</em>':'')+(s.ptr&&s.ptr[k]?'<small>→ '+esc(s.ptr[k])+'</small>':'')+'</div>';
     }).join(""):'<span class="none">'+t("noVars")+'</span>';
     document.getElementById("viz").innerHTML=s.viz?viz(s.viz):"";
-    document.getElementById("term").innerHTML='<b>$</b> '+s.out.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+    document.getElementById("term").innerHTML=s.out.replace(/&/g,"&amp;").replace(/</g,"&lt;");
     document.getElementById("note").textContent=step===0?t("ready"):L(s.note);
     document.getElementById("count").textContent=t("stepOf").replace("{i}",step).replace("{n}",last);
     document.getElementById("bBack").setAttribute("aria-disabled",step===0?"true":"false");
