@@ -617,6 +617,7 @@ var timer=null,step=0,active=null;
 /* animation speed (milliseconds): raise a number to slow down, lower it to speed up */
 var CS_LINE_MS=2600;   /* CS programs: time on each line while playing (was 1600) */
 var CH_MOVE_MS=1600;   /* chemistry: how long atoms take to move (was 900) */
+var refit=null;       /* set by the open page: re-measures its height (see fit) */
 var CH_HOLD_MS=4500;   /* chemistry: time on each step before the next one (was 2600) */
 
 function t(k){return T[lang][k]}
@@ -773,7 +774,19 @@ function program(p){
     tick();
     update();
   });
+  /* Keep the page the same height on every step, so the Back/Play/Next buttons never move */
+  function fit(){
+    var st=document.querySelector(".stage"),keep=step,sy=window.pageYOffset,h,k;
+    st.style.minHeight="";
+    h=st.offsetHeight;
+    for(k=0;k<=last;k++){step=k;update();h=Math.max(h,st.offsetHeight)}
+    step=keep;update();
+    st.style.minHeight=h+"px";
+    window.scrollTo(window.pageXOffset,sy);
+  }
+  refit=fit;
   update();
+  fit();
 }
 
 function notFound(){
@@ -1911,8 +1924,20 @@ function chemAnim(cl,chId,code){
     });
     bSay.addEventListener("click",function(){vSay(L(frames[step].n))});
   }
+  /* Keep the page the same height on every step, so the Back/Play/Next buttons never move */
+  function fit(){
+    var st=document.querySelector(".cstage"),nt=document.getElementById("note"),keep=nt.textContent,sy=window.pageYOffset,h,k;
+    st.style.minHeight="";
+    h=st.offsetHeight;
+    for(k=0;k<=last;k++){nt.textContent=L(frames[k].n);h=Math.max(h,st.offsetHeight)}
+    nt.textContent=keep;
+    st.style.minHeight=h+"px";
+    window.scrollTo(window.pageXOffset,sy);
+  }
+  refit=fit;
   if(step>last)step=0;
   update(true);
+  fit();
 }
 
 function rowTag(c,sec,k,cls){
@@ -1921,7 +1946,7 @@ function rowTag(c,sec,k,cls){
 }
 
 function route(keep){
-  stop();animStop();vStop();
+  stop();animStop();vStop();refit=null;
   if(!keep)step=0;
   active=null;
   var parts=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
@@ -1958,6 +1983,13 @@ document.addEventListener("keydown",function(e){
   if(e.key==="ArrowLeft")document.getElementById("bBack").click();
 });
 window.addEventListener("hashchange",function(){route(false)});
+var rzTimer=null;
+window.addEventListener("resize",function(){
+  if(!refit)return;
+  clearTimeout(rzTimer);
+  rzTimer=setTimeout(function(){if(refit)refit()},120);
+});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(refit)refit()});
 route(false);
 })();
 </script>

@@ -65,6 +65,8 @@ a.row:hover{background:var(--hl)}
 .term{white-space:pre-wrap;min-height:48px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:15px;color:var(--hd);overflow-wrap:anywhere}
 .term b{color:var(--acc);font-weight:500}
 .note{margin:10px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--txt);min-height:3.4em}
+/* the text inside these panels changes on every step; stop the browser from re-scrolling the page to compensate (it moved the buttons) */
+.stage,.cstage{overflow-anchor:none}
 .ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
 .ctl button{font:inherit;font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--txt);cursor:pointer}
 .ctl button:hover{border-color:var(--acc)}
