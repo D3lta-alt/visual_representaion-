@@ -44,7 +44,7 @@ star:"Extra: often asked in exams, but may not be in the NEB syllabus.",
 prev:"Previous",nxt:"Next",
 chc11d:"Reactions from the class 11 syllabus",chc12d:"Reactions from the class 12 syllabus",
 chemH12:"Class 12 chemistry",chemSub12:"Reactions in three groups: types of reactions, electrochemistry and organic reactions.",chemEmptyT:"No reactions here yet",chemEmptyB:"Class 12 chemistry will be added soon.",
-anim:"Animate",voiceOn:"Voice: on",voiceOff:"Voice: off",readAloud:"Read aloud",vHi:"No Nepali voice was found on this device, so a Hindi voice reads the Nepali text. It may sound a little different.",vNone:"No Nepali voice was found on this device, so the Nepali text cannot be read aloud here.",exl:"Example",gnote:"R and R′ stand for alkyl or other groups, X for a halogen, M for a metal and Ar for an aryl group.",atoms:"Atom count",before:"Before",after:"After",chg:"Charge",alt:"Animation of the reaction",
+anim:"Animate",vNo:"Voice is not supported in this browser. Try Chrome or Edge.",voiceOn:"Voice: on",voiceOff:"Voice: off",readAloud:"Read aloud",vHi:"No Nepali voice was found on this device, so a Hindi voice reads the Nepali text. It may sound a little different.",vNone:"No Nepali voice was found on this device, so the Nepali text cannot be read aloud here.",exl:"Example",gnote:"R and R′ stand for alkyl or other groups, X for a halogen, M for a metal and Ar for an aryl group.",atoms:"Atom count",before:"Before",after:"After",chg:"Charge",alt:"Animation of the reaction",
 autoNote:"Simple view: atoms are grouped into boxes. Bond shapes are drawn only in the hand-made animations.",
 aN0:"Reactants: {l}. These are the substances we start with. Each box is one molecule or ion, a group of atoms joined by chemical bonds. The number in front (like the 2 in 2H₂) tells how many of them take part.",
 aN1:"Bonds break: the bonds holding the atoms together in the reactants break. Breaking bonds needs energy. Now the atoms are separate.",
@@ -76,7 +76,7 @@ star:"थप: परीक्षामा प्रायः सोधिन्�
 prev:"अघिल्लो",nxt:"अर्को",
 chc11d:"कक्षा ११ को पाठ्यक्रमका अभिक्रिया",chc12d:"कक्षा १२ को पाठ्यक्रमका अभिक्रिया",
 chemH12:"कक्षा १२ रसायन विज्ञान",chemSub12:"अभिक्रियाहरू तीन समूहमा: अभिक्रियाका प्रकार, विद्युत् रसायन र कार्बनिक अभिक्रिया।",chemEmptyT:"यहाँ अहिले कुनै अभिक्रिया छैन",chemEmptyB:"कक्षा १२ को रसायन विज्ञान छिट्टै थपिनेछ।",
-anim:"एनिमेसन",voiceOn:"आवाज: चालु",voiceOff:"आवाज: बन्द",readAloud:"पढेर सुनाउनुहोस्",vHi:"यो उपकरणमा नेपाली आवाज भेटिएन, त्यसैले हिन्दी आवाजले नेपाली पाठ पढ्छ। अलि फरक सुनिन सक्छ।",vNone:"यो उपकरणमा नेपाली आवाज भेटिएन, त्यसैले नेपाली पाठ यहाँ पढेर सुनाउन सकिँदैन।",exl:"उदाहरण",gnote:"R र R′ ले एल्काइल वा अन्य समूह, X ले हेलोजेन, M ले धातु र Ar ले एरिल समूह जनाउँछन्।",atoms:"परमाणुको सङ्ख्या",before:"अघि",after:"पछि",chg:"आवेश",alt:"अभिक्रियाको एनिमेसन",
+anim:"एनिमेसन",vNo:"यो ब्राउजरमा आवाज समर्थित छैन। Chrome वा Edge प्रयोग गरेर हेर्नुहोस्।",voiceOn:"आवाज: चालु",voiceOff:"आवाज: बन्द",readAloud:"पढेर सुनाउनुहोस्",vHi:"यो उपकरणमा नेपाली आवाज भेटिएन, त्यसैले हिन्दी आवाजले नेपाली पाठ पढ्छ। अलि फरक सुनिन सक्छ।",vNone:"यो उपकरणमा नेपाली आवाज भेटिएन, त्यसैले नेपाली पाठ यहाँ पढेर सुनाउन सकिँदैन।",exl:"उदाहरण",gnote:"R र R′ ले एल्काइल वा अन्य समूह, X ले हेलोजेन, M ले धातु र Ar ले एरिल समूह जनाउँछन्।",atoms:"परमाणुको सङ्ख्या",before:"अघि",after:"पछि",chg:"आवेश",alt:"अभिक्रियाको एनिमेसन",
 autoNote:"सरल दृश्य: परमाणुहरू बाकसमा समूहबद्ध गरिएका छन्। बन्धनको आकार हातले बनाइएका एनिमेसनमा मात्र देखाइन्छ।",
 aN0:"अभिकारक: {l}। यी हामीले सुरु गर्ने पदार्थ हुन्। प्रत्येक बाकसले एउटा अणु वा आयन जनाउँछ, अर्थात् रासायनिक बन्धनले जोडिएका परमाणुको समूह। अगाडिको सङ्ख्याले (जस्तै 2H₂ मा 2) कतिवटा भाग लिन्छन् भन्ने बताउँछ।",
 aN1:"बन्धन टुट्छन्: अभिकारकमा परमाणुहरूलाई जोडेर राख्ने बन्धन टुट्छन्। बन्धन तोड्न ऊर्जा चाहिन्छ। अब परमाणुहरू छुट्टाछुट्टै हुन्छन्।",
@@ -737,7 +737,8 @@ function program(p){
    '<button type="button" id="bPlay" class="main"></button>'+
    '<button type="button" id="bNext">'+t("next")+'</button>'+
    '<button type="button" id="bRestart">'+t("restart")+'</button>'+
-   '<span class="count" id="count"></span></div></div>';
+   (vSupported()?'<button type="button" id="bVoice" aria-pressed="false"></button><button type="button" id="bSay">'+t("readAloud")+'</button>':'')+
+   '<span class="count" id="count"></span></div><p class="vh" id="vHint">'+(vSupported()?'':esc(t("vNo")))+'</p></div>';
   var last=p.steps.length-1;
   function update(){
     var s=p.steps[step];
@@ -758,22 +759,45 @@ function program(p){
     document.getElementById("bBack").setAttribute("aria-disabled",step===0?"true":"false");
     document.getElementById("bNext").setAttribute("aria-disabled",step>=last?"true":"false");
     document.getElementById("bPlay").textContent=timer?t("pause"):t("play");
+    var bv=document.getElementById("bVoice");
+    if(bv){
+      bv.textContent="🔊 "+t(voiceOn?"voiceOn":"voiceOff");
+      bv.setAttribute("aria-pressed",voiceOn?"true":"false");
+      document.getElementById("vHint").textContent=vHintText();
+    }
   }
-  function go(n){if(n<0||n>last)return;step=n;update()}
+  var stepAt=Date.now();
+  function say(){
+    if(!voiceOn)return;
+    if(step===0)vStop();else vSay(speechCS(L(p.steps[step].note)));
+  }
+  function go(n){if(n<0||n>last)return;step=n;stepAt=Date.now();update();say()}
   function tick(){
+    if(Date.now()-stepAt<CS_LINE_MS||speaking)return;   /* wait the set time, and until the voice has finished */
     if(step<last)go(step+1);
     if(step>=last){stop();update()}
   }
   document.getElementById("bBack").addEventListener("click",function(){stop();go(step-1);update()});
   document.getElementById("bNext").addEventListener("click",function(){stop();go(step+1);update()});
-  document.getElementById("bRestart").addEventListener("click",function(){stop();step=0;update()});
+  document.getElementById("bRestart").addEventListener("click",function(){stop();step=0;stepAt=Date.now();update();say()});
   document.getElementById("bPlay").addEventListener("click",function(){
-    if(timer){stop();update();return}
+    if(timer){stop();vStop();update();return}
     if(step>=last)step=0;
-    timer=setInterval(tick,CS_LINE_MS);
-    tick();
+    timer=setInterval(tick,300);
+    go(step+1);
+    if(step>=last)stop();
     update();
   });
+  var bVoice=document.getElementById("bVoice"),bSay=document.getElementById("bSay");
+  if(bVoice){
+    bVoice.addEventListener("click",function(){
+      voiceOn=!voiceOn;
+      try{localStorage.setItem("neb-voice",voiceOn?"1":"0")}catch(err){}
+      if(voiceOn)say();else vStop();
+      update();
+    });
+    bSay.addEventListener("click",function(){vSay(speechCS(step===0?t("ready"):L(p.steps[step].note)))});
+  }
   /* Keep the page the same height on every step, so the Back/Play/Next buttons never move */
   function fit(){
     var st=document.querySelector(".stage"),keep=step,sy=window.pageYOffset,h,k;
@@ -1181,6 +1205,23 @@ function speechText(s){
     .replace(/×/g,ne?" गुणा ":" times ").replace(/%/g,ne?" प्रतिशत":" percent")
     .replace(/[·•✓✗≡]/g," ");
 }
+function speechCS(s){
+  var ne=lang==="ne";
+  var w=ne?{nl:" नयाँ लाइन ",nul:" नल क्यारेक्टर ",neq:" बराबर छैन ",eq:" बराबर ",le:" सानो वा बराबर ",ge:" ठूलो वा बराबर ",lt:" सानो ",gt:" ठूलो ",and:" र ",or:" वा ",inc:" प्लस प्लस ",dec:" माइनस माइनस ",add:" जोड ",sub:" ऋण ",mul:" गुणा ",div:" भाग ",mod:" बाँकी ",adr:" ठेगाना ",idx:" इन्डेक्स ",neg:" ऋण "}
+    :{nl:" new line ",nul:" null character ",neq:" is not equal to ",eq:" is equal to ",le:" is less than or equal to ",ge:" is greater than or equal to ",lt:" is less than ",gt:" is greater than ",and:" and ",or:" or ",inc:" plus plus ",dec:" minus minus ",add:" plus ",sub:" minus ",mul:" times ",div:" divided by ",mod:" mod ",adr:" address of ",idx:" index ",neg:" minus "};
+  return String(s)
+    .replace(/\\n/g,w.nl).replace(/\\0/g,w.nul)
+    .replace(/!=/g,w.neq).replace(/==/g,w.eq).replace(/<=/g,w.le).replace(/>=/g,w.ge)
+    .replace(/&&/g,w.and).replace(/\|\|/g,w.or).replace(/\+\+/g,w.inc).replace(/--/g,w.dec)
+    .replace(/&(?=[A-Za-z_])/g,w.adr)
+    .replace(/</g,w.lt).replace(/>/g,w.gt)
+    .replace(/ = /g,ne?w.eq:" equals ")
+    .replace(/ \+ /g,w.add).replace(/ - /g,w.sub).replace(/ \* /g,w.mul).replace(/ \/ /g,w.div).replace(/ % /g,w.mod)
+    .replace(/(^|[\s(])-(?=\d)/g,"$1"+w.neg)
+    .replace(/\[([A-Za-z0-9_]+)\]/g,w.idx+"$1")
+    .replace(/"/g," ")
+    .replace(/(^|[^A-Za-z])'|'(?![A-Za-z])/g,function(m,a){return a?a+" ":" "});
+}
 function vSay(text){
   if(!vSupported())return;
   vStop();
@@ -1192,7 +1233,7 @@ function vSay(text){
   u.onstart=function(){if(my===vTok)speaking=true};
   u.onend=u.onerror=function(){if(my===vTok)speaking=false};
   speaking=true;
-  speechSynthesis.speak(u);
+  try{speechSynthesis.speak(u)}catch(err){speaking=false}
   setTimeout(function(){if(my===vTok&&speaking&&!speechSynthesis.speaking&&!speechSynthesis.pending)speaking=false},2000);
 }
 if(vSupported()&&speechSynthesis.addEventListener){
@@ -1823,7 +1864,7 @@ function chemAnim(cl,chId,code){
     '<button type="button" id="bNext">'+t("next")+'</button>'+
     '<button type="button" id="bRestart">'+t("restart")+'</button>'+
     (vSupported()?'<button type="button" id="bVoice" aria-pressed="false"></button><button type="button" id="bSay">'+t("readAloud")+'</button>':'')+
-    '<span class="count" id="count"></span></div><p class="vh" id="vHint"></p></div>';
+    '<span class="count" id="count"></span></div><p class="vh" id="vHint">'+(vSupported()?'':esc(t("vNo")))+'</p></div>';
 
   var els=sp.atoms.map(function(a,i){var g=document.getElementById("at"+i);return {id:a[0],g:g,ring:g.firstChild,cur:[0,0]}});
   var gBox=document.getElementById("gBox"),gBond=document.getElementById("gBond"),gLab=document.getElementById("gLab");
