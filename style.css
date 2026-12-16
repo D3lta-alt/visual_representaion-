@@ -47,10 +47,11 @@ a.row:hover{background:var(--hl)}
 .phead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 14px}
 .phead h1{margin:0;font-size:22px}
 .phead .fn{color:var(--mut);font-size:13px}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
-.code{overflow-x:auto;padding:12px 0;font-size:14px;line-height:2;border-right:1px solid var(--line);white-space:pre}
+.stage{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.code{overflow-x:auto;padding:12px 0;font-size:14px;line-height:2;border-right:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
 .ln{display:flex;padding:0 14px;border-left:3px solid transparent}
 .ln i{width:28px;color:var(--mut);font-style:normal;flex:none}
+.ln span{min-width:0}
 .ln.on{background:var(--hl);border-left-color:var(--acc);color:var(--hd)}
 .vis{padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .lab{font-size:12px;color:var(--mut);margin-top:6px}
