@@ -782,15 +782,24 @@ Object.assign(T.ne,{heroA:"पढेर मात्र होइन,",heroB:"�
 var SOON=["notes","login"];
 Object.assign(T.en,{sylH:"Class 11 Computer Science syllabus",sylSub:"Theory 80 hours + Practical 80 hours = 160 hours",hrs:"hours"});
 Object.assign(T.ne,{sylH:"कक्षा ११ कम्प्युटर विज्ञान पाठ्यक्रम",sylSub:"सैद्धान्तिक ८० घण्टा + प्रयोगात्मक ८० घण्टा = १६० घण्टा",hrs:"घण्टा"});
-function syllabus(){
-  setCrumbs([{label:t("syllabus")}]);
-  var units=document.getElementById("syl11").textContent.trim().split(/\n(?=#)/);
-  app.innerHTML='<div class="wrap syl"><h1>'+t("sylH")+'</h1><p class="sub">'+t("sylSub")+'</p>'+units.map(function(u,n){
-    var lines=u.split("\n"),h=lines.shift().slice(1).split("|");
-    return '<details'+(n?'':' open')+'><summary><b>'+(n+1)+'. '+esc(h[0])+'</b><span>'+h[1]+' '+t("hrs")+' ('+h[2]+')</span></summary>'+lines.map(function(l){
-      var p=l.split("|");
-      return '<h3>'+esc(p[0])+'</h3><ul><li>'+p[1].split(";").map(esc).join("</li><li>")+'</li></ul>';
-    }).join("")+'</details>';
+function syllabus(n){
+  var units=document.getElementById("syl11").textContent.trim().split(/\n(?=#)/).map(function(u){
+    var lines=u.split("\n");
+    return {h:lines.shift().slice(1).split("|"),lines:lines};
+  });
+  var meta=function(h){return h[1]+' '+t("hrs")+' · '+h[2]};
+  var u=units[n-1];
+  if(!u){
+    setCrumbs([{label:t("syllabus")}]);
+    app.innerHTML='<div class="wrap"><h1>'+t("sylH")+'</h1><p class="sub">'+t("sylSub")+'</p><div class="grid two">'+units.map(function(x,i){
+      return '<a class="card go" href="#/syllabus/'+(i+1)+'"><h2>'+(i+1)+'. '+esc(x.h[0])+'</h2><p>'+meta(x.h)+'</p><span class="tag">'+t("open")+'</span></a>';
+    }).join("")+'</div></div>';
+    return;
+  }
+  setCrumbs([{label:t("syllabus"),href:"#/syllabus"},{label:n}]);
+  app.innerHTML='<div class="wrap syl"><h1>'+n+'. '+esc(u.h[0])+'</h1><p class="sub">'+meta(u.h)+'</p>'+u.lines.map(function(l){
+    var p=l.split("|");
+    return '<div class="card"><h2>'+esc(p[0])+'</h2><ul><li>'+p[1].split(";").map(esc).join("</li><li>")+'</li></ul></div>';
   }).join("")+'</div>';
 }
 function setMenu(cur){
@@ -2204,7 +2213,7 @@ function route(keep){
   document.body.classList.toggle("home",!parts.length);
   trailBox.className="";
   setMenu(!parts.length?"":parts[0]==="syllabus"||SOON.indexOf(parts[0])>=0?parts[0]:"animation");
-  if(parts[0]==="syllabus")return syllabus();
+  if(parts[0]==="syllabus")return syllabus(+parts[1]);
   if(!parts.length)return landing();
   if(parts[0]==="animation")return home();
   if(SOON.indexOf(parts[0])>=0)return soon(parts[0]);
