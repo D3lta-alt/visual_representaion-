@@ -730,16 +730,27 @@ function soon(k){
   app.innerHTML='<div class="wrap"><h1>'+t("pageSoon")+'</h1><p class="sub">'+t("soonD")+'</p></div>';
 }
 /* cursor trail: left to right shows code, right to left shows compounds */
+/* add more words to these lists; each new swipe shows the next three */
+var CODE_WORDS=["printf()","i++","for (","scanf()","if (","else","while (","int n;","return 0;","break;","switch","a[i]","struct","fopen()","sum += i"];
+var CHEM_WORDS=["CuSO₄","HCl","H₂O","NaCl","ZnSO₄","NaOH","CO₂","CH₄","H₂SO₄","NH₃","CaCO₃","AgNO₃","KMnO₄","C₂H₅OH","FeCl₃"];
+var codeAt=-3,chemAt=-3,shownDir=0,movedAt=0,words=[];
 var trailBox=document.getElementById("trail"),lastX=null,trailDir=1,trailOff=null;
 document.addEventListener("pointermove",function(e){
   if(!document.body.classList.contains("home")||e.pointerType!=="mouse"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   if(lastX!==null&&Math.abs(e.clientX-lastX)>1)trailDir=e.clientX>lastX?1:-1;
   lastX=e.clientX;
-  var words=trailDir>0?["printf()","i++","for ("]:["CuSO₄","HCl","H₂O"];
+  var now=Date.now();
+  if(trailDir!==shownDir||now-movedAt>400){
+    var all=trailDir>0?CODE_WORDS:CHEM_WORDS;
+    var at=trailDir>0?(codeAt=(codeAt+3)%all.length):(chemAt=(chemAt+3)%all.length);
+    words=all.slice(at,at+3);
+    shownDir=trailDir;
+  }
+  movedAt=now;
   trailBox.className=trailDir>0?"on":"on chem";
   [].forEach.call(trailBox.children,function(el,i){
     el.textContent=words[i];
-    var x=trailDir>0?e.clientX-(i+1)*72:e.clientX+22+i*64;
+    var x=trailDir>0?e.clientX-(i+1)*84:e.clientX+22+i*64;
     el.style.transform="translate("+x+"px,"+(e.clientY+6)+"px)";
   });
   clearTimeout(trailOff);
