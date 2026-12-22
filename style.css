@@ -183,10 +183,10 @@ body.home main{display:flex;flex-direction:column}
 
 /* ---- cursor trail ---- */
 #trail{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
-#trail span{position:absolute;left:0;top:0;white-space:nowrap;font-size:14px;color:#c9f0d8;opacity:0;transition:transform .12s ease-out,opacity .3s}
+#trail span{position:absolute;left:0;top:0;white-space:nowrap;font-size:14px;color:#c9f0d8;opacity:0;transition:transform .12s ease-out,opacity .12s}
 #trail.chem span{color:#f0cf96}
-#trail span:nth-child(2){transition-duration:.18s,.3s;filter:blur(1.2px)}
-#trail span:nth-child(3){transition-duration:.24s,.3s;filter:blur(2px)}
+#trail span:nth-child(2){transition-duration:.18s,.12s;filter:blur(1.2px)}
+#trail span:nth-child(3){transition-duration:.24s,.12s;filter:blur(2px)}
 #trail.on span:nth-child(1){opacity:.9}
 #trail.on span:nth-child(2){opacity:.65}
 #trail.on span:nth-child(3){opacity:.4}

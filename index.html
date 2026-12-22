@@ -743,7 +743,7 @@ document.addEventListener("pointermove",function(e){
     el.style.transform="translate("+x+"px,"+(e.clientY+6)+"px)";
   });
   clearTimeout(trailOff);
-  trailOff=setTimeout(function(){trailBox.className=trailBox.className.replace("on","")},250);
+  trailOff=setTimeout(function(){trailBox.className=trailBox.className.replace("on","")},100);
 });
 
 function home(){
