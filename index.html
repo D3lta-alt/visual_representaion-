@@ -1035,8 +1035,8 @@ var NE_SYL={
 "Total": "जम्मा"
 };
 function tr(x){return lang==="ne"&&NE_SYL[x]||x}
-Object.assign(T.en,{moreSub:"Other subjects are coming soon."});
-Object.assign(T.ne,{moreSub:"अन्य विषयहरू चाँडै आउँदैछन्।"});
+Object.assign(T.en,{moreSub:"Other subjects will be added soon."});
+Object.assign(T.ne,{moreSub:"अन्य विषयहरू चाँडै थपिनेछन्।"});
 function specGrid(units,cls){
   var rows=cls==="11"?SPEC11:SPEC12;
   var total=cls==="11"?"4 . 1 1 3 2 3 4 1 2 3 1 10 10 5":"4 2 0 3 3 0 2 3 2 1 2 3 10 10 5";
@@ -1054,7 +1054,7 @@ function syllabus(cls,sub,n){
   if(cls!=="11"&&cls!=="12"){
     setCrumbs([{label:t("syllabus")}]);
     return page(t("syllabus"),["11","12"].map(function(c){return card("#/syllabus/"+c,t("c"+c),t("cs")+" · "+t("chem"))}).join(""),
-      '<div class="card more"><h2>'+t("moreSub")+'</h2></div>');
+      '<p class="sub" style="margin-top:40px">'+t("moreSub")+'</p>');
   }
   var base="#/syllabus/"+cls;
   if(sub!=="cs"&&sub!=="chem"){
