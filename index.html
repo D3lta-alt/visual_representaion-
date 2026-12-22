@@ -85,6 +85,63 @@ Practical Task 4 (4P)|Conditional statements and nested conditions;for and while
 8.6 Online Education (1T)|Definition and importance;Online vs blended learning;Massive Open Online Courses
 8.7 E-Governance and E-Commerce (1T)|E-Governance and its role in public services and transparency;E-Commerce and its impact on retail and consumer behaviour
 </script>
+<script type="text/plain" id="syl12">
+#Concept of Digital Logic|14|12T + 2P
+1.1 Number System Concepts (2T)|Introduction to number systems;Binary, decimal, octal, hexadecimal;Importance of number system computing
+1.2 Binary Arithmetic (2T)|Addition, subtraction, 1's and 2's complement in binary
+1.3 Boolean Logic (4T)|Boolean algebra and its significance in digital logic, AND, OR, NOT;Boolean expressions and laws: identity, complement, commutative, associative, distributive;Verification of laws using truth tables
+1.4 Logic Gates (4T)|AND, OR, NOT, NAND, NOR, XOR, XNOR;Truth table for each gate
+Practical (2P)|Logic gate simulation using tools such as Logic.ly
+#Computer Network|22|14T + 8P
+2.1 Data Communication Methods (2T)|Basic elements of data communication;Analog vs. digital transmission;Periodic vs. non-periodic signals
+2.2 Introduction to Computer Networks (2T)|Definition and importance;LAN, MAN, WAN, PAN, SD-WAN;Peer-to-peer and client-server
+2.3 Network Topologies (2T)|Bus, ring, star, mesh, hybrid;Advantages and disadvantages of each
+2.4 Network Protocols (2T)|TCP/IP, HTTP, FTP;Protocol functions and uses
+2.5 Network Devices (2T)|Router, switch, modem;Functions and uses of each;Setting up and configuring devices
+2.6 OSI and TCP/IP Models (2T)|OSI layers and functions;TCP/IP layers and functions;Comparison of the two models
+2.7 WiFi Networking and Security (2T)|Basics of WiFi;Setting up a secure WiFi network;Encryption, firewalls, IDS
+Setting up a Local Network (4P)|Configure a LAN using simulation tools;Wireless network in a simulator such as Cisco Packet Tracer;Use a simulator to design a LAN
+Troubleshooting and Security (4P)|Identify and resolve basic LAN and Wi-Fi issues;Apply basic network security measures
+#Web Development|30|12T + 18P
+3.1 Introduction to Web Development (2T)|Overview of web technologies;Client-server architecture;HTML and its common tags
+3.2 PHP Basics and Syntax (2T)|Introduction to PHP;Syntax and variables;if, else, switch;Functions and arrays
+3.3 Database Connectivity with MySQL (2T)|Connecting PHP to MySQL;Executing SQL queries from PHP
+3.4 CRUD Operations (3T)|Create, read, update and delete records
+3.5 Dynamic Web Applications (3T)|Form handling in PHP;Session management;User authentication
+Practical Sessions (18P)|Local server and project directory (2P);Basic PHP scripts, variables, control structures, functions (2P);CRUD operations in PHP (3P);HTML forms, handling and validating input (3P);Registration, login, logout and sessions (3P);Dynamic web application in PHP and MySQL (5P)
+#Computer Programming|36|14T + 22P
+4.1 Review of Python Programming (3T)|Review of Python
+4.2 Functions and Modules (3T)|def and naming rules;Parameters and arguments: required, *args, **kwargs;return vs print;Local vs global variables;Built-in modules (math, random);Custom modules
+4.3 Lists and Dictionaries (2T)|Lists: create, access, modify, append, extend etc.;Dictionaries: key-value pairs
+4.4 Exception Handling (1T)|Concept of exception handling
+4.5 File Handling (1T)|Reading and writing text files;CSV basics
+4.6 Libraries and Modules (4T)|Python libraries and modules;Standard libraries;Custom modules;Package management with pip;NumPy, Pandas and Matplotlib
+Practical Task 1: Review (4P)|IDE setup and a program that prints a message;Programs with conditions and loops
+Practical Task 2: Functions (4P)|Functions, arguments and parameters;Return values;Local vs global scope;math and random modules;Custom modules
+Practical Task 3: Lists and Dictionaries (3P)|Creating and manipulating them;List and dictionary methods;Nested data structures;Comprehensions
+Practical Task 4: Files (3P)|Read and display a text file;Write user input to a file;Basic CSV data
+Practical Task 5: Libraries (8P)|Standard libraries;Custom modules and packages;pip and external packages;NumPy arrays;Pandas DataFrames;Matplotlib plots
+#Object Oriented Programming|18|6T + 12P
+5.1 Introduction to OOP (2T)|Concept of OOP;Encapsulation, abstraction, inheritance, polymorphism;Benefits over procedural programming
+5.2 Classes and Objects in Python (2T)|Classes and creating objects;Class attributes and methods;__init__ and constructors;Instance vs class variables
+5.3 Inheritance and Polymorphism (2T)|Single, multiple and multilevel inheritance;Method overloading and overriding;Abstract classes and interfaces
+Practical Session (6P)|Create a class and objects;Methods and __init__;Inheritance basics;Method overriding and abstract classes
+Project Work (6P)|Simple application in Python using libraries, user defined functions and a visualization tool
+#Artificial Intelligence and Application|22|14T + 8P
+6.1 Introduction to AI (4T)|Definition, history, evolution;Narrow, general and superintelligent AI;AI vs human intelligence;Current trends
+6.2 Machine Learning Basics (4T)|Supervised, unsupervised, reinforcement learning;Decision trees;Training, testing and validation
+6.3 Neural Networks and Deep Learning (2T)|Neurons, layers, activation functions;Deep learning and its importance;Image recognition, natural language processing
+6.4 IoT and Robotics (2T)|IoT components and applications;AI in IoT;Types of robots and applications
+6.5 AI Applications and Ethics (2T)|Generative AI, LLM and AI agents;Healthcare, finance, automotive;Future of AI;Ethical issues
+Practical Sessions (8P)|Prompt engineering in generative AI tools;Simple machine learning model with online tools;Chatbot and NLP tools;Image or face recognition with Teachable Machine;Online robotics tools such as Tinkercad or Roboblocky
+#Software Development Process|8|8T
+7.1 Software Development Models (2T)|Introduction;Waterfall;Agile: Scrum, XP
+7.2 Requirement Collection and Analysis (2T)|Introduction to requirements;Gathering techniques;Analysis
+7.3 Time Scheduling (2T)|Gantt charts
+7.4 Software Testing and Quality (2T)|Introduction to testing and quality;Unit, integration and system testing
+#Software Project|10|10P
+8.1 Group project on a real problem|Define requirements;Set up the development environment;Design the database (if applicable);Develop the application, software or website;Test and debug;Create a simple report
+</script>
 <script type="text/plain" id="bgcode">#include <stdio.h>
 #include <stdlib.h>
 
@@ -780,23 +837,31 @@ function setCrumbs(items){
 Object.assign(T.en,{heroA:"Don’t just read it.",heroB:"Watch it work.",heroSub:"Visual lessons for NEB classes 11 and 12",start:"Start watching",animation:"Animation",notes:"Notes",syllabus:"Syllabus",login:"Login",pageSoon:"Coming soon",soonD:"This page is being prepared."});
 Object.assign(T.ne,{heroA:"पढेर मात्र होइन,",heroB:"चलेको हेर्नुहोस्।",heroSub:"NEB कक्षा ११ र १२ का दृश्य पाठहरू",start:"हेर्न सुरु गर्नुहोस्",animation:"एनिमेसन",notes:"नोट",syllabus:"पाठ्यक्रम",login:"लगइन",pageSoon:"चाँडै आउँदैछ",soonD:"यो पृष्ठ तयार हुँदैछ।"});
 var SOON=["notes","login"];
-Object.assign(T.en,{sylH:"Class 11 Computer Science syllabus",sylSub:"Theory 80 hours + Practical 80 hours = 160 hours",hrs:"hours"});
-Object.assign(T.ne,{sylH:"कक्षा ११ कम्प्युटर विज्ञान पाठ्यक्रम",sylSub:"सैद्धान्तिक ८० घण्टा + प्रयोगात्मक ८० घण्टा = १६० घण्टा",hrs:"घण्टा"});
-function syllabus(n){
-  var units=document.getElementById("syl11").textContent.trim().split(/\n(?=#)/).map(function(u){
+Object.assign(T.en,{sylH:"Computer Science syllabus",sylSub:"Theory 80 hours + Practical 80 hours = 160 hours",hrs:"hours"});
+Object.assign(T.ne,{sylH:"कम्प्युटर विज्ञान पाठ्यक्रम",sylSub:"सैद्धान्तिक ८० घण्टा + प्रयोगात्मक ८० घण्टा = १६० घण्टा",hrs:"घण्टा"});
+function syllabus(cls,n){
+  var back={label:t("syllabus"),href:"#/syllabus"};
+  if(cls!=="11"&&cls!=="12"){
+    setCrumbs([{label:t("syllabus")}]);
+    app.innerHTML='<div class="wrap"><h1>'+t("sylH")+'</h1><div class="grid two">'+["11","12"].map(function(c){
+      return '<a class="card go" href="#/syllabus/'+c+'"><h2>'+t("c"+c)+'</h2><p>'+t("sylSub")+'</p><span class="tag">'+t("open")+'</span></a>';
+    }).join("")+'</div></div>';
+    return;
+  }
+  var units=document.getElementById("syl"+cls).textContent.trim().split(/\n(?=#)/).map(function(u){
     var lines=u.split("\n");
     return {h:lines.shift().slice(1).split("|"),lines:lines};
   });
   var meta=function(h){return h[1]+' '+t("hrs")+' · '+h[2]};
   var u=units[n-1];
   if(!u){
-    setCrumbs([{label:t("syllabus")}]);
-    app.innerHTML='<div class="wrap"><h1>'+t("sylH")+'</h1><p class="sub">'+t("sylSub")+'</p><div class="grid two">'+units.map(function(x,i){
-      return '<a class="card go" href="#/syllabus/'+(i+1)+'"><h2>'+(i+1)+'. '+esc(x.h[0])+'</h2><p>'+meta(x.h)+'</p><span class="tag">'+t("open")+'</span></a>';
+    setCrumbs([back,{label:t("c"+cls)}]);
+    app.innerHTML='<div class="wrap"><h1>'+t("c"+cls)+' · '+t("sylH")+'</h1><p class="sub">'+t("sylSub")+'</p><div class="grid two">'+units.map(function(x,i){
+      return '<a class="card go" href="#/syllabus/'+cls+'/'+(i+1)+'"><h2>'+(i+1)+'. '+esc(x.h[0])+'</h2><p>'+meta(x.h)+'</p><span class="tag">'+t("open")+'</span></a>';
     }).join("")+'</div></div>';
     return;
   }
-  setCrumbs([{label:t("syllabus"),href:"#/syllabus"},{label:n}]);
+  setCrumbs([back,{label:t("c"+cls),href:"#/syllabus/"+cls},{label:n}]);
   app.innerHTML='<div class="wrap syl"><h1>'+n+'. '+esc(u.h[0])+'</h1><p class="sub">'+meta(u.h)+'</p>'+u.lines.map(function(l){
     var p=l.split("|");
     return '<div class="card"><h2>'+esc(p[0])+'</h2><ul><li>'+p[1].split(";").map(esc).join("</li><li>")+'</li></ul></div>';
@@ -2213,7 +2278,7 @@ function route(keep){
   document.body.classList.toggle("home",!parts.length);
   trailBox.className="";
   setMenu(!parts.length?"":parts[0]==="syllabus"||SOON.indexOf(parts[0])>=0?parts[0]:"animation");
-  if(parts[0]==="syllabus")return syllabus(+parts[1]);
+  if(parts[0]==="syllabus")return syllabus(parts[1],+parts[2]);
   if(!parts.length)return landing();
   if(parts[0]==="animation")return home();
   if(SOON.indexOf(parts[0])>=0)return soon(parts[0]);
