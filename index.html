@@ -841,13 +841,16 @@ Object.assign(T.en,{sylH:"Computer Science syllabus",sylSub:"Theory 80 hours + P
 Object.assign(T.ne,{sylH:"कम्प्युटर विज्ञान पाठ्यक्रम",sylSub:"सैद्धान्तिक ८० घण्टा + प्रयोगात्मक ८० घण्टा = १६० घण्टा",hrs:"घण्टा"});
 /* Class 11 specification grid: MCQ, S, L for each level, then totals. "." is an empty cell */
 var SPEC11=["..1...11..1.121","1...1..1....12.","1.......1...1.1","....1..1.111131","1......1..1.120",".....11.....101","...1.11..1..301","1...1.......11."];
-function specGrid(units){
+var SPEC12=["11..1..1...1131","...1...1..11121","1.....111...211","...11......1111",".1....1..1..21.","1..1....1.1.211","1...1.......11.","..............."];
+function specGrid(units,cls){
+  var rows=cls==="11"?SPEC11:SPEC12;
+  var total=cls==="11"?"4 . 1 1 3 2 3 4 1 2 3 1 10 10 5":"4 2 0 3 3 0 2 3 2 1 2 3 10 10 5";
   var cells=function(a){return a.map(function(c){return '<td>'+(c==="."?"":c)+'</td>'}).join("")};
   var head=["Knowledge","Understanding","Application","Higher Ability","Total"].map(function(h){return '<th colspan="3">'+h+'</th>'}).join("");
   var sub=new Array(6).join("<th>MCQ</th><th>S</th><th>L</th>");
-  return '<h2>Specification Grid</h2><p class="sub">Full marks: 50 · Time: 2 hours</p><div class="spec"><table><thead><tr><th rowspan="2">S.N.</th><th rowspan="2">Unit/Area</th><th rowspan="2">Working hours</th>'+head+'</tr><tr>'+sub+'</tr></thead><tbody>'+
-    SPEC11.map(function(r,i){return '<tr><td>'+(i+1)+'</td><th scope="row">'+esc(units[i].h[0])+'</th><td>'+units[i].h[2].split("T")[0]+'</td>'+cells(r.split(""))+'</tr>'}).join("")+
-    '<tr class="total"><td></td><th scope="row">Total</th><td>80</td>'+cells("4 . 1 1 3 2 3 4 1 2 3 1 10 10 5".split(" "))+'</tr></tbody></table></div>';
+  return '<h2>Specification Grid</h2>'+(cls==="11"?'<p class="sub">Full marks: 50 · Time: 2 hours</p>':'')+'<div class="spec"><table><thead><tr><th rowspan="2">S.N.</th><th rowspan="2">Unit/Area</th><th rowspan="2">Working hours</th>'+head+'</tr><tr>'+sub+'</tr></thead><tbody>'+
+    rows.map(function(r,i){return '<tr><td>'+(i+1)+'</td><th scope="row">'+esc(units[i].h[0])+'</th><td>'+(units[i].h[2].indexOf("T")<0?0:parseInt(units[i].h[2],10))+'</td>'+cells(r.split(""))+'</tr>'}).join("")+
+    '<tr class="total"><td></td><th scope="row">Total</th><td>80</td>'+cells(total.split(" "))+'</tr></tbody></table></div>';
 }
 function syllabus(cls,n){
   var back={label:t("syllabus"),href:"#/syllabus"};
@@ -868,7 +871,7 @@ function syllabus(cls,n){
     setCrumbs([back,{label:t("c"+cls)}]);
     app.innerHTML='<div class="wrap"><h1>'+t("c"+cls)+' · '+t("sylH")+'</h1><p class="sub">'+t("sylSub")+'</p><div class="grid two">'+units.map(function(x,i){
       return '<a class="card go" href="#/syllabus/'+cls+'/'+(i+1)+'"><h2>'+(i+1)+'. '+esc(x.h[0])+'</h2><p>'+meta(x.h)+'</p><span class="tag">'+t("open")+'</span></a>';
-    }).join("")+'</div>'+(cls==="11"?specGrid(units):'')+'</div>';
+    }).join("")+'</div>'+specGrid(units,cls)+'</div>';
     return;
   }
   setCrumbs([back,{label:t("c"+cls),href:"#/syllabus/"+cls},{label:n}]);
