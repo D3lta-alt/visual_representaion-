@@ -222,6 +222,48 @@ Topics|20.1 Introduction;20.2 Raw materials;20.3 Sources of raw materials;20.4 S
 #Nuclear Chemistry and Applications of Radioactivity|2|T
 Topics|21.1 Natural and artificial radioactivity;21.2 Units of radioactivity;21.3 Nuclear reactions;21.4 Nuclear fission and fusion reactions;21.5 Nuclear power and nuclear weapons;21.6 Industrial uses of radioactivity;21.7 Medical uses of radioactivity;21.8 Radiocarbon dating;21.9 Harmful effects of nuclear radiations
 </script>
+<script type="text/plain" id="bgchem">
+# 1. Haber process (ammonia)
+N₂ + 3H₂ ⇌ 2NH₃      [Fe, 450 °C, 200 atm]
+
+# 2. Ostwald process (nitric acid)
+4NH₃ + 5O₂ → 4NO + 6H₂O      [Pt, 800 °C]
+2NO + O₂ → 2NO₂
+3NO₂ + H₂O → 2HNO₃ + NO
+
+# 3. Contact process (sulphuric acid)
+S + O₂ → SO₂
+2SO₂ + O₂ ⇌ 2SO₃      [V₂O₅, 450 °C]
+SO₃ + H₂SO₄ → H₂S₂O₇
+H₂S₂O₇ + H₂O → 2H₂SO₄
+
+# 4. Solvay process (sodium carbonate)
+NaCl + NH₃ + CO₂ + H₂O → NaHCO₃ + NH₄Cl
+2NaHCO₃ → Na₂CO₃ + H₂O + CO₂      [heat]
+CaCO₃ → CaO + CO₂
+CaO + H₂O → Ca(OH)₂
+2NH₄Cl + Ca(OH)₂ → 2NH₃ + CaCl₂ + 2H₂O
+
+# 5. Displacement and redox
+Zn + CuSO₄ → ZnSO₄ + Cu
+Fe + CuSO₄ → FeSO₄ + Cu
+Zn + 2HCl → ZnCl₂ + H₂
+2Na + 2H₂O → 2NaOH + H₂
+2KMnO₄ + 16HCl → 2KCl + 2MnCl₂ + 5Cl₂ + 8H₂O
+K₂Cr₂O₇ + 14HCl → 2KCl + 2CrCl₃ + 3Cl₂ + 7H₂O
+
+# 6. Combustion
+CH₄ + 2O₂ → CO₂ + 2H₂O
+2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O
+
+# 7. Organic reaction chain
+C₂H₅OH → CH₂=CH₂ + H₂O      [conc. H₂SO₄, 170 °C]
+CH₂=CH₂ + HBr → CH₃CH₂Br
+CH₃CH₂Br + KOH(aq) → C₂H₅OH + KBr
+CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O      [conc. H₂SO₄]
+C₆H₆ + HNO₃ → C₆H₅NO₂ + H₂O      [conc. H₂SO₄, 55 °C]
+C₆H₅NO₂ + 6[H] → C₆H₅NH₂ + 2H₂O      [Sn / HCl]
+</script>
 <script type="text/plain" id="bgcode">#include <stdio.h>
 #include <stdlib.h>
 
@@ -1038,12 +1080,20 @@ function setMenu(cur){
     return '<a href="#/'+k+'"'+(k===cur?' aria-current="page"':'')+'>'+t(k)+'</a>';
   }).join("");
 }
+/* background sheets: the code and the reactions take turns, one minute each */
+var BG_SECONDS=60,bgTimer=null;
 function landing(){
   setCrumbs([]);
-  var lines=document.getElementById("bgcode").textContent.split("\n");
-  var cols='<pre>'+esc(lines.slice(0,43).join("\n"))+'</pre><pre>'+esc(lines.slice(43).join("\n"))+'</pre>';
-  app.innerHTML='<div class="hero"><div class="bg soft" aria-hidden="true">'+cols+'</div><div class="bg edge" aria-hidden="true">'+cols+'</div>'+
+  var sheet=function(id,cut,cls){
+    var lines=document.getElementById(id).textContent.trim().split("\n");
+    return '<div class="sheet '+cls+'"><pre>'+esc(lines.slice(0,cut).join("\n"))+'</pre><pre>'+esc(lines.slice(cut).join("\n"))+'</pre></div>';
+  };
+  var cols=sheet("bgcode",43,"code")+sheet("bgchem",21,"chem");
+  app.innerHTML='<div class="hero" data-show="code"><div class="bg soft" aria-hidden="true">'+cols+'</div><div class="bg edge" aria-hidden="true">'+cols+'</div>'+
     '<div class="front"><h1>'+t("heroA")+'<br><em>'+t("heroB")+'</em></h1><p>'+t("heroSub")+'</p><a class="start" href="#/animation">'+t("start")+'</a></div></div>';
+  clearInterval(bgTimer);
+  var hero=app.querySelector(".hero");
+  bgTimer=setInterval(function(){hero.setAttribute("data-show",hero.getAttribute("data-show")==="code"?"chem":"code")},BG_SECONDS*1000);
 }
 function soon(k){
   setCrumbs([{label:t(k)}]);
@@ -2443,6 +2493,7 @@ function route(keep){
   for(var i=0;i<btns.length;i++)btns[i].setAttribute("aria-pressed",btns[i].getAttribute("data-lang")===lang?"true":"false");
   document.body.classList.toggle("home",!parts.length);
   trailBox.className="";
+  clearInterval(bgTimer);
   setMenu(!parts.length?"":parts[0]==="syllabus"||SOON.indexOf(parts[0])>=0?parts[0]:"animation");
   if(parts[0]==="syllabus")return syllabus(parts[1],parts[2],+parts[3]);
   if(!parts.length)return landing();

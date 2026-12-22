@@ -200,3 +200,10 @@ body.home main{display:flex;flex-direction:column}
 .spec th,.spec td{border:1px solid var(--line);padding:6px;text-align:center}
 .spec tbody th{text-align:left;font-weight:400;min-width:180px}
 .spec thead th,.spec .total{background:var(--panel);font-weight:600}
+
+/* ---- background sheets take turns ---- */
+.hero .bg{display:block}
+.hero .sheet{position:absolute;inset:0;display:flex;justify-content:center;gap:20px;padding-top:12px;transition:opacity 2s ease}
+.hero[data-show="code"] .sheet.chem,.hero[data-show="chem"] .sheet.code{opacity:0}
+.hero .sheet.chem pre{color:#e0bd82}
+@media (prefers-reduced-motion:reduce){.hero .sheet{transition:none}}
