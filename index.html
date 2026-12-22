@@ -924,15 +924,84 @@ var SPEC11=["..1...11..1.121","1...1..1....12.","1.......1...1.1","....1..1.1111
 var SPEC12=["11..1..1...1131","...1...1..11121","1.....111...211","...11......1111",".1....1..1..21.","1..1....1.1.211","1...1.......11.","..............."];
 Object.assign(T.en,{chemSub:"Theory 128 hours"});
 Object.assign(T.ne,{chemSub:"सैद्धान्तिक १२८ घण्टा"});
+/* Nepali syllabus text: "English": "नेपाली" */
+var NE_SYL={
+"Computer System and Organization": "कम्प्युटर प्रणाली र सङ्गठन",
+"Computer Software and Application": "कम्प्युटर सफ्टवेयर र एप्लिकेसन",
+"Interactive Technology and Social Media": "अन्तरक्रियात्मक प्रविधि र सामाजिक सञ्जाल",
+"Web Technology": "वेब प्रविधि",
+"Database Management System": "डेटाबेस व्यवस्थापन प्रणाली",
+"Cyber Security and Ethical Issues": "साइबर सुरक्षा र नैतिक विषय",
+"Computational Thinking and Programming": "कम्प्युटेसनल सोच र प्रोग्रामिङ",
+"Emerging Technology and Issues": "उदीयमान प्रविधि र सवालहरू",
+"Concept of Digital Logic": "डिजिटल लजिकको अवधारणा",
+"Computer Network": "कम्प्युटर नेटवर्क",
+"Web Development": "वेब विकास",
+"Computer Programming": "कम्प्युटर प्रोग्रामिङ",
+"Object Oriented Programming": "अब्जेक्ट ओरिएन्टेड प्रोग्रामिङ",
+"Artificial Intelligence and Application": "कृत्रिम बुद्धिमत्ता र प्रयोग",
+"Software Development Process": "सफ्टवेयर विकास प्रक्रिया",
+"Software Project": "सफ्टवेयर परियोजना",
+"Foundation and Fundamentals": "आधार र आधारभूत कुरा",
+"Stoichiometry": "स्टोइकियोमेट्री",
+"Atomic Structure": "परमाणु संरचना",
+"Classification of elements and Periodic Table": "तत्त्वहरूको वर्गीकरण र आवर्त तालिका",
+"Chemical Bonding and Shapes of Molecules": "रासायनिक बन्धन र अणुको आकार",
+"Oxidation and Reduction": "अक्सिडेसन र रिडक्सन",
+"States of Matter": "पदार्थका अवस्था",
+"Chemical equilibrium": "रासायनिक सन्तुलन",
+"Chemistry of Non-metals": "अधातुहरूको रसायन",
+"Chemistry of Metals": "धातुहरूको रसायन",
+"Bio-inorganic Chemistry": "जैव-अकार्बनिक रसायन",
+"Basic Concept of Organic Chemistry": "कार्बनिक रसायनको आधारभूत अवधारणा",
+"Fundamental Principles of Organic Chemistry": "कार्बनिक रसायनका आधारभूत सिद्धान्त",
+"Hydrocarbons": "हाइड्रोकार्बन",
+"Aromatic Hydrocarbons": "एरोमेटिक हाइड्रोकार्बन",
+"Fundamentals of Applied Chemistry": "प्रायोगिक रसायनका आधारभूत कुरा",
+"Modern Chemical Manufactures": "आधुनिक रासायनिक उत्पादन",
+"Volumetric Analysis": "आयतनमितीय विश्लेषण",
+"Ionic Equilibrium": "आयनिक सन्तुलन",
+"Chemical Kinetics": "रासायनिक गतिविज्ञान",
+"Thermodynamics": "तापगतिविज्ञान",
+"Electrochemistry": "विद्युत् रसायन",
+"Transition Metals": "सङ्क्रमण धातु",
+"Studies of Heavy Metals": "गह्रौँ धातुहरूको अध्ययन",
+"Haloalkanes": "हेलोअल्केन",
+"Haloarenes": "हेलोएरिन",
+"Alcohols": "अल्कोहल",
+"Phenols": "फेनोल",
+"Ethers": "इथर",
+"Aldehydes and Ketones": "अल्डिहाइड र किटोन",
+"Carboxylic Acid and its Derivatives": "कार्बोक्सिलिक अम्ल र यसका व्युत्पन्न",
+"Nitro Compounds": "नाइट्रो यौगिक",
+"Amines": "अमिन",
+"Organometallic Compounds": "अर्ग्यानोमेटालिक यौगिक",
+"Chemistry in the service of mankind": "मानव सेवामा रसायन",
+"Cement": "सिमेन्ट",
+"Paper and Pulp": "कागज र पल्प",
+"Nuclear Chemistry and Applications of Radioactivity": "नाभिकीय रसायन र रेडियोसक्रियताको प्रयोग",
+"Topics": "विषयवस्तु",
+"Specification Grid": "विशिष्टीकरण तालिका",
+"Full marks: 50 · Time: 2 hours": "पूर्णाङ्क: ५० · समय: २ घण्टा",
+"S.N.": "क्र.सं.",
+"Unit/Area": "एकाइ/क्षेत्र",
+"Working hours": "पाठ्यघण्टा",
+"Knowledge": "ज्ञान",
+"Understanding": "बोध",
+"Application": "प्रयोग",
+"Higher Ability": "उच्च दक्षता",
+"Total": "जम्मा"
+};
+function tr(x){return lang==="ne"&&NE_SYL[x]||x}
 function specGrid(units,cls){
   var rows=cls==="11"?SPEC11:SPEC12;
   var total=cls==="11"?"4 . 1 1 3 2 3 4 1 2 3 1 10 10 5":"4 2 0 3 3 0 2 3 2 1 2 3 10 10 5";
   var cells=function(a){return a.map(function(c){return '<td>'+(c==="."?"":c)+'</td>'}).join("")};
-  var head=["Knowledge","Understanding","Application","Higher Ability","Total"].map(function(h){return '<th colspan="3">'+h+'</th>'}).join("");
+  var head=["Knowledge","Understanding","Application","Higher Ability","Total"].map(function(h){return '<th colspan="3">'+tr(h)+'</th>'}).join("");
   var sub=new Array(6).join("<th>MCQ</th><th>S</th><th>L</th>");
-  return '<h2>Specification Grid</h2>'+(cls==="11"?'<p class="sub">Full marks: 50 · Time: 2 hours</p>':'')+'<div class="spec"><table><thead><tr><th rowspan="2">S.N.</th><th rowspan="2">Unit/Area</th><th rowspan="2">Working hours</th>'+head+'</tr><tr>'+sub+'</tr></thead><tbody>'+
-    rows.map(function(r,i){return '<tr><td>'+(i+1)+'</td><th scope="row">'+esc(units[i].h[0])+'</th><td>'+(units[i].h[2].indexOf("T")<0?0:parseInt(units[i].h[2],10))+'</td>'+cells(r.split(""))+'</tr>'}).join("")+
-    '<tr class="total"><td></td><th scope="row">Total</th><td>80</td>'+cells(total.split(" "))+'</tr></tbody></table></div>';
+  return '<h2>'+tr("Specification Grid")+'</h2>'+(cls==="11"?'<p class="sub">'+tr("Full marks: 50 · Time: 2 hours")+'</p>':'')+'<div class="spec"><table><thead><tr><th rowspan="2">'+tr("S.N.")+'</th><th rowspan="2">'+tr("Unit/Area")+'</th><th rowspan="2">'+tr("Working hours")+'</th>'+head+'</tr><tr>'+sub+'</tr></thead><tbody>'+
+    rows.map(function(r,i){return '<tr><td>'+(i+1)+'</td><th scope="row">'+esc(tr(units[i].h[0]))+'</th><td>'+(units[i].h[2].indexOf("T")<0?0:parseInt(units[i].h[2],10))+'</td>'+cells(r.split(""))+'</tr>'}).join("")+
+    '<tr class="total"><td></td><th scope="row">'+tr("Total")+'</th><td>80</td>'+cells(total.split(" "))+'</tr></tbody></table></div>';
 }
 function syllabus(cls,sub,n){
   var card=function(href,title,text){return '<a class="card go" href="'+href+'"><h2>'+title+'</h2><p>'+text+'</p><span class="tag">'+t("open")+'</span></a>'};
@@ -956,12 +1025,12 @@ function syllabus(cls,sub,n){
   var here={label:t("c"+cls),href:base},u=units[n-1];
   if(!u){
     setCrumbs([root,here,{label:t(sub)}]);
-    return page(t("c"+cls)+' · '+t(sub),units.map(function(x,i){return card(base+"/"+sub+"/"+(i+1),(i+1)+'. '+esc(x.h[0]),meta(x.h))}).join(""),cs?specGrid(units,cls):'');
+    return page(t("c"+cls)+' · '+t(sub),units.map(function(x,i){return card(base+"/"+sub+"/"+(i+1),(i+1)+'. '+esc(tr(x.h[0])),meta(x.h))}).join(""),cs?specGrid(units,cls):'');
   }
   setCrumbs([root,here,{label:t(sub),href:base+"/"+sub},{label:n}]);
-  app.innerHTML='<div class="wrap syl"><h1>'+n+'. '+esc(u.h[0])+'</h1><p class="sub">'+meta(u.h)+'</p>'+u.lines.map(function(l){
+  app.innerHTML='<div class="wrap syl"><h1>'+n+'. '+esc(tr(u.h[0]))+'</h1><p class="sub">'+meta(u.h)+'</p>'+u.lines.map(function(l){
     var p=l.split("|");
-    return '<div class="card"><h2>'+esc(p[0])+'</h2><ul><li>'+p[1].split(";").map(esc).join("</li><li>")+'</li></ul></div>';
+    return '<div class="card"><h2>'+esc(tr(p[0]))+'</h2><ul><li>'+p[1].split(";").map(esc).join("</li><li>")+'</li></ul></div>';
   }).join("")+'</div>';
 }
 function setMenu(cur){
@@ -1073,7 +1142,7 @@ function viz(list){
     }
     if(b.t==="u"){
       h='<div class="blk"><span class="bn">'+esc(b.name)+'</span><div class="fields">';
-      b.f.forEach(function(p){h+='<div class="fd'+(b.hi.indexOf(p[0])>-1?' chg':'')+'"><span>'+esc(p[0])+'</span><strong>'+esc(p[1])+'</strong></div>'});
+      b.f.forEach(function(p){h+='<div class="fd'+(b.hi.indexOf(p[0])>-1?' chg':'')+'"><span>'+esc(tr(p[0]))+'</span><strong>'+esc(p[1])+'</strong></div>'});
       return h+'</div></div>';
     }
     if(b.t==="b"){
