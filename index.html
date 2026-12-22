@@ -9,6 +9,7 @@
 <body>
 <header class="nav">
   <div class="crumbs" id="crumbs"></div>
+  <nav class="menu" id="menu"></nav>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en" aria-pressed="true">EN</button>
     <button type="button" data-lang="ne" aria-pressed="false">नेपाली</button>
@@ -16,6 +17,82 @@
 </header>
 <main id="app"></main>
 <footer id="foot"></footer>
+<div id="trail" aria-hidden="true"><span></span><span></span><span></span></div>
+<script type="text/plain" id="bgcode">#include <stdio.h>
+#include <stdlib.h>
+
+struct Student {
+    int roll;
+    char name[50];
+    float m1, m2, m3, total, per;
+};
+
+int main() {
+    FILE *fp;
+    int n, i, j;
+    struct Student s[100], temp;
+
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+
+    // 1. Open file in write mode
+    fp = fopen("result.txt", "w");
+    if (fp == NULL) {
+        printf("Error opening file!\n");
+        exit(1);
+    }
+
+    // 2. Input details, calculate percentage, and write to file
+    for (i = 0; i < n; i++) {
+        printf("\nEnter details for student %d:\n", i + 1);
+        printf("Roll No: ");
+        scanf("%d", &s[i].roll);
+        printf("First Name: ");
+        scanf("%s", s[i].name);
+        printf("Marks in 3 subjects: ");
+        scanf("%f %f %f", &s[i].m1, &s[i].m2, &s[i].m3);
+
+        s[i].total = s[i].m1 + s[i].m2 + s[i].m3;
+        s[i].per = (s[i].total / 300.0) * 100.0;
+
+        fprintf(fp, "%d %s %.2f %.2f\n", s[i].roll, s[i].name, s[i].total, s[i].per);
+    }
+    fclose(fp);
+
+    // 3. Re-open file in read mode
+    fp = fopen("result.txt", "r");
+    if (fp == NULL) {
+        printf("Error reading file!\n");
+        exit(1);
+    }
+
+    i = 0;
+    while (fscanf(fp, "%d %s %f %f", &s[i].roll, s[i].name, &s[i].total, &s[i].per) != EOF) {
+        i++;
+    }
+    fclose(fp);
+
+    // 4. Sort records in descending order of percentage (Bubble Sort)
+    int count = i;
+    for (i = 0; i < count - 1; i++) {
+        for (j = i + 1; j < count; j++) {
+            if (s[i].per < s[j].per) {
+                temp = s[i];
+                s[i] = s[j];
+                s[j] = temp;
+            }
+        }
+    }
+
+    // 5. Display sorted records
+    printf("\n--- Student Records (Sorted by Percentage) ---\n");
+    printf("Roll\tName\t\tTotal\tPercentage\n");
+    for (i = 0; i < count; i++) {
+        printf("%d\t%-10s\t%.2f\t%.2f%%\n", s[i].roll, s[i].name, s[i].total, s[i].per);
+    }
+
+    return 0;
+}</script>
 
 <script>
 (function(){
@@ -631,6 +708,43 @@ function setCrumbs(items){
   });
   crumbs.innerHTML=h;
 }
+
+/* ---- home page, menu and coming soon pages ---- */
+Object.assign(T.en,{heroA:"Don’t just read it.",heroB:"Watch it work.",heroSub:"Visual lessons for NEB classes 11 and 12",start:"Start watching",animation:"Animation",notes:"Notes",syllabus:"Syllabus",login:"Login",pageSoon:"Coming soon",soonD:"This page is being prepared."});
+Object.assign(T.ne,{heroA:"पढेर मात्र होइन,",heroB:"चलेको हेर्नुहोस्।",heroSub:"NEB कक्षा ११ र १२ का दृश्य पाठहरू",start:"हेर्न सुरु गर्नुहोस्",animation:"एनिमेसन",notes:"नोट",syllabus:"पाठ्यक्रम",login:"लगइन",pageSoon:"चाँडै आउँदैछ",soonD:"यो पृष्ठ तयार हुँदैछ।"});
+var SOON=["notes","syllabus","login"];
+function setMenu(cur){
+  document.getElementById("menu").innerHTML=["animation"].concat(SOON).map(function(k){
+    return '<a href="#/'+k+'"'+(k===cur?' aria-current="page"':'')+'>'+t(k)+'</a>';
+  }).join("");
+}
+function landing(){
+  setCrumbs([]);
+  var lines=document.getElementById("bgcode").textContent.split("\n");
+  var cols='<pre>'+esc(lines.slice(0,43).join("\n"))+'</pre><pre>'+esc(lines.slice(43).join("\n"))+'</pre>';
+  app.innerHTML='<div class="hero"><div class="bg soft" aria-hidden="true">'+cols+'</div><div class="bg edge" aria-hidden="true">'+cols+'</div>'+
+    '<div class="front"><h1>'+t("heroA")+'<br><em>'+t("heroB")+'</em></h1><p>'+t("heroSub")+'</p><a class="start" href="#/animation">'+t("start")+'</a></div></div>';
+}
+function soon(k){
+  setCrumbs([{label:t(k)}]);
+  app.innerHTML='<div class="wrap"><h1>'+t("pageSoon")+'</h1><p class="sub">'+t("soonD")+'</p></div>';
+}
+/* cursor trail: left to right shows code, right to left shows compounds */
+var trailBox=document.getElementById("trail"),lastX=null,trailDir=1,trailOff=null;
+document.addEventListener("pointermove",function(e){
+  if(!document.body.classList.contains("home")||e.pointerType!=="mouse"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(lastX!==null&&Math.abs(e.clientX-lastX)>1)trailDir=e.clientX>lastX?1:-1;
+  lastX=e.clientX;
+  var words=trailDir>0?["printf()","i++","for ("]:["CuSO₄","HCl","H₂O"];
+  trailBox.className=trailDir>0?"on":"on chem";
+  [].forEach.call(trailBox.children,function(el,i){
+    el.textContent=words[i];
+    var x=trailDir>0?e.clientX-(i+1)*72:e.clientX+22+i*64;
+    el.style.transform="translate("+x+"px,"+(e.clientY+6)+"px)";
+  });
+  clearTimeout(trailOff);
+  trailOff=setTimeout(function(){trailBox.className=trailBox.className.replace("on","")},250);
+});
 
 function home(){
   setCrumbs([]);
@@ -1996,7 +2110,12 @@ function route(keep){
   foot.textContent=t("foot");
   var btns=document.querySelectorAll(".lang button");
   for(var i=0;i<btns.length;i++)btns[i].setAttribute("aria-pressed",btns[i].getAttribute("data-lang")===lang?"true":"false");
-  if(!parts.length)return home();
+  document.body.classList.toggle("home",!parts.length);
+  trailBox.className="";
+  setMenu(!parts.length?"":SOON.indexOf(parts[0])>=0?parts[0]:"animation");
+  if(!parts.length)return landing();
+  if(parts[0]==="animation")return home();
+  if(SOON.indexOf(parts[0])>=0)return soon(parts[0]);
   if(parts[0]==="classes")return classes();
   if(parts[0]==="chem"){
     if(!keep)window.scrollTo(0,0);
